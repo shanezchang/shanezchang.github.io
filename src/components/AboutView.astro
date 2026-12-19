@@ -1,6 +1,7 @@
 ---
 import { copy } from '../data/site';
 import type { Lang } from '../data/projects';
+import BrandMark from './BrandMark.astro';
 
 interface Props {
   lang: Lang;
@@ -26,7 +27,10 @@ const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
     {t.timeline.map((item) => (
       <div class="timeline-item">
         <div class="timeline-date">{item.date}</div>
-        <h3>{item.title}</h3>
+        <h3 class="title-with-mark">
+          {'logo' in item && item.logo && <BrandMark logo={item.logo} size="sm" />}
+          <span>{item.title}</span>
+        </h3>
         <p>{item.body}</p>
       </div>
     ))}

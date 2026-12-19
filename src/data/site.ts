@@ -1,13 +1,47 @@
-export interface LedgerEntry {
+import type { BrandMarkSpec, LinkKind } from './brand';
+
+export interface ActionIconLink {
+  kind: LinkKind;
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface ShowcaseSlide {
   id: string;
   tab: string;
+  tabLogo: BrandMarkSpec;
+  variant: 'image' | 'paper';
+  title: string;
+  logo: BrandMarkSpec;
   badge: string;
-  figure: string;
-  claim: string;
-  rows: [string, string][];
-  sourceLabel: string;
-  sourceHref: string;
-  updated: string;
+  teaser: string;
+  image?: {
+    light: string;
+    dark?: string;
+    width: number;
+    height: number;
+    alt: string;
+    portrait?: boolean;
+  };
+  paperMeta?: {
+    venueLine: string;
+    fullTitle: string;
+    anthologyId: string;
+  };
+  detailLabel: string;
+  detailHref: string;
+  actions: ActionIconLink[];
+}
+
+export interface CredentialItem {
+  id: string;
+  title?: string;
+  wideLogo?: { src: string; alt: string; width: number; height: number };
+  logo?: BrandMarkSpec;
+  subtitle: string;
+  href: string;
+  external?: boolean;
 }
 
 export const SITE_EMAIL = 'shane.z.chang@gmail.com';
@@ -30,97 +64,171 @@ export const copy = {
       status: 'Shenzhen · AI Agent Engineer · shanezchang.github.io',
       name: 'Shane Chang',
       tagline:
-        'I build AI agent systems, evaluation harnesses, and quiet local tools — moving from internet-scale data and warehouse backends to production multi-agent engineering.',
+        'I build production AI agent systems, open evaluation benchmarks, and quiet local software — tools that earn trust by showing real evidence instead of asking for it.',
       thesis:
-        'Durable AI comes from external verification, minimal foundations, and living knowledge repos — not model self-judging or heavier frameworks.',
+        'Previously at Tencent (CSIG) and Yangteng. Now building Lessie AI at Superlinear, publishing at EMNLP, and crafting open-source tools in Rust and Python after hours.',
       ctaPrimary: 'Explore projects',
       ctaSecondary: 'Read the full resume',
     },
-    ledgerTitle: 'Verification ledger · L1 public',
-    ledgerHint: 'Switch entries',
-    ledger: [
-      {
-        id: 'psb',
-        tab: 'Bench',
-        badge: 'EMNLP 2026',
-        figure: 'κ = 0.84',
-        claim:
-          'PeopleSearchBench replaces holistic LLM-as-a-judge with atomic criteria verified against live web sources.',
-        rows: [
-          ['Sample', '119 queries · 200 blind pairs'],
-          ['Agreement', '86.5% 3-level · 93.0% binary'],
-          ['Ceiling', 'Human-human κ = 0.87 / 0.88'],
-          ['Repo', '163 stars · 40 forks (MIT)'],
-        ],
-        sourceLabel: 'Inspect arXiv:2603.27476',
-        sourceHref: 'https://arxiv.org/abs/2603.27476',
-        updated: 'Verified 2026-12-19',
-      },
-      {
-        id: 'tool',
-        tab: 'Agents',
-        badge: 'Production',
-        figure: '26% → 63%',
-        claim:
-          'Tool-call pass rate on the Lessie AI KOL people-search eval after restructuring tools, progressive skill disclosure, and runtime middleware context.',
-        rows: [
-          ['Surfaces', '@lessie/cli · mcp-server · skill'],
-          ['CLI', 'v0.11.0 · 14 npm releases'],
-          ['Downloads', '7,767 combined (incl. CI)'],
-          ['Role', 'Core agent engineer'],
-        ],
-        sourceLabel: 'See developer surfaces',
-        sourceHref: '/projects/lessie-developer-surfaces/',
-        updated: 'Public résumé record',
-      },
+    heroSocials: [
+      { kind: 'github', label: 'GitHub (@shanezchang)', href: 'https://github.com/shanezchang', external: true },
+      { kind: 'x', label: 'X (@ShaneZChang)', href: 'https://x.com/shanezchang', external: true },
+      { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/shanezchang/', external: true },
+    ] as ActionIconLink[],
+    showcaseLabel: 'Selected highlights',
+    showcaseHint: 'Click to preview',
+    showcase: [
       {
         id: 'osko',
         tab: 'Osko',
-        badge: 'Rust · MIT',
-        figure: '47,735 → 223',
-        claim:
-          'Collapsed noisy version rows caused by sibling Windows helper binaries in Osko, a persistent flight recorder with 3 read-only MCP tools.',
-        rows: [
-          ['Release', 'v1.8.1 · 2026-12-18'],
-          ['Store', 'SQLite WAL · 33.38 MiB'],
-          ['Throttling', 'Unfocused poll 2 s → 15 s'],
-          ['Field find', '50 W idle GPU → 12–20 W'],
+        tabLogo: { src: '/assets/brands/osko.png', mode: 'bleed' },
+        variant: 'image',
+        title: 'Osko',
+        logo: { src: '/assets/brands/osko.png', mode: 'bleed' },
+        badge: 'Rust · macOS & Windows',
+        teaser: 'A quiet flight recorder for your computer. When a stutter fades before you open Monitor, Osko already kept the tape.',
+        image: {
+          light: '/assets/work/osko-overview-light.webp',
+          dark: '/assets/work/osko-overview-dark.webp',
+          width: 1760,
+          height: 1149,
+          alt: 'Osko overview window matching light and dark theme',
+        },
+        detailLabel: 'Explore Osko',
+        detailHref: '/projects/osko/',
+        actions: [
+          { kind: 'web', label: 'Osko website', href: 'https://osko-mac.vercel.app/', external: true },
+          { kind: 'github', label: 'Osko on GitHub', href: 'https://github.com/shanezchang/osko', external: true },
         ],
-        sourceLabel: 'Open Osko case',
-        sourceHref: '/projects/osko/',
-        updated: 'Verified 2026-12-18',
       },
       {
-        id: 'wiki',
-        tab: 'Wiki',
-        badge: 'Compiled',
-        figure: '75 files / 9 d',
-        claim:
-          'One Markdown + Git codebase shared by Antigravity, Claude Code, and Codex — replacing throwaway chat memory and ad-hoc RAG.',
-        rows: [
-          ['History', '163 Git commits since Dec 11'],
-          ['Layers', '04-Raw immutable · 01–03 compiled'],
-          ['Lint', 'Automated Mon 09:30 + TG brief'],
-          ['Sync', 'Single prompt master × 3 agents'],
+        id: 'duologue',
+        tab: 'Duologue',
+        tabLogo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
+        variant: 'image',
+        title: 'Duologue',
+        logo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
+        badge: 'v1.1.0 Public',
+        teaser: 'Real-time Mandarin–English meeting interpretation on your own laptop — without inviting a bot into the call.',
+        image: {
+          light: '/assets/work/duologue-live.png',
+          width: 560,
+          height: 612,
+          alt: 'Duologue live bilingual meeting interpreter window',
+          portrait: true,
+        },
+        detailLabel: 'Explore Duologue',
+        detailHref: '/projects/duologue/',
+        actions: [
+          { kind: 'web', label: 'Duologue website', href: 'https://duologue-meeting.vercel.app/zh/', external: true },
+          { kind: 'github', label: 'Duologue on GitHub', href: 'https://github.com/shanezchang/meeting-bridge', external: true },
         ],
-        sourceLabel: 'Read how it works',
-        sourceHref: '/projects/walle-wiki/',
-        updated: 'Verified 2026-12-19',
       },
-    ] as LedgerEntry[],
-    proofStrip: [
-      { val: '163', label: 'GitHub stars on PeopleSearchBench (40 forks, EMNLP 2026)' },
-      { val: '7,767', label: 'npm downloads on @lessie/cli + mcp-server (incl. CI)' },
-      { val: '10', label: 'Public original GitHub repos across Rust, Python, TS & Astro' },
-      { val: '−37%', label: 'Average warehouse picking path via Floyd-Warshall (5,000+ slots)' },
-    ],
+      {
+        id: 'plotip',
+        tab: 'Plotip',
+        tabLogo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
+        variant: 'image',
+        title: 'Plotip',
+        logo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
+        badge: 'Offline Map · OSS',
+        teaser: 'Offline IP geolocation and regional CIDR browsing on a self-hosted world map. Zero ads, zero paid API keys.',
+        image: {
+          light: '/assets/work/plotip-preview.png',
+          width: 1440,
+          height: 960,
+          alt: 'Plotip interactive world map IP lookup',
+        },
+        detailLabel: 'Explore Plotip',
+        detailHref: '/projects/plotip/',
+        actions: [
+          { kind: 'web', label: 'Plotip website', href: 'https://plotip.vercel.app/', external: true },
+          { kind: 'github', label: 'Plotip on GitHub', href: 'https://github.com/shanezchang/plotip', external: true },
+        ],
+      },
+      {
+        id: 'emnlp',
+        tab: 'EMNLP',
+        tabLogo: { src: '/assets/brands/acl.svg', mode: 'paper', width: 15, height: 10 },
+        variant: 'paper',
+        title: 'PeopleSearchBench',
+        logo: { src: '/assets/brands/acl.svg', mode: 'paper', width: 20, height: 14 },
+        badge: 'EMNLP 2026',
+        teaser: 'The first open benchmark for AI people-search agents — peer-reviewed and published in the EMNLP 2026 Industry Track.',
+        paperMeta: {
+          venueLine: 'ACL SIGDAT · Industry Track · Budapest',
+          fullTitle: 'PeopleSearchBench: Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification',
+          anthologyId: 'ACL Anthology · 2026.emnlp-industry.66',
+        },
+        detailLabel: 'Read the story',
+        detailHref: '/projects/people-search-bench/',
+        actions: [
+          { kind: 'acl', label: 'ACL Anthology', href: 'https://aclanthology.org/2026.emnlp-industry.66/', external: true },
+          { kind: 'arxiv', label: 'arXiv paper', href: 'https://arxiv.org/abs/2603.27476', external: true },
+          { kind: 'github', label: 'PeopleSearchBench on GitHub', href: 'https://github.com/LessieAI/people-search-bench', external: true },
+        ],
+      },
+    ] as ShowcaseSlide[],
+    credentialsLabel: 'Background & recognition',
+    credentials: [
+      {
+        id: 'emnlp',
+        wideLogo: { src: '/assets/brands/emnlp-2026.png', alt: 'EMNLP 2026 Budapest', width: 840, height: 146 },
+        subtitle: 'Premier ACL NLP conference · Industry Track author',
+        href: '#research',
+      },
+      {
+        id: 'superlinear',
+        title: 'Superlinear · Lessie',
+        logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' },
+        subtitle: 'Core AI Agent engineer · evals & developer tools',
+        href: '/projects/lessie-developer-surfaces/',
+      },
+      {
+        id: 'tencent',
+        title: 'Tencent',
+        logo: { src: '/assets/tencent-logo.avif', mode: 'paper' },
+        subtitle: 'Former CSIG backend & data engineer',
+        href: '/about/',
+      },
+      {
+        id: 'github',
+        title: 'Open Source',
+        logo: { src: '/assets/github.svg', mode: 'mono' },
+        subtitle: '@shanezchang · Rust, Python, TypeScript',
+        href: 'https://github.com/shanezchang',
+        external: true,
+      },
+    ] as CredentialItem[],
+    research: {
+      heading: 'Published research',
+      sub: 'Peer-reviewed work bridging academic evaluation standards and deployed AI agents.',
+      badge: 'EMNLP 2026 · Industry Track',
+      role: 'Corresponding author',
+      venueTag: 'ACL Anthology · SIGDAT',
+      venuePlace: 'Budapest, Hungary · Oct 2026',
+      emnlpBg:
+        'EMNLP (Empirical Methods in Natural Language Processing) is organized by ACL’s SIGDAT and ranks among the world’s premier international conferences in AI and language technologies. Its Industry Track is reserved for peer-reviewed systems and benchmarks built for real-world deployment rather than lab-only demos.',
+      title: 'PeopleSearchBench',
+      fullTitle: 'Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification',
+      pitch:
+        'We created and open-sourced the first public benchmark built specifically for AI people-search agents — across recruiting, B2B prospecting, expert discovery, and creator search. Instead of trusting a model’s subjective score, it replaces guesswork with verifiable, real-world evidence. Formally published in the ACL Anthology (2026.emnlp-industry.66).',
+      detailLabel: 'Open full case study',
+      detailHref: '/projects/people-search-bench/',
+      links: [
+        { kind: 'acl', label: 'ACL Anthology', href: 'https://aclanthology.org/2026.emnlp-industry.66/', external: true },
+        { kind: 'arxiv', label: 'arXiv', href: 'https://arxiv.org/abs/2603.27476', external: true },
+        { kind: 'github', label: 'GitHub', href: 'https://github.com/LessieAI/people-search-bench', external: true },
+      ] as ActionIconLink[],
+    },
     sections: {
-      workTitle: 'Selected work',
-      workSub: 'Research, system tools, and quiet utilities — all backed by real builds and measurable claims.',
+      workTitle: 'Things I built',
+      workSub: 'System utilities, desktop apps, and agent tooling — click any card for the story, or jump straight to GitHub.',
       workMore: 'All 9 projects',
-      moreTools: 'Also built',
+      moreTools: 'More tools & experiments',
+      detailsLabel: 'Details',
       writingTitle: 'Writing',
-      writingSub: 'First-hand notes on agent evaluation, local tools, and keeping software small. No recycled news.',
+      writingSub: 'First-hand essays on agent evaluation, local tools, and keeping software small. No recycled news.',
       writingMore: 'All essays',
       principlesTitle: 'Working beliefs',
       nowTitle: 'Now · Dec 2026',
@@ -156,41 +264,44 @@ export const copy = {
       {
         name: 'GitHub',
         handle: '@shanezchang',
-        note: 'Source code, releases, and 10 public original repositories.',
+        note: 'Source code, releases, and open-source tools.',
         href: 'https://github.com/shanezchang',
-        icon: '/assets/github.svg',
+        kind: 'github' as LinkKind,
       },
       {
         name: 'X (Twitter)',
         handle: '@ShaneZChang',
         note: 'Release notes, evaluation takeaways, and short engineering posts.',
         href: 'https://x.com/shanezchang',
-        icon: '/assets/x.svg',
+        kind: 'x' as LinkKind,
       },
       {
         name: 'LinkedIn',
         handle: 'in/shanezchang',
         note: 'Career timeline, papers, and direct engineering messages.',
         href: 'https://www.linkedin.com/in/shanezchang/',
-        icon: '/assets/linkedin.svg',
+        kind: 'linkedin' as LinkKind,
       },
       {
         name: 'Email',
         handle: SITE_EMAIL,
         note: 'Best way to reach me for engineering discussions or collaborations.',
         href: `mailto:${SITE_EMAIL}`,
+        kind: 'mail' as LinkKind,
       },
       {
         name: 'RSS feed',
         handle: '/rss.xml',
         note: 'Subscribe to every new essay without an algorithm in the middle.',
         href: '/rss.xml',
+        kind: 'rss' as LinkKind,
       },
       {
         name: 'llms.txt',
         handle: '/llms.txt',
         note: 'Plain-text index of my bio, projects, and essays for AI agents.',
         href: '/llms.txt',
+        kind: 'llms' as LinkKind,
       },
     ],
     footer: {
@@ -260,21 +371,25 @@ export const copy = {
       {
         date: '2025.05 – Present',
         title: 'AI Agent Engineer · Superlinear Technology',
+        logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' } as BrandMarkSpec,
         body: 'Own core multi-agent architecture, tool-calling optimization (26% → 63% on KOL people-search eval), evaluation infrastructure, and CLI / MCP / Skill surfaces. Corresponding author of PeopleSearchBench (EMNLP 2026 Industry Track).',
       },
       {
         date: '2023.08 – 2025.05',
         title: 'Backend Engineer · Yangteng Digital Technology',
+        logo: { src: '/assets/yangteng-logo.svg', mode: 'paper' } as BrandMarkSpec,
         body: '3-person team shipped an in-house WMS replacing Odoo in 3 months (30K+ daily ops). Built a Floyd-Warshall picking-path engine across 5,000+ slots (−37% average path), cut slow SQL by 80% (3.2 s → 0.8 s), integrated warehouse robotics in Germany, and passed Deloitte IPO audit + GDPR.',
       },
       {
         date: '2022.07 – 2023.08',
         title: 'Backend / Data Engineer · Tencent (CSIG)',
+        logo: { src: '/assets/tencent-logo.avif', mode: 'paper' } as BrandMarkSpec,
         body: 'Built Kafka + K8s ad-monitoring ingestion (100M+ daily records), sharded Redis Bloom filters (<0.1% FPR), a Trie entity matcher over 100M+ companies (fraud leads 50 → 2,000/day; valid-advertiser rate 30% → 95%), and the Go backend for Brand Protection.',
       },
       {
         date: '2018 – 2022',
         title: 'B.Sc. in Mathematics · Shenzhen University',
+        logo: { src: '/assets/szu-logo.png', mode: 'paper' } as BrandMarkSpec,
         body: 'Mathematics and Applied Mathematics, School of Mathematical Sciences.',
       },
     ],
@@ -302,95 +417,169 @@ export const copy = {
       status: '深圳 · AI Agent 工程师 · shanezchang.github.io',
       name: '张帅',
       tagline:
-        '我做 AI Agent 系统、评测基准和安静克制的本地小工具——从亿级数据采集与仓储后端出发，现在在一线做生产级多 Agent 工程。',
+        '我做生产级 AI Agent 系统、开源评测基准和安静克制的本地软件——让每一件作品都能用真实证据自证，而不是靠一句“已完成”让人相信。',
       thesis:
-        '我相信真正能长期复利的 AI 系统，靠的不是更重的框架或模型自评，而是把模糊输出拆成可独立核验的外部证据、极简底座，以及一个由 AI 持续编译的知识代码库。',
+        '曾先后在腾讯（CSIG）与扬腾数智科技做数据与后端系统；现在在超线性科技构建 Lessie AI，在 EMNLP 发表研究，业余用 Rust 与 Python 打磨开源小工具。',
       ctaPrimary: '浏览作品',
       ctaSecondary: '查看完整简历',
     },
-    ledgerTitle: '证据台账 · L1 公开可核',
-    ledgerHint: '点击切换条目',
-    ledger: [
-      {
-        id: 'psb',
-        tab: '评测论文',
-        badge: 'EMNLP 2026',
-        figure: 'κ = 0.84',
-        claim:
-          'PeopleSearchBench 用“条件拆解 + 实时网页核验”替代整体式 LLM-as-a-Judge，让找人 Agent 评测真正可复现。',
-        rows: [
-          ['规模', '119 条查询 · 200 对盲审'],
-          ['一致率', '三档 86.5% · 二值 93.0%'],
-          ['天花板', '双人盲审 κ = 0.87 / 0.88'],
-          ['开源', '163 Stars · 40 Forks（MIT）'],
-        ],
-        sourceLabel: '查看 arXiv:2603.27476',
-        sourceHref: 'https://arxiv.org/abs/2603.27476',
-        updated: '核验于 2026-12-19',
-      },
-      {
-        id: 'tool',
-        tab: 'Agent',
-        badge: '生产指标',
-        figure: '26% → 63%',
-        claim:
-          '在 Lessie AI 通过重构工具组织、技能渐进式披露与中间件上下文注入，将 KOL 找人评测集工具调用通过率从 26% 提至 63%。',
-        rows: [
-          ['入口', '@lessie/cli · mcp-server · skill'],
-          ['CLI', 'v0.11.0 · 14 个 npm 版本'],
-          ['下载量', '两包合计 7,767（含 CI/镜像）'],
-          ['角色', '核心 Agent 研发'],
-        ],
-        sourceLabel: '查看开发者入口',
-        sourceHref: '/cn/projects/lessie-developer-surfaces/',
-        updated: '公开简历记录',
-      },
+    heroSocials: [
+      { kind: 'github', label: 'GitHub (@shanezchang)', href: 'https://github.com/shanezchang', external: true },
+      { kind: 'x', label: 'X (@ShaneZChang)', href: 'https://x.com/shanezchang', external: true },
+      { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/shanezchang/', external: true },
+    ] as ActionIconLink[],
+    showcaseLabel: '精选亮点',
+    showcaseHint: '点击切换预览',
+    showcase: [
       {
         id: 'osko',
         tab: 'Osko',
-        badge: 'Rust · MIT',
-        figure: '47,735 → 223',
-        claim:
-          '用 Rust 写了个带 3 个只读 MCP 工具的个人电脑飞行记录仪，根治 Windows 同目录子进程版本翻转，清理掉四万多条冗余行。',
-        rows: [
-          ['版本', 'v1.8.1 · 2026-12-18'],
-          ['存储', 'SQLite WAL · 33.38 MiB'],
-          ['降频', '失焦轮询 2s → 15s'],
-          ['实测发现', '远程串流 50 W → 息屏 12–20 W'],
+        tabLogo: { src: '/assets/brands/osko.png', mode: 'bleed' },
+        variant: 'image',
+        title: 'Osko',
+        logo: { src: '/assets/brands/osko.png', mode: 'bleed' },
+        badge: 'Rust · 双端开源',
+        teaser: '给个人电脑装上的飞行记录仪——等你发现卡顿再切出监控时，它早就把现场录下来了。',
+        image: {
+          light: '/assets/work/osko-overview-light.webp',
+          dark: '/assets/work/osko-overview-dark.webp',
+          width: 1760,
+          height: 1149,
+          alt: 'Osko 总览界面实拍（随明暗主题切换）',
+        },
+        detailLabel: '了解 Osko',
+        detailHref: '/cn/projects/osko/',
+        actions: [
+          { kind: 'web', label: 'Osko 官网', href: 'https://osko-mac.vercel.app/', external: true },
+          { kind: 'github', label: 'Osko GitHub 仓库', href: 'https://github.com/shanezchang/osko', external: true },
         ],
-        sourceLabel: '查看 Osko 详情',
-        sourceHref: '/cn/projects/osko/',
-        updated: '核验于 2026-12-18',
       },
       {
-        id: 'wiki',
-        tab: 'Wiki',
-        badge: '编译型记忆',
-        figure: '9 天 / 75 篇',
-        claim:
-          '让 Antigravity、Claude Code 和 Codex 共用一个纯 Markdown 的 Git 仓库，替代一次性聊天记忆和临时 RAG。',
-        rows: [
-          ['提交', '12-11 起累计 163 次 Git 提交'],
-          ['分层', '04-Raw 只读 · 01–03 编译'],
-          ['巡检', '每周一 09:30 自动 Lint + TG 汇报'],
-          ['同步', '单一规则母版分发至 3 端'],
+        id: 'duologue',
+        tab: '译声',
+        tabLogo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
+        variant: 'image',
+        title: 'Duologue（译声）',
+        logo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
+        badge: 'v1.1.0 公开版',
+        teaser: '跑在自己电脑上的实时中英会议同传——不必把陌生机器人拉进会议室。',
+        image: {
+          light: '/assets/work/duologue-live.png',
+          width: 560,
+          height: 612,
+          alt: 'Duologue 译声实时双语同传窗口',
+          portrait: true,
+        },
+        detailLabel: '了解译声',
+        detailHref: '/cn/projects/duologue/',
+        actions: [
+          { kind: 'web', label: '译声官网', href: 'https://duologue-meeting.vercel.app/zh/', external: true },
+          { kind: 'github', label: '译声 GitHub 仓库', href: 'https://github.com/shanezchang/meeting-bridge', external: true },
         ],
-        sourceLabel: '了解架构细节',
-        sourceHref: '/cn/projects/walle-wiki/',
-        updated: '核验于 2026-12-19',
       },
-    ] as LedgerEntry[],
-    proofStrip: [
-      { val: '163', label: 'PeopleSearchBench GitHub Stars（40 Forks，EMNLP 2026）' },
-      { val: '7,767', label: '@lessie/cli 与 mcp-server npm 累计下载（含 CI/镜像）' },
-      { val: '10', label: '公开原创 GitHub 仓库（覆盖 Rust / Python / TS / Astro）' },
-      { val: '−37%', label: 'Floyd-Warshall 优化 5,000+ 库位平均拣货路径' },
-    ],
+      {
+        id: 'plotip',
+        tab: '落点',
+        tabLogo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
+        variant: 'image',
+        title: 'Plotip（落点）',
+        logo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
+        badge: '离线地图 · 开源',
+        teaser: '自托管世界地图上的离线 IP 定位与网段浏览——零广告、零账号、零付费密钥。',
+        image: {
+          light: '/assets/work/plotip-preview.png',
+          width: 1440,
+          height: 960,
+          alt: 'Plotip 落点世界地图 IP 查询界面',
+        },
+        detailLabel: '了解落点',
+        detailHref: '/cn/projects/plotip/',
+        actions: [
+          { kind: 'web', label: '落点在线访问', href: 'https://plotip.vercel.app/', external: true },
+          { kind: 'github', label: '落点 GitHub 仓库', href: 'https://github.com/shanezchang/plotip', external: true },
+        ],
+      },
+      {
+        id: 'emnlp',
+        tab: 'EMNLP',
+        tabLogo: { src: '/assets/brands/acl.svg', mode: 'paper', width: 15, height: 10 },
+        variant: 'paper',
+        title: 'PeopleSearchBench',
+        logo: { src: '/assets/brands/acl.svg', mode: 'paper', width: 20, height: 14 },
+        badge: 'EMNLP 2026',
+        teaser: '首个面向 AI 找人智能体的公开评测基准，经同行评审正式收录于国际 NLP 顶会 EMNLP 2026 Industry Track。',
+        paperMeta: {
+          venueLine: 'ACL SIGDAT · Industry Track · 布达佩斯',
+          fullTitle: 'PeopleSearchBench: Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification',
+          anthologyId: 'ACL Anthology · 2026.emnlp-industry.66',
+        },
+        detailLabel: '了解这篇论文',
+        detailHref: '/cn/projects/people-search-bench/',
+        actions: [
+          { kind: 'acl', label: 'ACL Anthology 论文', href: 'https://aclanthology.org/2026.emnlp-industry.66/', external: true },
+          { kind: 'arxiv', label: 'arXiv 预印本', href: 'https://arxiv.org/abs/2603.27476', external: true },
+          { kind: 'github', label: 'GitHub 仓库', href: 'https://github.com/LessieAI/people-search-bench', external: true },
+        ],
+      },
+    ] as ShowcaseSlide[],
+    credentialsLabel: '经历与认可',
+    credentials: [
+      {
+        id: 'emnlp',
+        wideLogo: { src: '/assets/brands/emnlp-2026.png', alt: 'EMNLP 2026 Budapest', width: 840, height: 146 },
+        subtitle: 'ACL 国际顶会 · Industry Track',
+        href: '#research',
+      },
+      {
+        id: 'superlinear',
+        title: '超线性 · Lessie',
+        logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' },
+        subtitle: '核心 AI Agent 与开发者工具',
+        href: '/cn/projects/lessie-developer-surfaces/',
+      },
+      {
+        id: 'tencent',
+        title: '腾讯',
+        logo: { src: '/assets/tencent-logo.avif', mode: 'paper' },
+        subtitle: '前 CSIG 后端与数据工程师',
+        href: '/cn/about/',
+      },
+      {
+        id: 'github',
+        title: '开源社区',
+        logo: { src: '/assets/github.svg', mode: 'mono' },
+        subtitle: '@shanezchang · Rust / Python',
+        href: 'https://github.com/shanezchang',
+        external: true,
+      },
+    ] as CredentialItem[],
+    research: {
+      heading: '学术论文',
+      sub: '把工业界真实的 Agent 评测难题，做成经得起同行评审的公开基准。',
+      badge: 'EMNLP 2026 · Industry Track',
+      role: '通讯作者',
+      venueTag: 'ACL Anthology · SIGDAT',
+      venuePlace: '匈牙利 · 布达佩斯 · 2026 年 10 月',
+      emnlpBg:
+        'EMNLP（自然语言处理实证方法大会）由国际计算语言学学会 ACL 旗下 SIGDAT 主办，是 NLP 与 AI 领域公认的国际顶级学术会议之一。其 Industry Track 专为真正走出实验室、面向真实工业界落地的系统与行业基准设立，经严格同行评审录用。',
+      title: 'PeopleSearchBench',
+      fullTitle: 'Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification',
+      pitch:
+        '我们主导构建并开源了首个专门面向 AI 找人智能体的公开评测基准，覆盖招聘、B2B 拓客、专家检索与达人发现。它跳出容易失真的大模型主观打分，改用可独立溯源的真实世界核验重新定义“找得准”。论文已正式收录于 ACL Anthology（2026.emnlp-industry.66）。',
+      detailLabel: '查看完整介绍与细节',
+      detailHref: '/cn/projects/people-search-bench/',
+      links: [
+        { kind: 'acl', label: 'ACL Anthology', href: 'https://aclanthology.org/2026.emnlp-industry.66/', external: true },
+        { kind: 'arxiv', label: 'arXiv', href: 'https://arxiv.org/abs/2603.27476', external: true },
+        { kind: 'github', label: 'GitHub', href: 'https://github.com/LessieAI/people-search-bench', external: true },
+      ] as ActionIconLink[],
+    },
     sections: {
-      workTitle: '代表作品',
-      workSub: '论文、系统工具与安静的个人小软件——全部对应真实可运行的代码与可核验数字。',
+      workTitle: '亲手做的作品',
+      workSub: '系统工具、桌面客户端与 Agent 生态——点卡片看背后的故事，点图标直达 GitHub 与官网。',
       workMore: '全部 9 个项目',
-      moreTools: '顺手造的工具与底座',
+      moreTools: '更多小工具与实验',
+      detailsLabel: '查看详情',
       writingTitle: '最新文章',
       writingSub: '只写亲手在跑、在改、在踩坑的一手笔记，不做二手 AI 新闻搬运。',
       writingMore: '全部文章',
@@ -428,39 +617,42 @@ export const copy = {
       {
         name: 'GitHub',
         handle: '@shanezchang',
-        note: '源码、发行版与 10 个公开原创仓库。',
+        note: '源码、发行版与开源小工具。',
         href: 'https://github.com/shanezchang',
-        icon: '/assets/github.svg',
+        kind: 'github' as LinkKind,
       },
       {
         name: '小红书',
         handle: 'Shane做外贸AI',
         note: '文字卡片切片、录屏拆解与日常工程实验（站内搜昵称）。',
+        kind: 'note' as LinkKind,
       },
       {
         name: '微信公众号',
         handle: '建设中 · 同步本站长文',
         note: '深度工程复盘首发后同步；现可先通过 RSS 订阅本站。',
+        kind: 'chat' as LinkKind,
       },
       {
         name: 'X (Twitter)',
         handle: '@ShaneZChang',
         note: '英文版本发布、评测观察与短工程帖。',
         href: 'https://x.com/shanezchang',
-        icon: '/assets/x.svg',
+        kind: 'x' as LinkKind,
       },
       {
         name: 'LinkedIn',
         handle: 'in/shanezchang',
         note: '职业履历、论文与同行联系。',
         href: 'https://www.linkedin.com/in/shanezchang/',
-        icon: '/assets/linkedin.svg',
+        kind: 'linkedin' as LinkKind,
       },
       {
         name: 'Email / RSS / llms.txt',
         handle: SITE_EMAIL,
         note: '技术交流与合作直接发邮件；机器与阅读器走页脚 RSS 与 llms.txt。',
         href: `mailto:${SITE_EMAIL}`,
+        kind: 'mail' as LinkKind,
       },
     ],
     footer: {
@@ -530,21 +722,25 @@ export const copy = {
       {
         date: '2025.05 – 至今',
         title: 'AI Agent 研发工程师 · 超线性科技',
+        logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' } as BrandMarkSpec,
         body: '负责核心多 Agent 架构、工具调用优化（KOL 找人评测通过率 26% → 63%）、评测体系与 CLI / MCP / Skill 开发者入口。PeopleSearchBench 通讯作者（EMNLP 2026 Industry Track）。',
       },
       {
         date: '2023.08 – 2025.05',
         title: '后端工程师 · 扬腾数智科技',
+        logo: { src: '/assets/yangteng-logo.svg', mode: 'paper' } as BrandMarkSpec,
         body: '3 人团队 3 个月自建 WMS 替换 Odoo（日操作 30,000+ 次）。主导 Floyd-Warshall 拣货路径优化（5,000+ 库位，平均路径缩短 37%），慢 SQL 降 80%（3.2s → 0.8s），接入德国仓机器人，通过德勤 IPO 审计与 GDPR。',
       },
       {
         date: '2022.07 – 2023.08',
         title: '后端 / 数据工程师 · 腾讯（CSIG）',
+        logo: { src: '/assets/tencent-logo.avif', mode: 'paper' } as BrandMarkSpec,
         body: '搭建 Kafka + K8s 亿级广告采集底座，调优分片 Redis Bloom Filter（误判率 < 0.1%），基于 Trie 树匹配 1 亿+ 企业名（涉诈线索 50 → 2,000 条/天，有效广告主识别率 30% → 95%），并负责腾讯云品牌保护 Go 后端。',
       },
       {
         date: '2018 – 2022',
         title: '理学学士 · 深圳大学',
+        logo: { src: '/assets/szu-logo.png', mode: 'paper' } as BrandMarkSpec,
         body: '数学科学学院 · 数学与应用数学专业。',
       },
     ],

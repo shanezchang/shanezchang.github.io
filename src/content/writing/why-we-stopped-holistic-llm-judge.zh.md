@@ -4,6 +4,7 @@ slug: "why-we-stopped-holistic-llm-judge"
 lang: "zh"
 date: "2026-12-19"
 summary: "让大模型整体给 AI 找人结果打分，会同时栽在知识过期、分数漂移和循环论证上。本文拆解 EMNLP 2026 论文 PeopleSearchBench 的条件拆解与外部核验方案，以及它如何逼近双人盲审天花板（κ = 0.84 vs 0.87）。"
+teaser: "让 AI 给 AI 打 1–10 分，就像让每家餐馆各自写 Yelp 好评。聊聊我们怎么推翻整体打分、重写找人 Agent 评测基准，并把它送进 EMNLP 2026。"
 tags:
   - Eval
   - Agent
@@ -13,7 +14,7 @@ evidence: "L1 · PUBLIC"
 pair: "why-we-stopped-holistic-llm-judge"
 ---
 
-*先交代背景与利益声明：本文基于我 2026 年 4 月写的英文技术博文精修，介绍我们团队开源的 [PeopleSearchBench](https://github.com/LessieAI/people-search-bench)（[arXiv:2603.27476](https://arxiv.org/abs/2603.27476)，EMNLP 2026 Industry Track，MIT 协议，截至 2026 年 12 月 163 Stars / 40 Forks）。这是一个 10 人合作的团队工作，我排第 4 作者兼通讯作者，目前也在 Superlinear 负责 Lessie AI 的核心 Agent 系统。*
+*先交代背景与利益声明：本文基于我 2026 年 4 月写的英文技术博文精修，介绍我们团队开源的 [PeopleSearchBench](https://github.com/LessieAI/people-search-bench)（[ACL Anthology](https://aclanthology.org/2026.emnlp-industry.66/) · [arXiv:2603.27476](https://arxiv.org/abs/2603.27476)，EMNLP 2026 Industry Track，MIT 协议）。这是一个 13 人合作的团队工作，我排第 4 作者兼通讯作者，目前也在 Superlinear 负责 Lessie AI 的核心 Agent 系统。*
 
 2026 年初，我们团队碰上一个听起来很简单的需求：横向对比市面上的 AI 找人工具。
 

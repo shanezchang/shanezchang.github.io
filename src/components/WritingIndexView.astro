@@ -38,7 +38,7 @@ const tags = Array.from(new Set(posts.flatMap((p) => p.data.tags)));
         <span class="post-date">{post.data.date}</span>
         <div class="post-main">
           <h3>{post.data.title}</h3>
-          <p>{post.data.summary}</p>
+          <p>{post.data.teaser ?? post.data.summary}</p>
         </div>
         <div class="post-tags">
           <span class="tag tag-accent tnum">{post.data.readingMinutes} {t.pages.minRead}</span>

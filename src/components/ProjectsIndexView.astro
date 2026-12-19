@@ -1,6 +1,8 @@
 ---
 import { copy } from '../data/site';
 import { projects, type Lang } from '../data/projects';
+import BrandMark from './BrandMark.astro';
+import LinkIcon from './LinkIcon.astro';
 
 interface Props {
   lang: Lang;
@@ -9,6 +11,22 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
+const resolveLink = (href: string, external?: boolean) => (external ? href : `${base}${href}`);
+const indexOrder = [
+  'osko',
+  'duologue',
+  'people-search-bench',
+  'plotip',
+  'sideword',
+  'sayly',
+  'watchface-lab',
+  'lessie-developer-surfaces',
+  'walle-wiki',
+];
+const orderedProjects = [
+  ...indexOrder.map((s) => projects.find((p) => p.slug === s)).filter((p): p is (typeof projects)[number] => Boolean(p)),
+  ...projects.filter((p) => !indexOrder.includes(p.slug)),
+];
 ---
 
 <header class="page-head">
@@ -32,37 +50,73 @@ const base = lang === 'zh' ? '/cn' : '';
 
 <section class="band" style="padding-top: 20px;" aria-label={t.pages.projectsTitle}>
   <div class="feature-stack">
-    {projects.map((p, idx) => (
-      <a
-        class={`feature-row${!p.cover ? '' : idx % 2 === 1 ? ' feature-row--flip' : ''}`}
-        href={`${base}/projects/${p.slug}/`}
-        data-project-cat={p.category}
-        style={!p.cover ? 'grid-template-columns: minmax(0, 1fr);' : undefined}
-      >
-        {p.cover && (
-          <div class={`plate${p.cover.portrait ? ' plate--portrait' : ''}`}>
-            {p.cover.dark ? (
-              <>
-                <img class="img-light" src={p.cover.light} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
-                <img class="img-dark" src={p.cover.dark} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
-              </>
-            ) : (
-              <img src={p.cover.light} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
-            )}
+    {orderedProjects.map((p, idx) => {
+      const quickLinks = p.links.filter((l) => l.shortLabel);
+      const isPaper = p.slug === 'people-search-bench';
+      return (
+        <article
+          class={`feature-row${!p.cover ? '' : idx % 2 === 1 ? ' feature-row--flip' : ''}`}
+          data-project-cat={p.category}
+          style={!p.cover ? 'grid-template-columns: minmax(0, 1fr);' : undefined}
+        >
+          {isPaper ? (
+            <div class="plate plate--paper">
+              <div class="plaque-mini plaque-mini--lg">
+                <div class="plaque-mini-emblem">
+                  <img src="/assets/brands/emnlp-2026.png" width="840" height="146" alt="EMNLP 2026 Budapest official logo" loading="eager" />
+                </div>
+                <div class="plaque-mini-venue">{p.status[lang]}</div>
+                <div class="plaque-mini-title">PeopleSearchBench: Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification</div>
+                <div class="plaque-mini-foot">
+                  <span>ACL Anthology · 2026.emnlp-industry.66</span>
+                  <img src="/assets/brands/lessie.svg" width="16" height="16" alt="" loading="eager" />
+                </div>
+              </div>
+            </div>
+          ) : p.cover ? (
+            <div class={`plate${p.cover.portrait ? ' plate--portrait' : ''}`}>
+              {p.cover.dark ? (
+                <>
+                  <img class="img-light" src={p.cover.light} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
+                  <img class="img-dark" src={p.cover.dark} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
+                </>
+              ) : (
+                <img src={p.cover.light} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
+              )}
+            </div>
+          ) : null}
+          <div class="feature-copy">
+            <div class="feature-meta">
+              <span class="tag tag-accent">{p.status[lang]}</span>
+              <span class="tnum">{p.year}</span>
+              <span>{p.stack.slice(0, 3).join(' · ')}</span>
+            </div>
+            <h3 class="title-with-mark">
+              <BrandMark logo={p.logo} size="md" />
+              <a class="card-link" href={`${base}/projects/${p.slug}/`}>{p.name[lang]}</a>
+            </h3>
+            <p>{p.teaser[lang]}</p>
+            <div class="card-footer">
+              <span class="card-footer-hint" aria-hidden="true">{t.sections.detailsLabel}</span>
+              <div class="action-row">
+                {quickLinks.map((lk) => (
+                  <a
+                    class="pill-link"
+                    href={resolveLink(lk.href, lk.external)}
+                    target={lk.external ? '_blank' : undefined}
+                    rel={lk.external ? 'noopener noreferrer' : undefined}
+                    aria-label={`${p.name[lang]} — ${lk.label[lang]}`}
+                  >
+                    <LinkIcon kind={lk.kind} size={13} />
+                    <span>{lk.shortLabel?.[lang] ?? lk.label[lang]}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
-        )}
-        <div class="feature-copy">
-          <div class="feature-meta">
-            <span class="tag tag-accent">{p.status[lang]}</span>
-            <span class="tnum">{p.year}</span>
-            <span>{p.stack.slice(0, 3).join(' · ')}</span>
-          </div>
-          <h3>{p.name[lang]}</h3>
-          <p>{p.summary[lang]}</p>
-          <div class="feature-proof">{p.proof[lang]}</div>
-        </div>
-      </a>
-    ))}
+        </article>
+      );
+    })}
   </div>
 </section>
 

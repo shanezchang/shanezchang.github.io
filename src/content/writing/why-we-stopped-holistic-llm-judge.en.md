@@ -4,6 +4,7 @@ slug: "why-we-stopped-holistic-llm-judge"
 lang: "en"
 date: "2026-12-19"
 summary: "Asking an LLM to score AI people-search results on a 1–10 scale failed on stale knowledge, score drift, and circularity. Here is how Criteria-Grounded Verification reached 86.5% agreement with human annotators (κ = 0.84) against a double-blind human ceiling of κ = 0.87."
+teaser: "Letting an AI grade another AI on a 1–10 scale is like letting restaurants write their own Yelp reviews. How we redesigned people-search evaluation from the ground up — and got it published at EMNLP 2026."
 tags:
   - Eval
   - Agent
@@ -13,7 +14,7 @@ evidence: "L1 · PUBLIC"
 pair: "why-we-stopped-holistic-llm-judge"
 ---
 
-*An adapted version of the engineering write-up I originally drafted in April 2026 for [PeopleSearchBench](https://github.com/LessieAI/people-search-bench) ([arXiv:2603.27476](https://arxiv.org/abs/2603.27476), EMNLP 2026 Industry Track, MIT-licensed — 163 GitHub stars and 40 forks as of December 2026). Full disclosure up front: this was a ten-author team effort, I am fourth author and corresponding author, and I work on the core agent system behind Lessie AI at Superlinear.*
+*An adapted version of the engineering write-up I originally drafted in April 2026 for [PeopleSearchBench](https://github.com/LessieAI/people-search-bench) ([ACL Anthology](https://aclanthology.org/2026.emnlp-industry.66/) · [arXiv:2603.27476](https://arxiv.org/abs/2603.27476), EMNLP 2026 Industry Track, MIT-licensed). Full disclosure up front: this was a 13-author team effort, I am fourth author and corresponding author, and I work on the core agent system behind Lessie AI at Superlinear.*
 
 Earlier this year, our team ran into a problem that should have been straightforward: comparing AI people-search tools.
 

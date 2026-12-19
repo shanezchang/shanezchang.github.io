@@ -4,6 +4,7 @@ slug: "compiled-llm-wiki-instead-of-rag"
 lang: "en"
 date: "2026-12-19"
 summary: "Why I skipped traditional RAG for personal notes and built a compiled LLM Wiki with Obsidian, plain Markdown, and a single-branch Git repo: 75 notes and 163 commits in 9 days, shared across three AI coding tools."
+teaser: "Instead of stuffing personal notes into a vector database, I let three AI coding tools share and maintain one plain-Markdown Git repo — with an automated Monday checkup."
 tags:
   - Agent
   - Tools

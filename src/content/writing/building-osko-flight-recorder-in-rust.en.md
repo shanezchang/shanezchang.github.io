@@ -4,6 +4,7 @@ slug: "building-osko-flight-recorder-in-rust"
 lang: "en"
 date: "2026-12-19"
 summary: "Task Manager always looks innocent two seconds after a stutter ends. So I built Osko—a MIT-licensed Rust + SQLite WAL flight recorder with three read-only MCP tools—caught a 47,735-row ping-pong bug in my own schema, and found my RTX 5070 Ti sitting at ~50W during remote streaming."
+teaser: "Task Manager always looks innocent two seconds after a stutter ends. Building a quiet Rust black box caught a surprise bug in my own database — and a quiet hardware leak hiding in plain sight."
 tags:
   - Systems
   - Tools

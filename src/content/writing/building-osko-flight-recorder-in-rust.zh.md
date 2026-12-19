@@ -4,6 +4,7 @@ slug: "building-osko-flight-recorder-in-rust"
 lang: "zh"
 date: "2026-12-19"
 summary: "每次电脑卡完再打开任务管理器，一切都风平浪静。我用 Rust、SQLite WAL 和三个只读 MCP 工具写了个开源跨平台飞行记录仪 Osko，先抓出自己 47,735 行的表膨胀 Bug，又顺手抓出 RTX 5070 Ti 远程串流待机吃掉约 50W。"
+teaser: "每次电脑卡完再按出任务管理器，曲线永远风平浪静。用 Rust 写了个本地黑匣子后，抓出来的第一个异常竟在自己身上。"
 tags:
   - Systems
   - Tools

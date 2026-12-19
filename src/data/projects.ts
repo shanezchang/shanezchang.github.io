@@ -1,3 +1,5 @@
+import type { BrandMarkSpec, LinkKind } from './brand';
+
 export type Lang = 'en' | 'zh';
 export type ProjectCategory = 'ai' | 'tools' | 'systems';
 
@@ -18,18 +20,31 @@ export interface ProjectImage {
 
 export interface ProjectLink {
   label: BiText;
+  shortLabel?: BiText;
   href: string;
+  kind: LinkKind;
   external?: boolean;
 }
 
 export interface Project {
   slug: string;
   name: BiText;
+  logo: BrandMarkSpec;
   tagline: BiText;
+  teaser: BiText;
+  hook?: BiText;
   summary: BiText;
+  venueBanner?: {
+    logoSrc: string;
+    logoAlt: string;
+    logoWidth: number;
+    logoHeight: number;
+    label: BiText;
+    background: BiText;
+    citation: string;
+  };
   category: ProjectCategory;
-  featured?: boolean;
-  homeLedger?: boolean;
+  homeCard?: 'flagship' | 'tool';
   year: string;
   status: BiText;
   stack: string[];
@@ -49,31 +64,47 @@ export const projects: Project[] = [
   {
     slug: 'people-search-bench',
     name: { en: 'PeopleSearchBench', zh: 'PeopleSearchBench' },
+    logo: { src: '/assets/brands/acl.svg', mode: 'paper', width: 22, height: 15 },
     tagline: {
-      en: 'Open benchmark for AI people-search agents, verified against live web evidence',
-      zh: '首个面向找人 AI Agent 的开源评测基准，逐条联网核验而非模型打分',
+      en: 'First open benchmark for AI people-search agents — published at EMNLP 2026 Industry Track',
+      zh: '首个面向 AI 找人智能体的开源评测基准，收录于 EMNLP 2026 Industry Track',
+    },
+    teaser: {
+      en: 'Published at EMNLP 2026 Industry Track (ACL Anthology). Replaces subjective model scoring with real-world, evidence-backed verification across recruiting, B2B prospecting, expert discovery, and creator search.',
+      zh: '收录于国际 NLP 顶会 EMNLP 2026 Industry Track。跳出容易失真的大模型主观打分，用可独立溯源的真实世界核验重新定义 AI 找人能力。',
     },
     summary: {
       en: '119 multilingual queries across recruiting, B2B prospecting, expert search, and influencer discovery. Instead of asking a model for a holistic score, every query is split into checkable criteria and verified against live web sources.',
       zh: '覆盖招聘、B2B 拓客、专家检索与达人发现四个场景、共 119 条多语种查询。不让大模型直接给整体打分，而是把查询拆成可独立核查的条件，逐人逐条对照实时网页证据验证。',
     },
+    venueBanner: {
+      logoSrc: '/assets/brands/emnlp-2026.png',
+      logoAlt: 'EMNLP 2026 Budapest official logo',
+      logoWidth: 840,
+      logoHeight: 146,
+      label: { en: 'Published Venue · ACL SIGDAT', zh: '录用会议 · ACL SIGDAT' },
+      background: {
+        en: 'EMNLP (Empirical Methods in Natural Language Processing) is organized by ACL’s SIGDAT and stands as one of the world’s premier international conferences in AI and language technologies. Its Industry Track spotlights peer-reviewed systems and benchmarks built for real-world deployment.',
+        zh: 'EMNLP（自然语言处理实证方法大会）由国际计算语言学学会 ACL 旗下 SIGDAT 主办，是 NLP 与 AI 领域公认的国际顶级学术会议之一。其 Industry Track 专为走出实验室、面向真实工业界落地的系统与行业基准设立，经严格同行评审录用。',
+      },
+      citation: 'Proceedings of EMNLP 2026: Industry Track · Budapest, Oct 2026 · DOI: 10.18653/2026.emnlp-industry.66',
+    },
     category: 'ai',
-    featured: true,
     year: '2026',
     status: { en: 'EMNLP 2026 Industry Track', zh: 'EMNLP 2026 Industry Track' },
     stack: ['Python', 'Evaluation Harness', 'Tavily Search', 'MIT'],
     role: {
-      en: 'Corresponding author (4th of 10) · Lessie AI team',
-      zh: '通讯作者（10 人作者第 4）· Lessie AI 团队',
+      en: 'Corresponding author (4th of 13) · Lessie AI team',
+      zh: '通讯作者（13 人作者第 4）· Lessie AI 团队',
     },
     proof: {
-      en: '163 GitHub stars · 40 forks · κ = 0.84 vs. human consensus (200 pairs) · Overall 65.2',
-      zh: '163 GitHub Stars · 40 Forks · 200 对人工校验 κ = 0.84 · 总榜 65.2',
+      en: 'EMNLP 2026 · ACL Anthology 2026.emnlp-industry.66 · MIT Open Source',
+      zh: 'EMNLP 2026 · ACL Anthology 2026.emnlp-industry.66 · MIT 开源',
     },
     specs: [
-      { label: { en: 'Dataset', zh: '数据集规模' }, value: { en: '119 queries · 4 languages', zh: '119 条查询 · 4 种语言' } },
+      { label: { en: 'Venue', zh: '录用会议' }, value: { en: 'EMNLP 2026 · Industry Track', zh: 'EMNLP 2026 · Industry Track' } },
+      { label: { en: 'Anthology ID', zh: '论文编号' }, value: { en: '2026.emnlp-industry.66', zh: '2026.emnlp-industry.66' } },
       { label: { en: 'Human agreement', zh: '人工一致性' }, value: { en: '86.5% (κ = 0.84, n = 200)', zh: '86.5%（κ = 0.84，n = 200）' } },
-      { label: { en: 'Published', zh: '发布日期' }, value: { en: 'arXiv · 2026-03-29', zh: 'arXiv · 2026-03-29' } },
     ],
     why: [
       {
@@ -117,24 +148,34 @@ export const projects: Project[] = [
       },
     },
     links: [
-      { label: { en: 'Paper on arXiv', zh: 'arXiv 论文' }, href: 'https://arxiv.org/abs/2603.27476', external: true },
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/LessieAI/people-search-bench', external: true },
-      { label: { en: 'Read the essay', zh: '阅读深度文章' }, href: '/writing/why-we-stopped-holistic-llm-judge/' },
+      { label: { en: 'ACL Anthology', zh: 'ACL Anthology 论文' }, shortLabel: { en: 'ACL', zh: 'ACL' }, href: 'https://aclanthology.org/2026.emnlp-industry.66/', kind: 'acl', external: true },
+      { label: { en: 'Paper on arXiv', zh: 'arXiv 预印本' }, shortLabel: { en: 'arXiv', zh: 'arXiv' }, href: 'https://arxiv.org/abs/2603.27476', kind: 'arxiv', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/LessieAI/people-search-bench', kind: 'github', external: true },
+      { label: { en: 'Read the essay', zh: '阅读深度文章' }, href: '/writing/why-we-stopped-holistic-llm-judge/', kind: 'essay' },
     ],
   },
   {
     slug: 'osko',
     name: { en: 'Osko', zh: 'Osko' },
+    logo: { src: '/assets/brands/osko.png', mode: 'bleed' },
     tagline: {
       en: 'Persistent flight recorder for personal computers — built in Rust with read-only MCP',
       zh: '用 Rust 写的个人电脑常驻飞行记录仪，支持历史回放、能耗账单与只读 MCP',
+    },
+    teaser: {
+      en: 'By the time you open Activity Monitor after a stutter, the culprit is gone. Osko runs silently in Rust so you can rewind what really happened — and see where your power actually goes, without sending a byte to the cloud.',
+      zh: '电脑卡一下再打开任务管理器，现场早已消失。Osko 用 Rust 在后台安静常驻，让你随时倒带看清刚才发生了什么、电都花在了哪，且全部数据留在本地。',
+    },
+    hook: {
+      en: 'Also exposes a read-only MCP bridge so local AI agents can inspect past spikes for you.',
+      zh: '内置只读 MCP 接口，本地 AI 助手也能直接替你回放刚才的异常现场。',
     },
     summary: {
       en: 'A lightweight local daemon that records CPU, GPU, memory, power, and app-level telemetry into SQLite WAL so you can replay why a machine stuttered ten minutes ago — without keeping Activity Monitor open or shipping data to a cloud.',
       zh: '轻量级本地常驻守护进程，将硬件负载、功耗与应用画像写入 SQLite WAL。不必一直盯着任务管理器，也能随时回放十分钟前电脑为什么卡顿、某款软件一个月吃了多少电，且全部数据留在本地。',
     },
     category: 'systems',
-    featured: true,
+    homeCard: 'flagship',
     year: '2026',
     status: { en: 'v1.8.1 · MIT Open Source', zh: 'v1.8.1 · MIT 开源' },
     stack: ['Rust', 'SQLite WAL', 'Tauri v2', 'SwiftUI', 'MCP (stdio)'],
@@ -211,24 +252,33 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: { en: 'Product website', zh: '项目官网' }, href: 'https://osko-mac.vercel.app/', external: true },
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/shanezchang/osko', external: true },
-      { label: { en: 'Read the essay', zh: '阅读深度文章' }, href: '/writing/building-osko-flight-recorder-in-rust/' },
+      { label: { en: 'Product website', zh: '项目官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://osko-mac.vercel.app/', kind: 'web', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/osko', kind: 'github', external: true },
+      { label: { en: 'Read the essay', zh: '阅读深度文章' }, href: '/writing/building-osko-flight-recorder-in-rust/', kind: 'essay' },
     ],
   },
   {
     slug: 'duologue',
     name: { en: 'Duologue', zh: 'Duologue（译声）' },
+    logo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
     tagline: {
       en: 'Personal Mandarin–English meeting interpreter with no bot joining the call',
       zh: '不拉机器人进会的个人中英双语会议同传客户端',
+    },
+    teaser: {
+      en: 'A compact desktop client that sits beside any meeting app, streams live Chinese subtitles, and routes translated English straight into your call — no guest bot, no backend, and nothing recorded.',
+      zh: '停靠在任意会议软件旁边的轻量小窗：实时显示中文字幕，并把你说的话译成英文送进会议——不拉机器人进场、不建后端、不留录音。',
+    },
+    hook: {
+      en: 'App-scoped OS audio capture on macOS & Windows, with locally encrypted personal glossaries.',
+      zh: '按应用精准采集系统音频，双端支持，个人术语库全程本地加密。',
     },
     summary: {
       en: 'Runs locally on your laptop alongside any meeting app. Captures only the selected app’s audio via WASAPI or ScreenCaptureKit, shows live Chinese subtitles, and routes translated English through a virtual microphone — no account, no backend, no call recording stored.',
       zh: '运行在个人电脑本地，配合任意会议软件使用。只采集指定会议应用的音频，实时显示简体中文字幕，并通过虚拟麦克风将普通话译成英文送入会议——无需对方安装、不建后端、不落盘录音。',
     },
     category: 'tools',
-    featured: true,
+    homeCard: 'flagship',
     year: '2026',
     status: { en: 'v1.1.0 Public · 1.2.0 in branch', zh: 'v1.1.0 公开 · 1.2.0 本地重构中' },
     stack: ['Python', 'PySide6', 'WASAPI / ScreenCaptureKit', 'Gemini API', 'MIT'],
@@ -305,23 +355,28 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: { en: 'Product website', zh: '中文官网' }, href: 'https://duologue-meeting.vercel.app/zh/', external: true },
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/shanezchang/meeting-bridge', external: true },
+      { label: { en: 'Product website', zh: '中文官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://duologue-meeting.vercel.app/zh/', kind: 'web', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/meeting-bridge', kind: 'github', external: true },
     ],
   },
   {
     slug: 'walle-wiki',
     name: { en: 'WALLE LLM Wiki', zh: 'WALLE LLM Wiki' },
+    logo: { src: '/assets/brands/obsidian.svg', mode: 'framed' },
     tagline: {
       en: 'One Markdown + Git repo maintained by three AI coding agents instead of RAG',
-      zh: '让三个 AI 编程助手共同维护一个纯 Markdown 的 Git 仓库，替代一次性 RAG',
+      zh: '三个 AI 编程助手共用一个纯 Markdown 的 Git 仓库，替代一次性 RAG',
+    },
+    teaser: {
+      en: 'Instead of stuffing notes into a vector store, Obsidian is the IDE, three AI agents are the maintainers, and a single Git repo compiles itself — with an automated Monday morning health check.',
+      zh: '把长期知识当成源代码来管：Obsidian 当 IDE，三个 AI 助手当维护程序员，每周一自动做一次体检与修复。',
     },
     summary: {
       en: 'Inspired by Andrej Karpathy’s LLM Wiki note: Obsidian is the IDE, AI agents (Antigravity, Claude Code, Codex) are the maintainers, and a single private Git repo is the compiled knowledge codebase — complete with automated weekly linting.',
       zh: '受 Karpathy 的 LLM Wiki 思路启发：Obsidian 是 IDE，三个 AI 助手（Antigravity、Claude Code、Codex）是维护程序员，一个私有 Git 仓库就是持续编译的知识代码库，并配每周一自动体检与修复。',
     },
     category: 'ai',
-    homeLedger: true,
+    homeCard: 'tool',
     year: '2026',
     status: { en: 'Active · Private repo', zh: '持续运行 · 私有仓' },
     stack: ['Obsidian', 'Markdown', 'Git', 'PowerShell', 'Python'],
@@ -370,22 +425,27 @@ export const projects: Project[] = [
 └── _system/             # index.md · log.md · lint-wiki.ps1 · weekly-lint.py`,
     },
     links: [
-      { label: { en: 'Read the full write-up', zh: '阅读完整实战文章' }, href: '/writing/compiled-llm-wiki-instead-of-rag/' },
+      { label: { en: 'Read the full write-up', zh: '阅读完整实战文章' }, shortLabel: { en: 'Essay', zh: '文章' }, href: '/writing/compiled-llm-wiki-instead-of-rag/', kind: 'essay' },
     ],
   },
   {
     slug: 'plotip',
     name: { en: 'Plotip', zh: 'Plotip（落点）' },
+    logo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
     tagline: {
-      en: 'Quiet, offline IP geolocation and regional CIDR explorer with zero paid map APIs',
-      zh: '离线 IP 地理定位与区域 CIDR 浏览工具，零付费地图 API、零外部数据库',
+      en: 'Offline IP geolocation and regional CIDR explorer with zero paid map APIs',
+      zh: '离线 IP 地理定位与区域 CIDR 浏览工具，零付费地图 API',
+    },
+    teaser: {
+      en: 'Inspect any IPv4 or IPv6 address on a self-hosted world map, or click a region to copy exact CIDRs. No ads, no accounts, and no raw database leaked to the browser.',
+      zh: '在自托管世界地图上查询任意 IP 或按区域复制精确 CIDR，无广告、无账号，浏览器从不下载原始库。',
     },
     summary: {
       en: 'Look up any IPv4 or IPv6 address on a self-hosted world map, or click a country or state to inspect its IP ranges and copy exact CIDRs. Bundled read-only SQLite and XDB snapshots run entirely on the server.',
       zh: '在自托管世界地图上查询任意 IPv4 / IPv6 地址，或点击国家与州省浏览网段并复制精确 CIDR。内置只读 SQLite 索引与 XDB 快照，无需账号、外部数据库或付费地图 Key。',
     },
     category: 'tools',
-    homeLedger: true,
+    homeCard: 'tool',
     year: '2026',
     status: { en: 'Open Source', zh: '开源' },
     stack: ['TypeScript', 'MapLibre', 'FastAPI', 'SQLite', 'uv'],
@@ -440,23 +500,28 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: { en: 'Live website', zh: '在线访问' }, href: 'https://plotip.vercel.app/', external: true },
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/shanezchang/plotip', external: true },
+      { label: { en: 'Live website', zh: '在线访问' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://plotip.vercel.app/', kind: 'web', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/plotip', kind: 'github', external: true },
     ],
   },
   {
     slug: 'sideword',
     name: { en: 'Sideword', zh: 'Sideword' },
+    logo: { src: '/assets/brands/sideword.svg', mode: 'framed' },
     tagline: {
-      en: 'A quiet, offline, keyboard-first English vocabulary tool in your terminal',
+      en: 'Quiet, offline, keyboard-first English vocabulary in your terminal',
       zh: '安静、离线、纯键盘驱动的终端英文背词工具',
+    },
+    teaser: {
+      en: 'Vocabulary practice stripped of streaks and pop-ups — a calm five-word CLI window with spaced review, pronunciation, and zero accounts or telemetry.',
+      zh: '去掉打卡和弹窗干扰，把背单词做成随手敲一下就能打开的终端五词窗口，纯离线、零遥测。',
     },
     summary: {
       en: 'Built so practicing English feels like using a crisp CLI utility instead of a noisy gamified app. Tracks progress with spaced review, plays pronunciation, and uses zero accounts, servers, or telemetry.',
       zh: '不想被花哨的打卡和弹窗打断，所以把背单词做成了一款干净的终端工具。支持间隔复习与发音，无账号、无服务器、无遥测，学习时完全离线。',
     },
     category: 'tools',
-    homeLedger: true,
+    homeCard: 'tool',
     year: '2026',
     status: { en: 'v0.4.0-beta.1 · Open Source', zh: 'v0.4.0-beta.1 · 开源' },
     stack: ['Python', 'Terminal UI', 'Spaced Review'],
@@ -496,23 +561,28 @@ export const projects: Project[] = [
       },
     },
     links: [
-      { label: { en: 'Website', zh: '项目官网' }, href: 'https://sideword.vercel.app/', external: true },
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/shanezchang/sideword', external: true },
+      { label: { en: 'Website', zh: '项目官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://sideword.vercel.app/', kind: 'web', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/sideword', kind: 'github', external: true },
     ],
   },
   {
     slug: 'sayly',
     name: { en: 'Sayly', zh: 'Sayly' },
+    logo: { src: '/assets/brands/sayly.svg', mode: 'bleed' },
     tagline: {
-      en: 'Describe a situation, get the English a native speaker would actually say',
+      en: 'Describe a situation, get the English a native speaker actually says',
       zh: '描述一个生活或工作场景，返回母语者真正会说的地道英文',
+    },
+    teaser: {
+      en: 'Dictionaries translate words, not awkward moments. Sayly wraps your existing local Claude CLI so you get idiomatic phrasing with zero extra API keys.',
+      zh: '词典只翻单个词，不翻具体语境。直接复用本机已登录 CLI，无需额外 API Key 就能拿到不带教科书腔的说法。',
     },
     summary: {
       en: 'Companion tool to Sideword and Duologue. Next.js 16 frontend over a FastAPI backend that invokes your local Claude CLI via subprocess — reusing an existing subscription with no extra API key.',
       zh: '与 Sideword、Duologue 同属个人英语小工具。Next.js 16 前端配 FastAPI 后端，通过子进程调用本机 Claude CLI，直接复用已有订阅、无需额外 API Key，并附简短中文用法提示。',
     },
     category: 'ai',
-    homeLedger: true,
+    homeCard: 'tool',
     year: '2026',
     status: { en: 'Open Source', zh: '开源' },
     stack: ['Next.js 16', 'TypeScript', 'FastAPI', 'Claude CLI'],
@@ -539,21 +609,27 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/shanezchang/sayly', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/sayly', kind: 'github', external: true },
     ],
   },
   {
     slug: 'watchface-lab',
     name: { en: 'Watch Face Lab', zh: 'Watch Face Lab' },
+    logo: { src: '/assets/brands/watchface-lab.png', mode: 'bleed' },
     tagline: {
       en: 'Source-built watchOS app for browsing and displaying Apple Watch faces',
       zh: '开源 watchOS 表盘浏览与全屏显示应用',
+    },
+    teaser: {
+      en: 'A weekend curiosity project in Objective-C and Xcode — exploring how watchOS renders built-in watch faces, with clean preview, switching, and persisted selection.',
+      zh: '一次周末 Objective-C 好奇心实验：深入 watchOS 系统渲染器，在手表上分类浏览、切换并记住内置表盘样式。',
     },
     summary: {
       en: 'A weekend curiosity project in Objective-C and Xcode: renders built-in watchOS faces through the system renderer with categories, preview, switching, and persisted selection on Apple Watch.',
       zh: '一次周末好奇心实验（Objective-C + Xcode）：通过 watchOS 系统渲染器呈现设备内置表盘样式，提供分类、预览、切换，并在手表上记住所选样式。',
     },
     category: 'systems',
+    homeCard: 'tool',
     year: '2026',
     status: { en: 'Source-built · Open Source', zh: '源码构建 · 开源' },
     stack: ['Objective-C', 'watchOS', 'Xcode'],
@@ -589,21 +665,27 @@ export const projects: Project[] = [
       },
     },
     links: [
-      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, href: 'https://github.com/shanezchang/watchface-lab', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/watchface-lab', kind: 'github', external: true },
     ],
   },
   {
     slug: 'lessie-developer-surfaces',
     name: { en: 'Lessie CLI, MCP & Skill', zh: 'Lessie CLI / MCP / Skill' },
+    logo: { src: '/assets/brands/lessie.svg', mode: 'mono' },
     tagline: {
-      en: 'One people-search agent capability set packaged for terminals, Claude Desktop, and coding agents',
-      zh: '同一套找人 Agent 能力，封装成终端 CLI、MCP Server 与 Skill 三种开发者入口',
+      en: 'Lessie AI packaged for terminals, Claude Desktop, and coding agents',
+      zh: '把 Lessie AI 找人能力封装为终端 CLI、MCP Server 与 Skill',
+    },
+    teaser: {
+      en: 'One production people-search agent shipped straight into the places developers already live — prebuilt CLI binaries, an MCP server, and an agent skill.',
+      zh: '把同一套生产级找人 Agent 能力直接送进开发者每天停驻的地方：跨端 CLI、MCP Server 与 Agent Skill。',
     },
     summary: {
       en: 'Shipped the developer-facing surfaces for Lessie AI so both humans and coding agents can run people search and enrichment directly: @lessie/cli (prebuilt macOS/Linux/Windows binaries), @lessie/mcp-server, and lessie-skill.',
       zh: '为 Lessie AI 封装面向开发者与编程助手的三种分发形态：@lessie/cli（含三端预编译二进制）、@lessie/mcp-server（适配 Claude Desktop）与 lessie-skill（适配 Claude Code / Codex）。',
     },
     category: 'ai',
+    homeCard: 'tool',
     year: '2026',
     status: { en: 'Published on npm & GitHub', zh: '已发布 npm 与 GitHub' },
     stack: ['TypeScript', 'Node.js', 'MCP', 'Python', 'CLI'],
@@ -638,9 +720,9 @@ export const projects: Project[] = [
       zh: 'npm 下载量统计窗口为 2025-06-19 至 2026-12-19，包含 CI 与镜像拉取。',
     },
     links: [
-      { label: { en: '@lessie/cli on npm', zh: '@lessie/cli (npm)' }, href: 'https://www.npmjs.com/package/@lessie/cli', external: true },
-      { label: { en: '@lessie/mcp-server', zh: '@lessie/mcp-server' }, href: 'https://www.npmjs.com/package/@lessie/mcp-server', external: true },
-      { label: { en: 'lessie-skill on GitHub', zh: 'lessie-skill' }, href: 'https://github.com/LessieAI/lessie-skill', external: true },
+      { label: { en: '@lessie/cli on npm', zh: '@lessie/cli (npm)' }, shortLabel: { en: 'npm', zh: 'npm' }, href: 'https://www.npmjs.com/package/@lessie/cli', kind: 'npm', external: true },
+      { label: { en: '@lessie/mcp-server', zh: '@lessie/mcp-server' }, href: 'https://www.npmjs.com/package/@lessie/mcp-server', kind: 'npm', external: true },
+      { label: { en: 'lessie-skill on GitHub', zh: 'lessie-skill' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/LessieAI/lessie-skill', kind: 'github', external: true },
     ],
   },
 ];

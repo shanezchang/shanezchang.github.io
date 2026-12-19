@@ -1,6 +1,8 @@
 ---
 import { copy } from '../data/site';
 import type { Lang, Project } from '../data/projects';
+import BrandMark from './BrandMark.astro';
+import LinkIcon from './LinkIcon.astro';
 
 interface Props {
   lang: Lang;
@@ -16,7 +18,10 @@ const resolveHref = (href: string, external?: boolean) =>
 
 <header class="page-head">
   <a class="breadcrumb" href={`${base}/projects/`}>{t.pages.backProjects}</a>
-  <h1>{project.name[lang]}</h1>
+  <div class="detail-title-row">
+    <BrandMark logo={project.logo} size="lg" />
+    <h1>{project.name[lang]}</h1>
+  </div>
   <p class="page-lead">{project.tagline[lang]}</p>
   <div class="meta-bar">
     <span class="tag tag-accent">{project.status[lang]}</span>
@@ -26,16 +31,36 @@ const resolveHref = (href: string, external?: boolean) =>
   <div class="hero-cta-row" style="margin-top: 22px;">
     {project.links.map((lk, idx) => (
       <a
-        class={idx === 0 ? 'btn-primary' : 'btn-secondary'}
+        class={idx === 0 && (lk.kind === 'web' || lk.kind === 'github' || lk.kind === 'essay') ? 'btn-primary' : 'btn-secondary'}
         href={resolveHref(lk.href, lk.external)}
         target={lk.external ? '_blank' : undefined}
         rel={lk.external ? 'noopener noreferrer' : undefined}
       >
-        {lk.label[lang]}
+        <LinkIcon kind={lk.kind} size={14} />
+        <span>{lk.label[lang]}</span>
       </a>
     ))}
   </div>
 </header>
+
+{project.venueBanner && (
+  <aside class="venue-banner" aria-label={project.venueBanner.label[lang]}>
+    <div class="venue-banner-logo">
+      <img
+        src={project.venueBanner.logoSrc}
+        width={project.venueBanner.logoWidth}
+        height={project.venueBanner.logoHeight}
+        alt={project.venueBanner.logoAlt}
+        loading="eager"
+      />
+    </div>
+    <div class="venue-banner-copy">
+      <div class="venue-banner-k">{project.venueBanner.label[lang]}</div>
+      <p>{project.venueBanner.background[lang]}</p>
+      <div class="venue-banner-cite">{project.venueBanner.citation}</div>
+    </div>
+  </aside>
+)}
 
 <div class="spec-grid">
   {project.specs.map((s) => (

@@ -1,0 +1,23 @@
+---
+import type { BrandMarkSpec } from '../data/brand';
+
+interface Props {
+  logo: BrandMarkSpec;
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+}
+
+const { logo, size = 'md' } = Astro.props;
+const mode = logo.mode ?? 'framed';
+const px = size === 'xs' ? 18 : size === 'sm' ? 28 : size === 'lg' ? 40 : 34;
+const inner = mode === 'bleed' ? px : Math.round(px * 0.64);
+---
+
+<span class={`brand-mark brand-mark--${size} brand-mark--${mode}`} aria-hidden="true">
+  <img
+    src={logo.src}
+    width={logo.width ?? inner}
+    height={logo.height ?? inner}
+    alt=""
+    loading="eager"
+  />
+</span>

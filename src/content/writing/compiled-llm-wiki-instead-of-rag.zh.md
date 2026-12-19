@@ -4,6 +4,7 @@ slug: "compiled-llm-wiki-instead-of-rag"
 lang: "zh"
 date: "2026-12-19"
 summary: "为什么我没有用传统 RAG 管理个人笔记，而是用 Obsidian、纯 Markdown 和单主线 Git 搭了一座编译型 LLM Wiki：9 天 75 篇 163 次提交、三端 AI 共享、每周一 09:30 自动巡检，以及三个真实踩坑。"
+teaser: "没接向量数据库，而是让三款 AI 编程助手共用并维护同一个纯 Markdown 的 Git 仓库，每周一早上自己给自己体检。"
 tags:
   - Agent
   - Tools
