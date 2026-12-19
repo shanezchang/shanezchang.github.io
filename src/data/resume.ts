@@ -125,7 +125,7 @@ export const en: ResumeData = {
   name: 'Shane Chang',
   meta: ['4 Years Experience'],
   summary:
-    'AI Agent engineer with end-to-end depth across backend, big data and agents — from architecture, tool and context engineering and evaluation to production reliability. At Superlinear I own the core agent system of Lessie AI, an AI people-search product, and am corresponding author of its open benchmark PeopleSearchBench, accepted to EMNLP 2026 (Industry Track). Previously: WMS backend at Yangteng; data collection and risk analytics at Tencent.',
+    'AI Agent engineer with end-to-end depth across backend, big data and agents — from architecture, tool and context engineering and evaluation to production reliability. At Superlinear I own the core agent system of Lessie AI, an AI people-search product, and co-authored its open benchmark PeopleSearchBench, accepted to EMNLP 2026 (Industry Track). Previously: WMS backend at Yangteng; data collection and risk analytics at Tencent.',
   contacts: [
     { type: 'email', value: 'shane.z.chang@gmail.com' },
     { type: 'phone', value: '185-5557-3888' },
@@ -230,7 +230,7 @@ export const en: ResumeData = {
       companyUrl: 'https://www.tencent.com/',
       companyLogo: '/assets/tencent-logo.avif',
       role: 'Backend / Data Engineer',
-      date: 'Jul 2022 - Aug 2023',
+      date: 'Jul 2022 - Jul 2023',
       department: 'CSIG · Security Product Dept. II',
       tags: ['Selenium', 'Airtest', 'MitmProxy', 'Kafka', 'K8s', 'Redis', 'Hive', 'PySpark', 'Go'],
       projects: [
@@ -314,7 +314,7 @@ export const en: ResumeData = {
     {
       title: 'PeopleSearchBench — the first open benchmark for AI people-search agents',
       venue: 'EMNLP 2026, Industry Track',
-      authorship: 'Corresponding author; core engineer end-to-end',
+      authorship: 'Co-author; core engineer end-to-end',
       summary:
         'Introduces Criteria-Grounded Verification: decompose a query into independently checkable criteria and verify each against external sources instead of asking a model for a verdict \u2014 Cohen\'s \u03ba = 0.84 against human annotators across 119 multilingual queries.',
       links: [
@@ -423,7 +423,7 @@ export const zh: ResumeData = {
   name: '张帅',
   meta: ['男 / 25岁', '4年工作经验'],
   summary:
-    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责找人 AI Agent（Lessie AI）核心系统，主导多 Agent 架构、工具调用优化与评测体系建设，开源评测基准 PeopleSearchBench 被 EMNLP 2026 Industry Track 录用（通讯作者）。此前深耕后端与大数据，先后在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
+    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责找人 AI Agent（Lessie AI）核心系统，主导多 Agent 架构、工具调用优化与评测体系建设，开源评测基准 PeopleSearchBench 被 EMNLP 2026 Industry Track 录用（合著者）。此前深耕后端与大数据，先后在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
   contacts: [
     { type: 'email', value: 'shane.z.chang@gmail.com' },
     { type: 'phone', value: '185-5557-3888' },
@@ -528,7 +528,7 @@ export const zh: ResumeData = {
       companyUrl: 'https://www.tencent.com/',
       companyLogo: '/assets/tencent-logo.avif',
       role: '后端 / 数据开发',
-      date: '2022.07 - 2023.08',
+      date: '2022.07 - 2023.07',
       department: 'CSIG · 安全产品二部',
       tags: ['Selenium', 'Airtest', 'MitmProxy', 'Kafka', 'K8s', 'Redis', 'Hive', 'PySpark', 'Go'],
       projects: [
@@ -612,7 +612,7 @@ export const zh: ResumeData = {
     {
       title: 'PeopleSearchBench —— 首个面向 AI 找人智能体的开源评测基准',
       venue: 'EMNLP 2026 Industry Track',
-      authorship: '通讯作者；作为核心工程师主导从 0 到 1',
+      authorship: '合著者；核心工程与评测主导',
       summary:
         '提出 Criteria-Grounded Verification：把一个查询拆成若干可独立核查的判据，逐条对外部信源验证，而不是让模型直接打分；在 119 条多语言查询上与人工标注的一致性达到 Cohen\'s \u03ba = 0.84。',
       links: [
@@ -793,7 +793,7 @@ export const zhOnePage: OnePageResume = {
     {
       title: 'PeopleSearchBench',
       inline: '首个 AI 找人智能体开源评测基准',
-      meta: 'EMNLP 2026 Industry Track · 通讯作者',
+      meta: 'EMNLP 2026 Industry Track · 合著者',
       links: [
         { label: 'arXiv', url: 'https://arxiv.org/abs/2603.27476' },
         { label: 'GitHub', url: 'https://github.com/LessieAI/people-search-bench' },
@@ -872,7 +872,7 @@ export const zhOnePage: OnePageResume = {
       company: '腾讯科技（深圳）有限公司',
       logo: '/assets/tencent-logo.avif',
       role: '后端 / 数据开发 · CSIG 安全产品二部',
-      date: '2022.07 – 2023.08',
+      date: '2022.07 – 2023.07',
       scope: '内容安全方向：把全网违规广告做成可交付的数据产品，服务政府监管取证、金融风控与品牌方维权',
       stack: 'Python、Go、Kafka、K8s、Redis、Airtest、MitmProxy、PySpark、SQL',
       bullets: [
@@ -912,7 +912,7 @@ export const enOnePage: OnePageResume = {
     {
       title: 'PeopleSearchBench',
       inline: 'people-search agent benchmark',
-      meta: 'EMNLP 2026 (Industry) · Corresponding author',
+      meta: 'EMNLP 2026 (Industry) · Co-author',
       links: [
         { label: 'arXiv', url: 'https://arxiv.org/abs/2603.27476' },
         { label: 'GitHub', url: 'https://github.com/LessieAI/people-search-bench' },
@@ -991,7 +991,7 @@ export const enOnePage: OnePageResume = {
       company: 'Tencent Technology (Shenzhen) Co., Ltd.',
       logo: '/assets/tencent-logo.avif',
       role: 'Backend / Data Engineer · CSIG',
-      date: 'Jul 2022 – Aug 2023',
+      date: 'Jul 2022 – Jul 2023',
       scope: 'Content safety: turning internet-wide ad violations into deliverable data products for regulators, risk teams and brand owners',
       stack: 'Python, Go, Kafka, K8s, Redis, Airtest, MitmProxy, PySpark, SQL',
       bullets: [

@@ -14,7 +14,7 @@ evidence: "L1 · PUBLIC"
 pair: "why-we-stopped-holistic-llm-judge"
 ---
 
-*An adapted version of the engineering write-up I originally drafted in April 2026 for [PeopleSearchBench](https://github.com/LessieAI/people-search-bench) ([ACL Anthology](https://aclanthology.org/2026.emnlp-industry.66/) · [arXiv:2603.27476](https://arxiv.org/abs/2603.27476), EMNLP 2026 Industry Track, MIT-licensed). Full disclosure up front: this was a 13-author team effort, I am fourth author and corresponding author, and I work on the core agent system behind Lessie AI at Superlinear.*
+*An adapted version of the engineering write-up I originally drafted in April 2026 for [PeopleSearchBench](https://github.com/LessieAI/people-search-bench) ([ACL Anthology](https://aclanthology.org/2026.emnlp-industry.66/) · [arXiv:2603.27476](https://arxiv.org/abs/2603.27476), EMNLP 2026 Industry Track, MIT-licensed). Full disclosure up front: this was a team effort where I am a co-author, and I work on the core agent system behind Lessie AI at Superlinear.*
 
 Earlier this year, our team ran into a problem that should have been straightforward: comparing AI people-search tools.
 

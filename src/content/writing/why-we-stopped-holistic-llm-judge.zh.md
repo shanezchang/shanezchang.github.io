@@ -14,7 +14,7 @@ evidence: "L1 · PUBLIC"
 pair: "why-we-stopped-holistic-llm-judge"
 ---
 
-*先交代背景与利益声明：本文基于我 2026 年 4 月写的英文技术博文精修，介绍我们团队开源的 [PeopleSearchBench](https://github.com/LessieAI/people-search-bench)（[ACL Anthology](https://aclanthology.org/2026.emnlp-industry.66/) · [arXiv:2603.27476](https://arxiv.org/abs/2603.27476)，EMNLP 2026 Industry Track，MIT 协议）。这是一个 13 人合作的团队工作，我排第 4 作者兼通讯作者，目前也在 Superlinear 负责 Lessie AI 的核心 Agent 系统。*
+*先交代背景与利益声明：本文基于我 2026 年 4 月写的英文技术博文精修，介绍我们团队开源的 [PeopleSearchBench](https://github.com/LessieAI/people-search-bench)（[ACL Anthology](https://aclanthology.org/2026.emnlp-industry.66/) · [arXiv:2603.27476](https://arxiv.org/abs/2603.27476)，EMNLP 2026 Industry Track，MIT 协议）。这是团队共同完成的工作，我是论文合著者之一，目前也在 Superlinear 负责 Lessie AI 的核心 Agent 系统。*
 
 2026 年初，我们团队碰上一个听起来很简单的需求：横向对比市面上的 AI 找人工具。
 
