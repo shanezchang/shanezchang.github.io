@@ -94,8 +94,8 @@ export const projects: Project[] = [
     status: { en: 'EMNLP 2026 Industry Track', zh: 'EMNLP 2026 Industry Track' },
     stack: ['Python', 'Evaluation Harness', 'Tavily Search', 'MIT'],
     role: {
-      en: 'Corresponding author (4th of 13) · Lessie AI team',
-      zh: '通讯作者（13 人作者第 4）· Lessie AI 团队',
+      en: 'Co-author · Lessie AI team',
+      zh: '合著者 · Lessie AI 团队',
     },
     proof: {
       en: 'EMNLP 2026 · ACL Anthology 2026.emnlp-industry.66 · MIT Open Source',

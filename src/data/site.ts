@@ -204,7 +204,7 @@ export const copy = {
       heading: 'Published research',
       sub: 'Peer-reviewed work bridging academic evaluation standards and deployed AI agents.',
       badge: 'EMNLP 2026 · Industry Track',
-      role: 'Corresponding author',
+      role: 'Co-author',
       venueTag: 'ACL Anthology · SIGDAT',
       venuePlace: 'Budapest, Hungary · Oct 2026',
       emnlpBg:
@@ -372,7 +372,7 @@ export const copy = {
         date: '2025.05 – Present',
         title: 'AI Agent Engineer · Superlinear Technology',
         logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' } as BrandMarkSpec,
-        body: 'Own core multi-agent architecture, tool-calling optimization (26% → 63% on KOL people-search eval), evaluation infrastructure, and CLI / MCP / Skill surfaces. Corresponding author of PeopleSearchBench (EMNLP 2026 Industry Track).',
+        body: 'Own core multi-agent architecture, tool-calling optimization (26% → 63% on KOL people-search eval), evaluation infrastructure, and CLI / MCP / Skill surfaces. Co-author of PeopleSearchBench (EMNLP 2026 Industry Track).',
       },
       {
         date: '2023.08 – 2025.05',
@@ -381,7 +381,7 @@ export const copy = {
         body: '3-person team shipped an in-house WMS replacing Odoo in 3 months (30K+ daily ops). Built a Floyd-Warshall picking-path engine across 5,000+ slots (−37% average path), cut slow SQL by 80% (3.2 s → 0.8 s), integrated warehouse robotics in Germany, and passed Deloitte IPO audit + GDPR.',
       },
       {
-        date: '2022.07 – 2023.08',
+        date: '2022.07 – 2023.07',
         title: 'Backend / Data Engineer · Tencent (CSIG)',
         logo: { src: '/assets/tencent-logo.avif', mode: 'paper' } as BrandMarkSpec,
         body: 'Built Kafka + K8s ad-monitoring ingestion (100M+ daily records), sharded Redis Bloom filters (<0.1% FPR), a Trie entity matcher over 100M+ companies (fraud leads 50 → 2,000/day; valid-advertiser rate 30% → 95%), and the Go backend for Brand Protection.',
@@ -557,7 +557,7 @@ export const copy = {
       heading: '学术论文',
       sub: '把工业界真实的 Agent 评测难题，做成经得起同行评审的公开基准。',
       badge: 'EMNLP 2026 · Industry Track',
-      role: '通讯作者',
+      role: '合著者',
       venueTag: 'ACL Anthology · SIGDAT',
       venuePlace: '匈牙利 · 布达佩斯 · 2026 年 10 月',
       emnlpBg:
@@ -723,7 +723,7 @@ export const copy = {
         date: '2025.05 – 至今',
         title: 'AI Agent 研发工程师 · 超线性科技',
         logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' } as BrandMarkSpec,
-        body: '负责核心多 Agent 架构、工具调用优化（KOL 找人评测通过率 26% → 63%）、评测体系与 CLI / MCP / Skill 开发者入口。PeopleSearchBench 通讯作者（EMNLP 2026 Industry Track）。',
+        body: '负责核心多 Agent 架构、工具调用优化（KOL 找人评测通过率 26% → 63%）、评测体系与 CLI / MCP / Skill 开发者入口。PeopleSearchBench 合著者（EMNLP 2026 Industry Track）。',
       },
       {
         date: '2023.08 – 2025.05',
@@ -732,7 +732,7 @@ export const copy = {
         body: '3 人团队 3 个月自建 WMS 替换 Odoo（日操作 30,000+ 次）。主导 Floyd-Warshall 拣货路径优化（5,000+ 库位，平均路径缩短 37%），慢 SQL 降 80%（3.2s → 0.8s），接入德国仓机器人，通过德勤 IPO 审计与 GDPR。',
       },
       {
-        date: '2022.07 – 2023.08',
+        date: '2022.07 – 2023.07',
         title: '后端 / 数据工程师 · 腾讯（CSIG）',
         logo: { src: '/assets/tencent-logo.avif', mode: 'paper' } as BrandMarkSpec,
         body: '搭建 Kafka + K8s 亿级广告采集底座，调优分片 Redis Bloom Filter（误判率 < 0.1%），基于 Trie 树匹配 1 亿+ 企业名（涉诈线索 50 → 2,000 条/天，有效广告主识别率 30% → 95%），并负责腾讯云品牌保护 Go 后端。',

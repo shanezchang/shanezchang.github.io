@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Publication',
     '',
-    '- [PeopleSearchBench](https://aclanthology.org/2026.emnlp-industry.66/): Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification — EMNLP 2026 Industry Track (ACL Anthology 2026.emnlp-industry.66, arXiv:2603.27476), corresponding author (4th of 13). First open benchmark for AI people-search agents.',
+    '- [PeopleSearchBench](https://aclanthology.org/2026.emnlp-industry.66/): Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification — EMNLP 2026 Industry Track (ACL Anthology 2026.emnlp-industry.66, arXiv:2603.27476), co-author. First open benchmark for AI people-search agents.',
     '',
     '## Selected Projects',
     '',
