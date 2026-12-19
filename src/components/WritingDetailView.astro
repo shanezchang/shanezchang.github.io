@@ -1,0 +1,43 @@
+---
+import { copy } from '../data/site';
+import type { Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  summary: string;
+  date: string;
+  readingMinutes: number;
+  evidence: string;
+  tags: string[];
+  otherLangHref: string;
+}
+
+const { lang, title, summary, date, readingMinutes, evidence, tags, otherLangHref } = Astro.props;
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+---
+
+<header class="page-head">
+  <a class="breadcrumb" href={`${base}/writing/`}>{t.pages.backWriting}</a>
+  <h1>{title}</h1>
+  <p class="page-lead">{summary}</p>
+  <div class="meta-bar">
+    <span>{date}</span>
+    <span>{readingMinutes} {t.pages.minRead}</span>
+    <span class="tag tag-accent">{evidence}</span>
+    {tags.map((tag) => <span class="tag">{tag}</span>)}
+    <a href={otherLangHref} style="color: var(--accent);">{t.pages.readInOther}</a>
+  </div>
+</header>
+
+<article class="prose">
+  <slot />
+</article>
+
+<nav class="band" style="padding: 24px 0;" aria-label={lang === 'zh' ? '继续阅读' : 'Continue reading'}>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px;">
+    <a href={`${base}/writing/`}>{t.pages.backWriting}</a>
+    <a href={otherLangHref}>{t.pages.readInOther}</a>
+  </div>
+</nav>

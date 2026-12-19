@@ -16,6 +16,7 @@ const { lang, title, description } = Astro.props;
 const otherLang = lang === 'en' ? 'zh' : 'en';
 const otherLangLabel = lang === 'en' ? '中文' : 'EN';
 const otherLangHref = `/resume/${otherLang}/`;
+const homeHref = lang === 'zh' ? '/cn/' : '/';
 
 const navLabels = lang === 'en'
   ? { home: 'Home', resume: 'Resume' }
@@ -50,28 +51,30 @@ const footerYear = new Date().getFullYear();
   <style is:global>
     /* ========== Theme tokens (shared with landing) ========== */
     :root {
-      --bg: #fafafa;
-      --bg-elev: #ffffff;
-      --ink: #0a0a0a;
-      --ink-soft: #525252;
-      --ink-mute: #a3a3a3;
-      --rule: #e8e8e8;
-      --rule-soft: #f0f0f0;
-      --accent: #0070f3;
-      --grid: rgba(0,0,0,0.04);
-      --accent-glow: rgba(0,112,243,0.18);
+      color-scheme: light;
+      --bg: #f4f2ec;
+      --bg-elev: #fbfaf7;
+      --ink: #141615;
+      --ink-soft: #404441;
+      --ink-mute: #5a5f5b;
+      --rule: #d4cfc3;
+      --rule-soft: #e2ddd2;
+      --accent: #0c6252;
+      --grid: rgba(20,22,21,0.045);
+      --accent-glow: rgba(12,98,82,0.16);
     }
     [data-theme="dark"] {
-      --bg: #0a0a0a;
-      --bg-elev: #111111;
-      --ink: #fafafa;
-      --ink-soft: #a3a3a3;
-      --ink-mute: #525252;
-      --rule: #1f1f1f;
-      --rule-soft: #141414;
-      --accent: #2a8cff;
-      --grid: rgba(255,255,255,0.04);
-      --accent-glow: rgba(42,140,255,0.22);
+      color-scheme: dark;
+      --bg: #111312;
+      --bg-elev: #1d211e;
+      --ink: #f1efe9;
+      --ink-soft: #b8b5ab;
+      --ink-mute: #8f8c82;
+      --rule: #282d29;
+      --rule-soft: #1d211e;
+      --accent: #52c4aa;
+      --grid: rgba(241,239,233,0.035);
+      --accent-glow: rgba(82,196,170,0.20);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -357,12 +360,12 @@ const footerYear = new Date().getFullYear();
 <body>
   <main class="page">
     <nav class="nav fade">
-      <a class="logo" href="/">
+      <a class="logo" href={homeHref}>
         <span class="dot"></span>
         <span>shane-chang</span>
       </a>
       <div class="nav-actions">
-        <a href="/">{navLabels.home}</a>
+        <a href={homeHref}>{navLabels.home}</a>
         <a class="lang-switch" href={otherLangHref}>{otherLangLabel}</a>
         <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">
           <svg class="sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import NowView from '../../components/NowView.astro';
+import { copy } from '../../data/site';
+const t = copy.en;
+---
+<SiteLayout
+  lang="en"
+  path="/now/"
+  title={`${t.nav.now} — ${t.siteName}`}
+  description={t.pages.nowPageLead}
+  otherLangHref="/cn/now/"
+  activeNav="now"
+>
+  <NowView lang="en" />
+</SiteLayout>

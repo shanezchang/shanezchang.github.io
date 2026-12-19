@@ -1,0 +1,33 @@
+---
+import { copy } from '../data/site';
+import type { Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+---
+
+<header class="page-head">
+  <a class="breadcrumb" href={`${base}/`}>{t.pages.backHome}</a>
+  <h1>{t.pages.nowPageTitle}</h1>
+  <p class="page-lead">{t.pages.nowPageLead}</p>
+  <div class="meta-bar">
+    <span class="tag tag-signal">{lang === 'zh' ? '更新于 2026-12-19' : 'Updated 2026-12-19'}</span>
+    <span>{lang === 'zh' ? '深圳' : 'Shenzhen, China'}</span>
+  </div>
+</header>
+
+<div class="prose">
+  {t.nowSections.map((sec) => (
+    <>
+      <h2>{sec.heading}</h2>
+      <ul>
+        {sec.items.map((item) => <li>{item}</li>)}
+      </ul>
+    </>
+  ))}
+</div>

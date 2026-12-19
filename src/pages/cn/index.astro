@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import HomeView from '../../components/HomeView.astro';
+import { copy } from '../../data/site';
+
+const posts = (await getCollection('writing', ({ data }) => data.lang === 'zh'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const t = copy.zh;
+---
+<SiteLayout
+  lang="zh"
+  path="/cn/"
+  title={t.siteName}
+  description={t.metaDesc}
+  otherLangHref="/"
+>
+  <HomeView lang="zh" posts={posts} />
+</SiteLayout>

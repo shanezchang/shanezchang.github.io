@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { copy } from '../data/site';
+import type { Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  posts: CollectionEntry<'writing'>[];
+}
+
+const { lang, posts } = Astro.props;
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+const tags = Array.from(new Set(posts.flatMap((p) => p.data.tags)));
+---
+
+<header class="page-head">
+  <a class="breadcrumb" href={`${base}/`}>{t.pages.backHome}</a>
+  <h1>{t.pages.writingTitle}</h1>
+  <p class="page-lead">{t.pages.writingLead}</p>
+</header>
+
+<div class="filter-bar" role="group" aria-label={lang === 'zh' ? '按标签筛选' : 'Filter by tag'}>
+  <button type="button" class="filter-btn" data-filter-tag="all" aria-pressed="true">{t.pages.allTags}</button>
+  {tags.map((tag) => (
+    <button type="button" class="filter-btn" data-filter-tag={tag} aria-pressed="false">{tag}</button>
+  ))}
+</div>
+
+<section class="band" style="padding-top: 18px;" aria-label={t.pages.writingTitle}>
+  <div class="post-list">
+    {posts.map((post) => (
+      <a
+        class="post-row"
+        href={`${base}/writing/${post.data.slug}/`}
+        data-post-tags={post.data.tags.join(',')}
+      >
+        <span class="post-date">{post.data.date}</span>
+        <div class="post-main">
+          <h3>{post.data.title}</h3>
+          <p>{post.data.teaser ?? post.data.summary}</p>
+        </div>
+        <div class="post-tags">
+          <span class="tag tag-accent tnum">{post.data.readingMinutes} {t.pages.minRead}</span>
+          {post.data.tags.slice(0, 2).map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-tag]'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('[data-post-tags]'));
+    if (!btns.length) return;
+    function apply(tag, syncUrl) {
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter-tag') === tag ? 'true' : 'false');
+      });
+      rows.forEach(function (r) {
+        var list = (r.getAttribute('data-post-tags') || '').split(',');
+        var show = tag === 'all' || list.indexOf(tag) !== -1;
+        r.hidden = !show;
+      });
+      if (syncUrl && window.history && history.replaceState) {
+        var url = new URL(window.location.href);
+        if (tag === 'all') url.searchParams.delete('tag');
+        else url.searchParams.set('tag', tag);
+        history.replaceState(null, '', url.pathname + url.search);
+      }
+    }
+    var init = new URLSearchParams(window.location.search).get('tag');
+    if (init && btns.some(function (b) { return b.getAttribute('data-filter-tag') === init; })) {
+      apply(init, false);
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-filter-tag') || 'all', true); });
+    });
+  })();
+</script>

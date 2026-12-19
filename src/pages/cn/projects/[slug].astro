@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ProjectDetailView from '../../../components/ProjectDetailView.astro';
+import { projects } from '../../../data/projects';
+import { copy } from '../../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const t = copy.zh;
+---
+<SiteLayout
+  lang="zh"
+  path={`/cn/projects/${project.slug}/`}
+  title={`${project.name.zh} — ${t.siteName}`}
+  description={project.tagline.zh}
+  otherLangHref={`/projects/${project.slug}/`}
+  activeNav="projects"
+>
+  <ProjectDetailView lang="zh" project={project} />
+</SiteLayout>

@@ -4,13 +4,42 @@ import { readFile, readdir } from 'node:fs/promises';
 import { load } from 'cheerio';
 
 const origin = 'https://shanezchang.github.io';
-const formal = [['/', 'en'], ['/resume/en/', 'en'], ['/resume/zh/', 'zh']];
-const html = async (path) => load(await readFile(new URL(`../dist${path}index.html`, import.meta.url), 'utf8'));
-const alternates = [
-  ['en', `${origin}/resume/en/`],
-  ['zh', `${origin}/resume/zh/`],
-  ['x-default', `${origin}/resume/en/`],
+
+const projectSlugs = [
+  'people-search-bench',
+  'osko',
+  'duologue',
+  'walle-wiki',
+  'plotip',
+  'sideword',
+  'sayly',
+  'watchface-lab',
+  'lessie-developer-surfaces',
 ];
+
+const writingSlugs = [
+  'compiled-llm-wiki-instead-of-rag',
+  'why-we-stopped-holistic-llm-judge',
+  'building-osko-flight-recorder-in-rust',
+];
+
+const paired = [
+  ['/', '/cn/'],
+  ['/projects/', '/cn/projects/'],
+  ['/writing/', '/cn/writing/'],
+  ['/now/', '/cn/now/'],
+  ['/about/', '/cn/about/'],
+  ['/resume/en/', '/resume/zh/'],
+  ...projectSlugs.map((slug) => [`/projects/${slug}/`, `/cn/projects/${slug}/`]),
+  ...writingSlugs.map((slug) => [`/writing/${slug}/`, `/cn/writing/${slug}/`]),
+];
+
+const formal = paired.flatMap(([enPath, zhPath]) => [
+  [enPath, 'en', enPath, zhPath],
+  [zhPath, 'zh', enPath, zhPath],
+]);
+
+const html = async (path) => load(await readFile(new URL(`../dist${path}index.html`, import.meta.url), 'utf8'));
 
 for (const [path, lang] of formal) {
   test(`${path}: self canonical, language and real public metadata`, async () => {
@@ -24,10 +53,18 @@ for (const [path, lang] of formal) {
   });
 }
 
-for (const path of ['/resume/en/', '/resume/zh/']) {
-  test(`${path}: complete reciprocal hreflang including itself`, async () => {
+for (const [path, , enPath, zhPath] of formal) {
+  test(`${path}: complete reciprocal hreflang`, async () => {
     const $ = await html(path);
-    assert.deepEqual($('link[rel="alternate"][hreflang]').map((_, el) => [[$(el).attr('hreflang'), $(el).attr('href')]]).get(), alternates);
+    const expected = [
+      ['en', origin + enPath],
+      ['zh', origin + zhPath],
+      ['x-default', origin + enPath],
+    ];
+    assert.deepEqual(
+      $('link[rel="alternate"][hreflang]').map((_, el) => [[$(el).attr('hreflang'), $(el).attr('href')]]).get(),
+      expected,
+    );
   });
 }
 
@@ -49,7 +86,7 @@ for (const [path, target] of [['/en/', '/resume/en/'], ['/zh/', '/resume/zh/'], 
   });
 }
 
-test('sitemap includes exactly the three formal canonical pages', async () => {
+test('sitemap includes exactly the formal canonical pages', async () => {
   const $ = load(await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8'), { xml: true });
   assert.equal($('urlset').attr('xmlns'), 'http://www.sitemaps.org/schemas/sitemap/0.9');
   const locations = $('urlset > url > loc').map((_, el) => $(el).text()).get();
@@ -66,6 +103,16 @@ test('robots advertises the sitemap and allows HTML noindex to be read', async (
   assert.doesNotMatch(robots, /^Noindex:/im);
 });
 
+test('llms.txt and rss.xml are generated with real content', async () => {
+  const llms = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
+  assert.match(llms, /# Shane Chang/);
+  assert.match(llms, /PeopleSearchBench/);
+  assert.match(llms, /Osko/);
+  const rss = await readFile(new URL('../dist/rss.xml', import.meta.url), 'utf8');
+  assert.match(rss, /<rss version="2\.0"/);
+  assert.equal((rss.match(/<item>/g) ?? []).length, writingSlugs.length * 2);
+});
+
 test('404 artifact is unindexed and provides real recovery links', async () => {
   const $ = load(await readFile(new URL('../dist/404.html', import.meta.url), 'utf8'));
   assert.match($('meta[name="robots"]').attr('content') ?? '', /noindex/);
@@ -74,18 +121,42 @@ test('404 artifact is unindexed and provides real recovery links', async () => {
   for (const path of ['/', '/resume/en/', '/resume/zh/']) assert.equal($(`a[href="${path}"]`).length, 1);
 });
 
-test('homepage identifies the actual canonical site, not an unconfigured domain', async () => {
+test('homepage identifies the actual canonical site', async () => {
   const $ = await html('/');
-  assert.equal($('.hero .kicker').text().trim(), '// shanezchang.github.io');
+  assert.match($('.hero .hero-meta').text(), /shanezchang\.github\.io/);
+  assert.equal($('h1').text().trim(), 'Shane Chang');
+});
+
+test('homepages use official brand marks, avoid raw stat dumps, and never nest links', async () => {
+  for (const path of ['/', '/cn/']) {
+    const $ = await html(path);
+    const text = $('main').text();
+    assert.doesNotMatch(text, /κ\s*=\s*0\.84|86\.5%|47,735/, `${path}: keep granular metrics inside detail pages`);
+    assert.ok($('img[src="/assets/brands/emnlp-2026.png"]').length >= 2, `${path}: missing EMNLP 2026 official logo`);
+    assert.ok($('img[src="/assets/brands/osko.png"]').length >= 2, `${path}: missing Osko logo`);
+    assert.ok($('img[src="/assets/brands/duologue.svg"]').length >= 2, `${path}: missing Duologue logo`);
+    assert.ok($('img[src="/assets/github.svg"]').length >= 6, `${path}: missing GitHub icon buttons`);
+    assert.equal($('#research a[href="https://aclanthology.org/2026.emnlp-industry.66/"]').length, 1);
+    assert.equal($('a a').length, 0, `${path}: nested anchor tags found`);
+  }
+  const $proj = await html('/projects/');
+  assert.equal($proj('a a').length, 0, '/projects/: nested anchor tags found');
 });
 
 test('every generated HTML route has an explicit indexing classification', async () => {
-  const files = (await readdir(new URL('../dist/', import.meta.url), { recursive: true })).filter((file) => file.endsWith('.html')).sort();
-  assert.deepEqual(files, ['404.html', ...formal.map(([path]) => `${path.slice(1)}index.html`), ...excluded.map((path) => `${path.slice(1)}index.html`)].sort());
+  const files = (await readdir(new URL('../dist/', import.meta.url), { recursive: true }))
+    .map((f) => f.replaceAll('\\', '/'))
+    .filter((file) => file.endsWith('.html'))
+    .sort();
+  assert.deepEqual(
+    files,
+    ['404.html', ...formal.map(([path]) => `${path.slice(1)}index.html`), ...excluded.map((path) => `${path.slice(1)}index.html`)].sort(),
+  );
 });
 
 test('built local navigation, fragments, styles, scripts and images resolve', async () => {
-  const files = new Set(await readdir(new URL('../dist/', import.meta.url), { recursive: true }));
+  const rawFiles = await readdir(new URL('../dist/', import.meta.url), { recursive: true });
+  const files = new Set(rawFiles.map((f) => f.replaceAll('\\', '/')));
   let checked = 0;
   for (const file of [...files].filter((name) => name.endsWith('.html'))) {
     const $ = load(await readFile(new URL(`../dist/${file}`, import.meta.url), 'utf8'));
@@ -106,11 +177,11 @@ test('built local navigation, fragments, styles, scripts and images resolve', as
       checked++;
     }
   }
-  assert.ok(checked > 50, 'coverage must include assets, redirects and resume navigation');
+  assert.ok(checked > 200, 'coverage must include assets, essays, projects, redirects and resume navigation');
 });
 
 for (const [path] of formal) {
-  test(`${path}: no experimental placeholders or tracking scripts`, async () => {
+  test(`${path}: no experimental placeholders, tracking scripts or external fonts`, async () => {
     const $ = await html(path);
     for (const el of $('a[href]').toArray()) assert.doesNotMatch($(el).attr('href'), /example\.(com|org)|^#$/);
     assert.equal($('script[data-sdkn], script[src*="analytics"], script[src*="googletagmanager"]').length, 0);
@@ -118,7 +189,3 @@ for (const [path] of formal) {
     assert.equal($('link[rel="preload"][as="font"]').attr('href'), '/fonts/maple-latin.woff2');
   });
 }
-
-test('the English-only homepage does not pretend to have translated homepages', async () => {
-  assert.equal((await html('/'))('link[hreflang]').length, 0);
-});
