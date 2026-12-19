@@ -1,0 +1,194 @@
+---
+import SiteFonts from '../components/SiteFonts.astro';
+import SearchMetadata from '../components/SearchMetadata.astro';
+import '../styles/site.css';
+import { copy, SITE_EMAIL } from '../data/site';
+import type { Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  title: string;
+  description: string;
+  otherLangHref: string;
+  activeNav?: 'projects' | 'writing' | 'now' | 'about' | 'resume';
+  ogType?: 'website' | 'article';
+}
+
+const {
+  lang,
+  path,
+  title,
+  description,
+  otherLangHref,
+  activeNav,
+  ogType = 'website',
+} = Astro.props;
+
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+const homeHref = lang === 'zh' ? '/cn/' : '/';
+const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
+const navItems = [
+  { key: 'projects', label: t.nav.projects, href: `${base}/projects/` },
+  { key: 'writing', label: t.nav.writing, href: `${base}/writing/` },
+  { key: 'now', label: t.nav.now, href: `${base}/now/` },
+  { key: 'about', label: t.nav.about, href: `${base}/about/` },
+  { key: 'resume', label: t.nav.resume, href: resumeHref },
+] as const;
+const canonical = Astro.site ? new URL(path, Astro.site).href : path;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f4f2ec" id="themeColorMeta" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@ShaneZChang" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <title>{title}</title>
+  <SearchMetadata path={path} />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Shane Chang — RSS" href="/rss.xml" />
+  <SiteFonts />
+  <script is:inline>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#111312' : '#f4f2ec');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+
+  <header class="masthead">
+    <nav class="sheet nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'}>
+      <a class="logo" href={homeHref}>
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>shane-chang</span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="nav-links">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={activeNav === item.key ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div class="nav-utils">
+          <a
+            class="lang-link"
+            href={otherLangHref}
+            lang={lang === 'en' ? 'zh' : 'en'}
+            aria-label={lang === 'en' ? 'Switch to Chinese' : '切换到英文'}
+          >
+            {t.nav.otherLang}
+          </a>
+
+          <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle theme">
+            <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
+            class="menu-toggle"
+            id="menuBtn"
+            type="button"
+            aria-label={lang === 'zh' ? '打开导航菜单' : 'Toggle menu'}
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer" data-open="false">
+      <div class="mobile-drawer-links">
+        {navItems.map((item) => (
+          <a href={item.href} aria-current={activeNav === item.key ? 'page' : undefined}>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="sheet">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="sheet foot-inner">
+      <span class="tnum">© 2026 {t.siteName} · {t.footer.note}</span>
+      <div class="foot-links">
+        <a href={otherLangHref} lang={lang === 'en' ? 'zh' : 'en'}>{t.footer.chineseHome}</a>
+        <a href={resumeHref}>{t.footer.englishResume}</a>
+        <a href="/rss.xml">{t.footer.rss}</a>
+        <a href="/llms.txt">{t.footer.llms}</a>
+        <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var root = document.documentElement;
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          var meta = document.getElementById('themeColorMeta');
+          if (meta) meta.setAttribute('content', next === 'dark' ? '#111312' : '#f4f2ec');
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      }
+      var menuBtn = document.getElementById('menuBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var open = drawer.getAttribute('data-open') === 'true';
+          drawer.setAttribute('data-open', open ? 'false' : 'true');
+          menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape' && drawer.getAttribute('data-open') === 'true') {
+            drawer.setAttribute('data-open', 'false');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.focus();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

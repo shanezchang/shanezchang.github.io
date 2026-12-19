@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import WritingIndexView from '../../../components/WritingIndexView.astro';
+import { copy } from '../../../data/site';
+
+const posts = (await getCollection('writing', ({ data }) => data.lang === 'zh'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const t = copy.zh;
+---
+<SiteLayout
+  lang="zh"
+  path="/cn/writing/"
+  title={`${t.pages.writingTitle} — ${t.siteName}`}
+  description={t.pages.writingLead}
+  otherLangHref="/writing/"
+  activeNav="writing"
+>
+  <WritingIndexView lang="zh" posts={posts} />
+</SiteLayout>

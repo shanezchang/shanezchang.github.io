@@ -1,0 +1,295 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { copy } from '../data/site';
+import { projects, type Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  posts: CollectionEntry<'writing'>[];
+}
+
+const { lang, posts } = Astro.props;
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
+const featured = projects.filter((p) => p.featured);
+const ledgerTools = projects.filter((p) => p.homeLedger);
+const recentPosts = posts.slice(0, 3);
+const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div>
+    <p class="hero-meta">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>{t.hero.status}</span>
+    </p>
+    <h1 id="hero-title">{t.hero.name}</h1>
+    <p class="tagline">{t.hero.tagline}</p>
+    <p class="hero-thesis">{t.hero.thesis}</p>
+    <div class="hero-cta-row">
+      <a class="btn-primary" href={`${base}/projects/`}>{t.hero.ctaPrimary}</a>
+      <a class="btn-secondary" href={resumeHref}>{t.hero.ctaSecondary}</a>
+    </div>
+  </div>
+
+  <aside class="ledger" aria-label={t.ledgerTitle}>
+    <div class="ledger-head">
+      <span>{t.ledgerTitle}</span>
+      <span>{t.ledgerHint}</span>
+    </div>
+    <div class="ledger-tabs" role="tablist" aria-label={t.ledgerTitle}>
+      {t.ledger.map((item, idx) => (
+        <button
+          type="button"
+          class="ledger-tab"
+          role="tab"
+          id={`tab-${item.id}`}
+          aria-controls={`panel-${item.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? 0 : -1}
+          data-ledger-tab={item.id}
+        >
+          {item.tab}
+        </button>
+      ))}
+    </div>
+    <div class="ledger-body">
+      {t.ledger.map((item, idx) => (
+        <div
+          class="ledger-panel"
+          role="tabpanel"
+          id={`panel-${item.id}`}
+          aria-labelledby={`tab-${item.id}`}
+          hidden={idx !== 0}
+        >
+          <div class="ledger-stat-row">
+            <span class="ledger-figure">{item.figure}</span>
+            <span class="tag tag-accent">{item.badge}</span>
+          </div>
+          <p class="ledger-claim">{item.claim}</p>
+          <dl class="ledger-kv">
+            {item.rows.map(([k, v]) => (
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            ))}
+          </dl>
+          <div class="ledger-foot">
+            <a
+              href={item.sourceHref}
+              target={isExternal(item.sourceHref) ? '_blank' : undefined}
+              rel={isExternal(item.sourceHref) ? 'noopener noreferrer' : undefined}
+            >
+              {item.sourceLabel}
+            </a>
+            <span class="tnum" style="color: var(--ink-mute); font-size: 11px;">{item.updated}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </aside>
+</section>
+
+<section class="proof-strip" aria-label={lang === 'zh' ? '关键公开指标' : 'Key public figures'}>
+  {t.proofStrip.map((cell) => (
+    <div class="proof-cell">
+      <div class="proof-val">{cell.val}</div>
+      <div class="proof-label">{cell.label}</div>
+    </div>
+  ))}
+</section>
+
+<section class="band" aria-labelledby="work-heading">
+  <div class="band-head">
+    <div>
+      <h2 id="work-heading">{t.sections.workTitle}</h2>
+      <p>{t.sections.workSub}</p>
+    </div>
+    <a class="band-more" href={`${base}/projects/`}>{t.sections.workMore}</a>
+  </div>
+
+  <div class="feature-stack">
+    {featured.map((p, idx) => (
+      <a class={`feature-row${idx % 2 === 1 ? ' feature-row--flip' : ''}`} href={`${base}/projects/${p.slug}/`}>
+        {p.cover && (
+          <div class={`plate${p.cover.portrait ? ' plate--portrait' : ''}`}>
+            {p.cover.dark ? (
+              <>
+                <img
+                  class="img-light"
+                  src={p.cover.light}
+                  width={p.cover.width}
+                  height={p.cover.height}
+                  alt={p.cover.alt[lang]}
+                  loading="eager"
+                />
+                <img
+                  class="img-dark"
+                  src={p.cover.dark}
+                  width={p.cover.width}
+                  height={p.cover.height}
+                  alt={p.cover.alt[lang]}
+                  loading="eager"
+                />
+              </>
+            ) : (
+              <img
+                src={p.cover.light}
+                width={p.cover.width}
+                height={p.cover.height}
+                alt={p.cover.alt[lang]}
+                loading="eager"
+              />
+            )}
+          </div>
+        )}
+        <div class="feature-copy">
+          <div class="feature-meta">
+            <span class="tag tag-accent">{p.status[lang]}</span>
+            <span class="tnum">{p.year}</span>
+          </div>
+          <h3>{p.name[lang]}</h3>
+          <p>{p.summary[lang]}</p>
+          <div class="feature-proof">{p.proof[lang]}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="tool-ledger" aria-label={t.sections.moreTools}>
+    {ledgerTools.map((p) => (
+      <a class="tool-item" href={`${base}/projects/${p.slug}/`}>
+        <div class="tool-item-top">
+          <h3>{p.name[lang]}</h3>
+          <span class="tool-item-lang">{p.stack.slice(0, 2).join(' · ')}</span>
+        </div>
+        <p>{p.tagline[lang]}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="writing-heading">
+  <div class="band-head">
+    <div>
+      <h2 id="writing-heading">{t.sections.writingTitle}</h2>
+      <p>{t.sections.writingSub}</p>
+    </div>
+    <a class="band-more" href={`${base}/writing/`}>{t.sections.writingMore}</a>
+  </div>
+
+  <div class="post-list">
+    {recentPosts.map((post) => (
+      <a class="post-row" href={`${base}/writing/${post.data.slug}/`}>
+        <span class="post-date">{post.data.date}</span>
+        <div class="post-main">
+          <h3>{post.data.title}</h3>
+          <p>{post.data.summary}</p>
+        </div>
+        <div class="post-tags">
+          {post.data.tags.slice(0, 2).map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="principles-heading">
+  <div class="split-grid">
+    <div>
+      <div class="band-head">
+        <h2 id="principles-heading">{t.sections.principlesTitle}</h2>
+        <a class="band-more" href={`${base}/about/`}>{t.nav.about}</a>
+      </div>
+      <ul class="principle-list">
+        {t.principles.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <p>{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="now-card" aria-labelledby="now-heading">
+      <h3 id="now-heading">
+        <span>{t.sections.nowTitle}</span>
+        <span class="tag tag-signal">LIVE</span>
+      </h3>
+      <ul>
+        {t.nowSummary.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <a class="band-more" href={`${base}/now/`}>{t.sections.nowMore}</a>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="contact-heading">
+  <div class="band-head">
+    <div>
+      <h2 id="contact-heading">{t.sections.connectTitle}</h2>
+      <p>{t.sections.connectSub}</p>
+    </div>
+  </div>
+  <div class="channel-grid">
+    {t.channels.map((ch) =>
+      'href' in ch && ch.href ? (
+        <a
+          class="channel-card"
+          href={ch.href}
+          target={isExternal(ch.href) ? '_blank' : undefined}
+          rel={isExternal(ch.href) ? 'noopener noreferrer' : undefined}
+        >
+          <div class="channel-card-top">
+            <span>
+              {'icon' in ch && ch.icon && <img src={ch.icon} width="14" height="14" alt="" aria-hidden="true" />}
+              {ch.name}
+            </span>
+            <span style="color: var(--ink-mute); font-size: 11px;">{ch.handle}</span>
+          </div>
+          <p>{ch.note}</p>
+        </a>
+      ) : (
+        <div class="channel-card">
+          <div class="channel-card-top">
+            <span>{ch.name}</span>
+            <span style="color: var(--ink-mute); font-size: 11px;">{ch.handle}</span>
+          </div>
+          <p>{ch.note}</p>
+        </div>
+      )
+    )}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-ledger-tab]'));
+    if (!tabs.length) return;
+    function activate(target, moveFocus) {
+      tabs.forEach(function (tab) {
+        var on = tab === target;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.setAttribute('tabindex', on ? '0' : '-1');
+        var panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (moveFocus) target.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(tab, false); });
+      tab.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); activate(tabs[(i + 1) % tabs.length], true); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); activate(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+        else if (ev.key === 'Home') { ev.preventDefault(); activate(tabs[0], true); }
+        else if (ev.key === 'End') { ev.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+    });
+  })();
+</script>

@@ -36,9 +36,12 @@ Publicly accessible is not the same as searchable. `src/data/search.ts` is the e
 
 | Route | Language | Purpose | Search policy |
 | --- | --- | --- | --- |
-| `/` | English | Homepage | Self-canonical; in sitemap; no hreflang because there is no translated homepage |
-| `/resume/en/` | English | Full résumé | Self-canonical; in sitemap; reciprocal `en`, `zh`, `x-default` |
-| `/resume/zh/` | Chinese (`zh`) | Full résumé | Self-canonical; in sitemap; reciprocal `en`, `zh`, `x-default` |
+| `/` · `/cn/` | English · Chinese | Personal homepage (with interactive verification ledger) | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/projects/` · `/cn/projects/` (+ `/[slug]/`) | English · Chinese | 9 L1 publicly verifiable projects with filter & detail pages | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/writing/` · `/cn/writing/` (+ `/[slug]/`) | English · Chinese | Long-form essays & engineering logs (Astro content collection) | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/now/` · `/cn/now/` | English · Chinese | Monthly snapshot of current focus | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/about/` · `/cn/about/` | English · Chinese | Bio, timeline, working beliefs, and tool stack | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/resume/en/` · `/resume/zh/` | English · Chinese | Full résumé (4-page A4 print) | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/en/` | English | Compatibility redirect to `/resume/en/` | `noindex`; destination canonical; no hreflang/sitemap |
 | `/zh/` | Chinese | Compatibility redirect to `/resume/zh/` | `noindex`; destination canonical; no hreflang/sitemap |
 | `/resume/` | English | Default redirect to `/resume/en/` | `noindex`; destination canonical; no hreflang/sitemap |
@@ -48,7 +51,7 @@ Publicly accessible is not the same as searchable. `src/data/search.ts` is the e
 | `/resume/zh-1p.txt` | Chinese | Plain-text copy | Excluded from sitemap; fetching disallowed by robots |
 | `/preview/v3/`, `/preview/v5/` | English | Archived design experiments | `noindex`; no canonical/hreflang/sitemap |
 | `/404.html` | English + Chinese message | GitHub Pages missing-page document | `noindex`; no canonical/hreflang/sitemap; unknown URLs retain HTTP 404 |
-| `/sitemap.xml`, `/robots.txt` | Not applicable | Crawler metadata | Sitemap contains exactly the three formal pages |
+| `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/llms.txt` | Not applicable | Crawler, RSS & AI agent index metadata | Generated at build time |
 
 The résumé alternates include themselves, each other, and `x-default` pointing to the English résumé. The homepage is not a translation of the résumé.
 

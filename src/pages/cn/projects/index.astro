@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ProjectsIndexView from '../../../components/ProjectsIndexView.astro';
+import { copy } from '../../../data/site';
+const t = copy.zh;
+---
+<SiteLayout
+  lang="zh"
+  path="/cn/projects/"
+  title={`${t.pages.projectsTitle} — ${t.siteName}`}
+  description={t.pages.projectsLead}
+  otherLangHref="/projects/"
+  activeNav="projects"
+>
+  <ProjectsIndexView lang="zh" />
+</SiteLayout>

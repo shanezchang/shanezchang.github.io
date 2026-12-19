@@ -1,0 +1,98 @@
+---
+import { copy } from '../data/site';
+import { projects, type Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+---
+
+<header class="page-head">
+  <a class="breadcrumb" href={`${base}/`}>{t.pages.backHome}</a>
+  <h1>{t.pages.projectsTitle}</h1>
+  <p class="page-lead">{t.pages.projectsLead}</p>
+</header>
+
+<div class="filter-bar" role="group" aria-label={lang === 'zh' ? '按类别筛选' : 'Filter by category'}>
+  {t.pages.filters.map((f, idx) => (
+    <button
+      type="button"
+      class="filter-btn"
+      data-filter-cat={f.key}
+      aria-pressed={idx === 0 ? 'true' : 'false'}
+    >
+      {f.label}
+    </button>
+  ))}
+</div>
+
+<section class="band" style="padding-top: 20px;" aria-label={t.pages.projectsTitle}>
+  <div class="feature-stack">
+    {projects.map((p, idx) => (
+      <a
+        class={`feature-row${!p.cover ? '' : idx % 2 === 1 ? ' feature-row--flip' : ''}`}
+        href={`${base}/projects/${p.slug}/`}
+        data-project-cat={p.category}
+        style={!p.cover ? 'grid-template-columns: minmax(0, 1fr);' : undefined}
+      >
+        {p.cover && (
+          <div class={`plate${p.cover.portrait ? ' plate--portrait' : ''}`}>
+            {p.cover.dark ? (
+              <>
+                <img class="img-light" src={p.cover.light} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
+                <img class="img-dark" src={p.cover.dark} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
+              </>
+            ) : (
+              <img src={p.cover.light} width={p.cover.width} height={p.cover.height} alt={p.cover.alt[lang]} loading="eager" />
+            )}
+          </div>
+        )}
+        <div class="feature-copy">
+          <div class="feature-meta">
+            <span class="tag tag-accent">{p.status[lang]}</span>
+            <span class="tnum">{p.year}</span>
+            <span>{p.stack.slice(0, 3).join(' · ')}</span>
+          </div>
+          <h3>{p.name[lang]}</h3>
+          <p>{p.summary[lang]}</p>
+          <div class="feature-proof">{p.proof[lang]}</div>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-project-cat]'));
+    if (!btns.length) return;
+    function apply(cat, syncUrl) {
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter-cat') === cat ? 'true' : 'false');
+      });
+      cards.forEach(function (c) {
+        var show = cat === 'all' || c.getAttribute('data-project-cat') === cat;
+        c.hidden = !show;
+        c.style.display = show ? '' : 'none';
+      });
+      if (syncUrl && window.history && history.replaceState) {
+        var url = new URL(window.location.href);
+        if (cat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        history.replaceState(null, '', url.pathname + url.search);
+      }
+    }
+    var init = new URLSearchParams(window.location.search).get('cat');
+    if (init && btns.some(function (b) { return b.getAttribute('data-filter-cat') === init; })) {
+      apply(init, false);
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.getAttribute('data-filter-cat') || 'all', true); });
+    });
+  })();
+</script>

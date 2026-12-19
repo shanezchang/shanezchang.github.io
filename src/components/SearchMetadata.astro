@@ -1,5 +1,5 @@
 ---
-import { publicPages, resumeAlternates } from '../data/search';
+import { publicPages, getAlternates } from '../data/search';
 
 interface Props { path: string }
 const { path } = Astro.props;
@@ -8,7 +8,7 @@ if (!publicPages.some((page) => page.path === path)) {
   throw new Error(`Search metadata requested for an unlisted route: ${path}`);
 }
 const canonical = new URL(path, Astro.site).href;
-const alternates = path === '/' ? [] : resumeAlternates;
+const alternates = getAlternates(path);
 ---
 <link rel="canonical" href={canonical} />
 {alternates.map((alternate) => (

@@ -1,0 +1,131 @@
+---
+import { copy } from '../data/site';
+import type { Lang, Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = copy[lang];
+const base = lang === 'zh' ? '/cn' : '';
+const resolveHref = (href: string, external?: boolean) =>
+  external ? href : `${base}${href}`;
+---
+
+<header class="page-head">
+  <a class="breadcrumb" href={`${base}/projects/`}>{t.pages.backProjects}</a>
+  <h1>{project.name[lang]}</h1>
+  <p class="page-lead">{project.tagline[lang]}</p>
+  <div class="meta-bar">
+    <span class="tag tag-accent">{project.status[lang]}</span>
+    <span>{project.role[lang]}</span>
+    <span>{project.year}</span>
+  </div>
+  <div class="hero-cta-row" style="margin-top: 22px;">
+    {project.links.map((lk, idx) => (
+      <a
+        class={idx === 0 ? 'btn-primary' : 'btn-secondary'}
+        href={resolveHref(lk.href, lk.external)}
+        target={lk.external ? '_blank' : undefined}
+        rel={lk.external ? 'noopener noreferrer' : undefined}
+      >
+        {lk.label[lang]}
+      </a>
+    ))}
+  </div>
+</header>
+
+<div class="spec-grid">
+  {project.specs.map((s) => (
+    <div class="spec-cell">
+      <div class="spec-k">{s.label[lang]}</div>
+      <div class="spec-v">{s.value[lang]}</div>
+    </div>
+  ))}
+</div>
+
+{project.cover && (
+  <figure style="margin: 24px 0;">
+    <div class={`plate${project.cover.portrait ? ' plate--portrait' : ''}`}>
+      {project.cover.dark ? (
+        <>
+          <img class="img-light" src={project.cover.light} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
+          <img class="img-dark" src={project.cover.dark} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
+        </>
+      ) : (
+        <img src={project.cover.light} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
+      )}
+    </div>
+    {project.cover.caption && (
+      <figcaption style="margin-top: 10px; font-size: 12px; color: var(--ink-mute);">
+        {project.cover.caption[lang]}
+      </figcaption>
+    )}
+  </figure>
+)}
+
+<article class="prose">
+  <p>{project.summary[lang]}</p>
+
+  {project.codeSnippet && (
+    <>
+      <p style="font-size: 12px; color: var(--ink-mute); margin-bottom: 6px;">{project.codeSnippet.label}</p>
+      <pre><code>{project.codeSnippet.body}</code></pre>
+    </>
+  )}
+
+  <h2>{t.pages.whyHeading}</h2>
+  {project.why.map((para) => (
+    <p>{para[lang]}</p>
+  ))}
+
+  <h2>{t.pages.highlightsHeading}</h2>
+  <ul>
+    {project.highlights.map((item) => (
+      <li>{item[lang]}</li>
+    ))}
+  </ul>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0;">
+    {project.stack.map((tech) => (
+      <span class="tag">{tech}</span>
+    ))}
+  </div>
+
+  {project.caveat && (
+    <blockquote>
+      <p><strong>{t.pages.caveatHeading}:</strong> {project.caveat[lang]}</p>
+    </blockquote>
+  )}
+</article>
+
+{project.gallery && project.gallery.length > 0 && (
+  <section class="band" style="padding-top: 24px;" aria-labelledby="gallery-heading">
+    <div class="band-head">
+      <h2 id="gallery-heading">{t.pages.galleryHeading}</h2>
+    </div>
+    <div class="feature-stack">
+      {project.gallery.map((img) => (
+        <figure style="margin: 0;">
+          <div class={`plate${img.portrait ? ' plate--portrait' : ''}`}>
+            {img.dark ? (
+              <>
+                <img class="img-light" src={img.light} width={img.width} height={img.height} alt={img.alt[lang]} loading="eager" />
+                <img class="img-dark" src={img.dark} width={img.width} height={img.height} alt={img.alt[lang]} loading="eager" />
+              </>
+            ) : (
+              <img src={img.light} width={img.width} height={img.height} alt={img.alt[lang]} loading="eager" />
+            )}
+          </div>
+          {img.caption && (
+            <figcaption style="margin-top: 10px; font-size: 12px; color: var(--ink-mute);">
+              {img.caption[lang]}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
