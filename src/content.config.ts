@@ -16,7 +16,7 @@ const writing = defineCollection({
     teaser: z.string().optional(),
     tags: z.array(z.string()),
     readingMinutes: z.number(),
-    evidence: z.string().default('L1 · PUBLIC'),
+    evidence: z.string().optional(),
     pair: z.string(),
   }),
 });

@@ -4,14 +4,13 @@ slug: "building-osko-flight-recorder-in-rust"
 lang: "zh"
 date: "2026-12-19"
 summary: "每次电脑卡完再打开任务管理器，一切都风平浪静。我用 Rust、SQLite WAL 和三个只读 MCP 工具写了个开源跨平台飞行记录仪 Osko，先抓出自己 47,735 行的表膨胀 Bug，又顺手抓出 RTX 5070 Ti 远程串流待机吃掉约 50W。"
-teaser: "每次电脑卡完再按出任务管理器，曲线永远风平浪静。用 Rust 写了个本地黑匣子后，抓出来的第一个异常竟在自己身上。"
+teaser: "电脑卡完再打开任务管理器，曲线永远风平浪静。用 Rust 写了个常驻记录仪后，抓出自己的表膨胀 Bug 和显卡待机吃掉 50W。"
 tags:
   - Systems
   - Tools
   - Rust
   - MCP
 readingMinutes: 5
-evidence: "L1 · PUBLIC"
 pair: "building-osko-flight-recorder-in-rust"
 ---
 
@@ -21,7 +20,7 @@ pair: "building-osko-flight-recorder-in-rust"
 
 于是我给自己写了一个叫 [Osko](https://github.com/shanezchang/osko) 的小工具（主页 [osko-mac.vercel.app](https://osko-mac.vercel.app)，MIT 开源）。定位很简单：一台跨平台个人电脑的本地飞行记录仪，顺带记一份硬件遥测和能耗账单。
 
-截至 2026 年 12 月 18 日，它已经发到 `v1.8.1`，累计 8 个 Release、51 次资产下载（诚实说明：里面包含我自己的测试和 CI 下载）。顺便说一句，它在 GitHub 上目前的 Star 数是 **0**。
+截至 2026 年 12 月 18 日，它已经发到 `v1.8.1`，累计 8 个 Release。顺便说一句，它在 GitHub 上目前的 Star 数是 **0**。
 
 ## 为什么选了这套架构
 
@@ -58,9 +57,7 @@ pair: "building-osko-flight-recorder-in-rust"
 
 单看数字不算吓人，但差额实打实摆在那里：30 到 38 W。如果习惯性地一直挂着不断开，按 24 小时算，光这一项空转一天就会多烧掉 **0.72 到 0.91 度电**，外加一整天毫无意义的机箱发热。
 
-这件事之所以让我很爽，是因为靠体感根本发现不了。风扇没起飞，系统也不卡，任务管理器看一眼好像也没跑游戏。没有一条连续的本地黑匣子记录，这 50 W 可以安安静静烧上好几个月。
-
-说到底，做 `Osko` 和我平时做 AI Agent 评测，背后其实是同一种习惯：**不拿「看起来没问题」当真相。** 电脑界面看起来很流畅，不代表显卡没在 P0 空转；记录仪界面能打开，不代表底下的 `profile_versions` 表没被短命子进程刷爆。把采集器做成常驻黑匣子、再把查询封成三个只读 MCP 工具，本质上就是把「凭感觉猜」换成「按时间线回放」。先调 `osko_doctor` 确认采集器本身没掉链子，再用 `osko_replay` 定格异常瞬间，最后用 `osko_diagnose` 拉整段区间对照——AI 拿到的是一手遥测记录，而不是我凭印象敲出来的两句抱怨。
+这件事之所以让我很爽，是因为靠体感根本发现不了。风扇没起飞，系统也不卡，任务管理器看一眼好像也没跑游戏。没有一条连续的本地记录，这 50 W 可以安安静静烧上好几个月。
 
 ## 顺便聊聊 0 Star
 

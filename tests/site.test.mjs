@@ -6,15 +6,16 @@ import { load } from 'cheerio';
 const origin = 'https://shanezchang.github.io';
 
 const projectSlugs = [
-  'people-search-bench',
+  'unshill',
   'osko',
   'duologue',
-  'walle-wiki',
+  'people-search-bench',
   'plotip',
   'sideword',
   'sayly',
   'watchface-lab',
   'lessie-developer-surfaces',
+  'walle-wiki',
 ];
 
 const writingSlugs = [
@@ -107,7 +108,9 @@ test('llms.txt and rss.xml are generated with real content', async () => {
   const llms = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
   assert.match(llms, /# Shane Chang/);
   assert.match(llms, /PeopleSearchBench/);
+  assert.match(llms, /Unshill/);
   assert.match(llms, /Osko/);
+  assert.doesNotMatch(llms, /L1 publicly verifiable/);
   const rss = await readFile(new URL('../dist/rss.xml', import.meta.url), 'utf8');
   assert.match(rss, /<rss version="2\.0"/);
   assert.equal((rss.match(/<item>/g) ?? []).length, writingSlugs.length * 2);
@@ -127,20 +130,26 @@ test('homepage identifies the actual canonical site', async () => {
   assert.equal($('h1').text().trim(), 'Shane Chang');
 });
 
-test('homepages use official brand marks, avoid raw stat dumps, and never nest links', async () => {
+test('homepages use official brand marks, avoid raw stat dumps and internal jargon, and never nest links', async () => {
   for (const path of ['/', '/cn/']) {
     const $ = await html(path);
     const text = $('main').text();
     assert.doesNotMatch(text, /κ\s*=\s*0\.84|86\.5%|47,735/, `${path}: keep granular metrics inside detail pages`);
+    assert.doesNotMatch(text, /L1\s*·\s*PUBLIC|L1\s*publicly|L1\s*可实名/, `${path}: do not expose internal classification labels`);
     assert.ok($('img[src="/assets/brands/emnlp-2026.png"]').length >= 2, `${path}: missing EMNLP 2026 official logo`);
+    assert.ok($('img[src="/assets/brands/unshill.svg"]').length >= 2, `${path}: missing Unshill logo`);
     assert.ok($('img[src="/assets/brands/osko.png"]').length >= 2, `${path}: missing Osko logo`);
     assert.ok($('img[src="/assets/brands/duologue.svg"]').length >= 2, `${path}: missing Duologue logo`);
     assert.ok($('img[src="/assets/github.svg"]').length >= 6, `${path}: missing GitHub icon buttons`);
     assert.equal($('#research a[href="https://aclanthology.org/2026.emnlp-industry.66/"]').length, 1);
+    assert.equal($('#research a[href="https://github.com/shanezchang/unshill"]').length, 1);
     assert.equal($('a a').length, 0, `${path}: nested anchor tags found`);
   }
-  const $proj = await html('/projects/');
-  assert.equal($proj('a a').length, 0, '/projects/: nested anchor tags found');
+  for (const path of ['/projects/', '/cn/projects/', '/writing/', '/cn/writing/']) {
+    const $p = await html(path);
+    assert.doesNotMatch($p('main').text(), /L1\s*·\s*PUBLIC|L1\s*publicly|L1\s*可实名/, `${path}: internal jargon leaked`);
+    assert.equal($p('a a').length, 0, `${path}: nested anchor tags found`);
+  }
 });
 
 test('every generated HTML route has an explicit indexing classification', async () => {

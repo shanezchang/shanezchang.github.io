@@ -150,11 +150,14 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : path;
     <div class="sheet foot-inner">
       <span class="tnum">© 2026 {t.siteName} · {t.footer.note}</span>
       <div class="foot-links">
-        <a href={otherLangHref} lang={lang === 'en' ? 'zh' : 'en'}>{t.footer.chineseHome}</a>
+        <a href="https://github.com/shanezchang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://x.com/shanezchang" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.linkedin.com/in/shanezchang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
         <a href={resumeHref}>{t.footer.englishResume}</a>
         <a href="/rss.xml">{t.footer.rss}</a>
         <a href="/llms.txt">{t.footer.llms}</a>
-        <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+        <a href={otherLangHref} lang={lang === 'en' ? 'zh' : 'en'}>{t.footer.chineseHome}</a>
       </div>
     </div>
   </footer>

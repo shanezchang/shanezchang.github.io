@@ -4,13 +4,12 @@ slug: "why-we-stopped-holistic-llm-judge"
 lang: "zh"
 date: "2026-12-19"
 summary: "让大模型整体给 AI 找人结果打分，会同时栽在知识过期、分数漂移和循环论证上。本文拆解 EMNLP 2026 论文 PeopleSearchBench 的条件拆解与外部核验方案，以及它如何逼近双人盲审天花板（κ = 0.84 vs 0.87）。"
-teaser: "让 AI 给 AI 打 1–10 分，就像让每家餐馆各自写 Yelp 好评。聊聊我们怎么推翻整体打分、重写找人 Agent 评测基准，并把它送进 EMNLP 2026。"
+teaser: "让大模型给找人结果打 1–10 分，很快栽在了知识过期、分数漂移和文风偏见上。拆解 EMNLP 2026 论文 PeopleSearchBench 的条件拆解与外部核验设计。"
 tags:
   - Eval
   - Agent
   - PeopleSearchBench
 readingMinutes: 5
-evidence: "L1 · PUBLIC"
 pair: "why-we-stopped-holistic-llm-judge"
 ---
 

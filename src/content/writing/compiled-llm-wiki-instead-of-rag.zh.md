@@ -11,7 +11,6 @@ tags:
   - Notes
   - LLM Wiki
 readingMinutes: 5
-evidence: "L1 · PUBLIC"
 pair: "compiled-llm-wiki-instead-of-rag"
 ---
 

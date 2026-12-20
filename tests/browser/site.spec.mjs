@@ -7,7 +7,7 @@ const routes = [
   { path: '/cn/', lang: 'zh', title: '张帅', theme: true },
   { path: '/projects/', lang: 'en', title: 'Projects', theme: true },
   { path: '/writing/', lang: 'en', title: 'Writing', theme: true },
-  { path: '/now/', lang: 'en', title: 'What I’m doing now', theme: true },
+  { path: '/now/', lang: 'en', title: 'Now', theme: true },
   { path: '/about/', lang: 'en', title: 'About', theme: true },
   { path: '/resume/en/', lang: 'en', title: 'Shane Chang', theme: true },
   { path: '/resume/zh/', lang: 'zh', title: '张帅', theme: true },
@@ -62,7 +62,7 @@ for (const width of [320, 390, 1280]) {
     await page.goto('/');
     await page.getByRole('button', { name: 'Toggle theme' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.getByRole('link', { name: 'Read the full resume' }).click();
+    await page.locator('.hero').getByRole('link', { name: 'Resume' }).click();
     await expect(page).toHaveURL(/\/resume\/en\/$/);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     const chinese = page.locator('.lang-switch');
@@ -77,7 +77,7 @@ for (const width of [320, 390, 1280]) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await page.getByRole('link', { name: 'Home', exact: true }).click();
     await expect(page).toHaveURL(/:4438\/$/);
-    await page.getByRole('link', { name: 'Explore projects' }).click();
+    await page.locator('.hero').getByRole('link', { name: 'Projects' }).click();
     await expect(page).toHaveURL(/\/projects\/$/);
   });
 }
