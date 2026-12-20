@@ -14,17 +14,12 @@ const { lang, posts } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
 const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
-const workOrder = [
-  'unshill',
-  'osko',
-  'duologue',
-  'plotip',
-  'sideword',
-  'sayly',
-  'watchface-lab',
-  'lessie-developer-surfaces',
-];
-const workCards = workOrder
+const featuredOrder = ['unshill', 'osko', 'duologue', 'hicreator', 'lessie-developer-surfaces'];
+const moreOrder = ['plotip', 'sideword', 'sayly', 'watchface-lab', 'walle-wiki'];
+const featuredCards = featuredOrder
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is (typeof projects)[number] => Boolean(p));
+const moreCards = moreOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => Boolean(p));
 const recentPosts = posts.slice(0, 3);
@@ -198,10 +193,11 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
   </div>
 
   <div class="tool-ledger" aria-label={t.sections.workTitle}>
-    {workCards.map((p) => {
+    {featuredCards.map((p, idx) => {
       const quickLinks = p.links.filter((l) => l.shortLabel);
+      const isWide = featuredCards.length % 2 === 1 && idx === featuredCards.length - 1;
       return (
-        <article class="tool-item">
+        <article class={`tool-item${isWide ? ' tool-item--wide' : ''}`}>
           <div class="tool-item-top">
             <h3 class="title-with-mark">
               <BrandMark logo={p.logo} size="sm" />
@@ -231,6 +227,46 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
       );
     })}
   </div>
+
+  <details class="more-projects">
+    <summary class="more-projects-summary">
+      <span>{t.sections.moreToolsLabel}</span>
+      <span class="more-projects-meta">
+        <span class="tnum">{moreCards.length}</span>
+        <svg class="more-projects-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
+    </summary>
+    <div class="mini-list">
+      {moreCards.map((p) => {
+        const quickLinks = p.links.filter((l) => l.shortLabel);
+        return (
+          <div class="mini-row">
+            <div class="mini-row-title">
+              <BrandMark logo={p.logo} size="xs" />
+              <a class="mini-row-name" href={`${base}/projects/${p.slug}/`}>{p.name[lang]}</a>
+            </div>
+            <p class="mini-row-desc">{p.tagline[lang]}</p>
+            <div class="action-row">
+              {quickLinks.map((lk) => (
+                <a
+                  class="icon-btn"
+                  href={resolveLink(lk.href, lk.external)}
+                  target={lk.external ? '_blank' : undefined}
+                  rel={lk.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${p.name[lang]} — ${lk.label[lang]}`}
+                  title={lk.label[lang]}
+                >
+                  <LinkIcon kind={lk.kind} size={13} />
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </details>
 </section>
 
 <section class="band" id="research" aria-labelledby="research-heading">

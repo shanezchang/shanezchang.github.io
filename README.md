@@ -37,7 +37,7 @@ Publicly accessible is not the same as searchable. `src/data/search.ts` is the e
 | Route | Language | Purpose | Search policy |
 | --- | --- | --- | --- |
 | `/` · `/cn/` | English · Chinese | Personal homepage (4-build preview, projects ledger, research, writing) | Self-canonical; in sitemap; reciprocal `hreflang` |
-| `/projects/` · `/cn/projects/` (+ `/[slug]/`) | English · Chinese | 10 bilingual projects with category filter & detail pages | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/projects/` · `/cn/projects/` (+ `/[slug]/`) | English · Chinese | 11 bilingual projects (6 featured + collapsible archive for smaller tools) | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/writing/` · `/cn/writing/` (+ `/[slug]/`) | English · Chinese | Long-form essays & engineering logs (Astro content collection) | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/now/` · `/cn/now/` | English · Chinese | Monthly snapshot of current focus | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/about/` · `/cn/about/` | English · Chinese | Bio, timeline, working beliefs, and tool stack | Self-canonical; in sitemap; reciprocal `hreflang` |

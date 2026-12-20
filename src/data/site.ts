@@ -59,7 +59,7 @@ export const copy = {
   en: {
     siteName: 'Shane Chang',
     metaDesc:
-      'Shane Chang — AI Agent engineer at Superlinear (Lessie AI) in Shenzhen. Open-source local tools (Osko, Duologue, Unshill, Plotip) and EMNLP 2026 research.',
+      'Shane Chang — AI Agent engineer at Superlinear (Lessie AI & hiCreator) in Shenzhen. Open-source local tools (Unshill, Osko, Duologue) and EMNLP 2026 research.',
     nav: {
       projects: 'Projects',
       writing: 'Writing',
@@ -72,7 +72,7 @@ export const copy = {
       status: 'Shenzhen · shanezchang.github.io',
       name: 'Shane Chang',
       tagline:
-        'AI agent engineer at Superlinear, building Lessie AI. Outside work I write local tools in Rust and Python and publish open evaluation work.',
+        'AI agent engineer at Superlinear, working on Lessie AI and hiCreator. Outside work I build local tools in Rust and Python and publish open evaluation work.',
       thesis:
         'Previously backend & data at Tencent (CSIG) and Yangteng. Co-author of PeopleSearchBench (EMNLP 2026).',
       ctaPrimary: 'Projects',
@@ -110,6 +110,27 @@ export const copy = {
         ],
       },
       {
+        id: 'unshill',
+        tab: 'Unshill',
+        tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
+        title: 'Unshill',
+        logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
+        badge: 'v3.0 · Live Demo',
+        teaser: 'Zero-LLM account-graph provenance defense against undisclosed Reddit astroturfing.',
+        image: {
+          light: '/assets/work/unshill-dashboard.png',
+          width: 1380,
+          height: 860,
+          alt: 'Unshill Cloud v0.2 interactive provenance sieve and live auditing workbench',
+        },
+        detailLabel: 'Details',
+        detailHref: '/projects/unshill/',
+        actions: [
+          { kind: 'web', label: 'Unshill live demo', href: 'https://unshill-web.pages.dev', external: true },
+          { kind: 'github', label: 'Unshill on GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
+        ],
+      },
+      {
         id: 'duologue',
         tab: 'Duologue',
         tabLogo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
@@ -132,45 +153,24 @@ export const copy = {
         ],
       },
       {
-        id: 'unshill',
-        tab: 'Unshill',
-        tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        title: 'Unshill',
-        logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        badge: 'v3.0 · Zero-LLM',
-        teaser: 'Account-graph provenance defense against undisclosed Reddit astroturfing in RAG.',
+        id: 'hicreator',
+        tab: 'hiCreator',
+        tabLogo: { src: '/assets/brands/hicreator.svg', mode: 'bleed' },
+        title: 'hiCreator',
+        logo: { src: '/assets/brands/hicreator.svg', mode: 'bleed' },
+        badge: 'MCP · OAuth 2.1',
+        teaser: 'Global creator marketing AI platform with remote MCP and Agent Skill.',
         image: {
-          light: '/assets/work/unshill-dashboard.png',
-          width: 1440,
-          height: 868,
-          alt: 'Unshill thread diagnostics and provenance auditing workbench',
+          light: '/assets/work/hicreator-cover.png',
+          width: 1200,
+          height: 630,
+          alt: 'hiCreator — AI execution platform for global creator marketing',
         },
         detailLabel: 'Details',
-        detailHref: '/projects/unshill/',
+        detailHref: '/projects/hicreator/',
         actions: [
-          { kind: 'web', label: 'Unshill live demo', href: 'https://unshill-web.pages.dev', external: true },
-          { kind: 'github', label: 'Unshill on GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
-        ],
-      },
-      {
-        id: 'plotip',
-        tab: 'Plotip',
-        tabLogo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
-        title: 'Plotip',
-        logo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
-        badge: 'Offline Map · OSS',
-        teaser: 'Offline IP geolocation and regional CIDR lookup on a self-hosted world map.',
-        image: {
-          light: '/assets/work/plotip-preview.png',
-          width: 1440,
-          height: 960,
-          alt: 'Plotip interactive world map IP lookup',
-        },
-        detailLabel: 'Details',
-        detailHref: '/projects/plotip/',
-        actions: [
-          { kind: 'web', label: 'Plotip website', href: 'https://plotip.vercel.app/', external: true },
-          { kind: 'github', label: 'Plotip on GitHub', href: 'https://github.com/shanezchang/plotip', external: true },
+          { kind: 'web', label: 'hiCreator website', href: 'https://hicreator.ai/', external: true },
+          { kind: 'github', label: 'hicreator-agent on GitHub', href: 'https://github.com/Archivev/hicreator-agent', external: true },
         ],
       },
     ] as ShowcaseSlide[],
@@ -178,10 +178,10 @@ export const copy = {
     credentials: [
       {
         id: 'superlinear',
-        title: 'Superlinear · Lessie',
+        title: 'Superlinear',
         logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' },
-        subtitle: 'AI Agent Engineer · 2025 – Present',
-        href: '/projects/lessie-developer-surfaces/',
+        subtitle: 'Lessie AI & hiCreator · 2025 – Present',
+        href: '/projects/hicreator/',
       },
       {
         id: 'emnlp',
@@ -230,7 +230,7 @@ export const copy = {
         venue: 'Preprint v3.0 · 2026',
         role: 'Sole Author',
         summary:
-          'Audits multi-year Reddit discussions to expose link-less brand astroturfing and keyword-filter backfire in RAG, then counters it with a sub-millisecond zero-LLM provenance gate.',
+          'Shows link-less Reddit astroturfing makes naive URL filters backfire in RAG, and introduces a sub-millisecond zero-LLM account-provenance defense.',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         detailHref: '/projects/unshill/',
         detailLabel: 'Case study',
@@ -242,8 +242,9 @@ export const copy = {
       },
     ] as PublicationItem[],
     sections: {
-      workTitle: 'Projects',
-      workMore: 'All 10 projects',
+      workTitle: 'Featured projects',
+      workMore: 'All 11 projects',
+      moreToolsLabel: 'More small tools & experiments',
       researchTitle: 'Research',
       writingTitle: 'Writing',
       writingMore: 'All essays',
@@ -258,7 +259,7 @@ export const copy = {
     },
     pages: {
       projectsTitle: 'Projects',
-      projectsLead: 'Open-source tools, evaluation benchmarks, and developer surfaces.',
+      projectsLead: 'Featured open-source tools, platforms, and benchmarks. Smaller experiments are folded below.',
       filters: [
         { key: 'all', label: 'All' },
         { key: 'ai', label: 'AI & Eval' },
@@ -286,16 +287,15 @@ export const copy = {
       {
         heading: 'Work',
         items: [
-          'Building multi-agent workflows, tool-calling reliability, and evaluation harnesses for Lessie AI at Superlinear.',
-          'Packaging agent capabilities as CLI, MCP, and Skill entry points.',
+          'Building multi-agent workflows, evaluation harnesses, and remote MCP / Skill surfaces for Lessie AI and hiCreator (hicreator.ai) at Superlinear.',
         ],
       },
       {
         heading: 'Research & tools',
         items: [
-          'Finished Unshill v3.0 preprint and deployed the live provenance screening demo on Cloudflare (unshill-web.pages.dev).',
+          'Finished Unshill v3.0 preprint and launched Unshill Cloud v0.2 on Cloudflare (unshill-web.pages.dev).',
           'Shipped Duologue v1.2.0 for macOS and Windows with dual fast/precision pipelines and pure-text subtitle mode.',
-          'Maintaining Osko (v1.8.1) and smaller tools (Plotip, Sideword, Sayly).',
+          'Maintaining Osko (v1.8.1) and smaller tools.',
         ],
       },
       {
@@ -308,15 +308,15 @@ export const copy = {
     ],
     aboutBio: [
       'I am Shane Chang (Zhang Shuai), a 25-year-old software engineer in Shenzhen. I graduated from Shenzhen University in Mathematics and Applied Mathematics in 2022.',
-      'Over the past four years I have shipped production systems in Python, Java, Go, and Rust: internet-scale ad-compliance pipelines at Tencent (CSIG), an in-house warehouse management system at Yangteng that replaced Odoo and passed a Deloitte IPO audit, and now AI agent systems and open benchmarks at Superlinear.',
-      'Outside work I build small local tools for things that annoy me — a Rust flight recorder for desktop stutters (Osko), a bot-free bilingual meeting interpreter (Duologue), a Reddit astroturfing detector (Unshill), an offline IP map (Plotip), and a terminal vocabulary deck (Sideword).',
+      'Over the past four years I have shipped production systems in Python, Java, Go, and Rust: internet-scale ad-compliance pipelines at Tencent (CSIG), an in-house warehouse management system at Yangteng that replaced Odoo and passed a Deloitte IPO audit, and now AI agent systems, MCP tooling, and open benchmarks for Lessie AI and hiCreator at Superlinear.',
+      'Outside work I build local tools for things that annoy me — a Rust flight recorder for desktop stutters (Osko), a bot-free bilingual meeting interpreter (Duologue), and a Reddit astroturfing provenance defense (Unshill).',
     ],
     timeline: [
       {
         date: '2025.05 – Present',
         title: 'AI Agent Engineer · Superlinear Technology',
         logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' } as BrandMarkSpec,
-        body: 'Core multi-agent architecture for Lessie AI, tool-calling optimization (26% → 63% on KOL search eval), evaluation infrastructure, and CLI / MCP / Skill developer surfaces. Co-author of PeopleSearchBench (EMNLP 2026 Industry Track).',
+        body: 'Core multi-agent architecture, tool-calling optimization (26% → 63% on KOL search eval), evaluation infrastructure, and CLI / MCP / Skill surfaces across Lessie AI and hiCreator. Co-author of PeopleSearchBench (EMNLP 2026 Industry Track).',
       },
       {
         date: '2023.08 – 2025.05',
@@ -347,7 +347,7 @@ export const copy = {
   zh: {
     siteName: '张帅 · Shane',
     metaDesc:
-      '张帅（Shane Chang），深圳超线性科技 AI Agent 研发工程师。开源本地工具（Osko、Duologue、Unshill、落点）与 EMNLP 2026 论文作者。',
+      '张帅（Shane Chang），深圳超线性科技 AI Agent 研发工程师，参与 Lessie AI 与 hiCreator。开源本地工具（Unshill、Osko、Duologue）与 EMNLP 2026 论文作者。',
     nav: {
       projects: '作品',
       writing: '文章',
@@ -360,7 +360,7 @@ export const copy = {
       status: '深圳 · shanezchang.github.io',
       name: '张帅',
       tagline:
-        '在深圳超线性科技做 AI Agent 研发（Lessie AI）。业余用 Rust 和 Python 写本地小工具，也做开源评测与反水军研究。',
+        '在深圳超线性科技做 AI Agent 研发，参与 Lessie AI 与 hiCreator。业余用 Rust 和 Python 写本地工具，也做开源评测与反水军研究。',
       thesis:
         '此前在腾讯（CSIG）和扬腾做数据与后端。EMNLP 2026 论文 PeopleSearchBench 合著者。',
       ctaPrimary: '作品',
@@ -398,6 +398,27 @@ export const copy = {
         ],
       },
       {
+        id: 'unshill',
+        tab: 'Unshill',
+        tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
+        title: 'Unshill',
+        logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
+        badge: 'v3.0 · 在线演示',
+        teaser: '用跨社区账号行为图谱识别 Reddit 隐蔽软广，配套在线交互筛查台。',
+        image: {
+          light: '/assets/work/unshill-dashboard.png',
+          width: 1380,
+          height: 860,
+          alt: 'Unshill Cloud v0.2 交互式溯源筛查台截图',
+        },
+        detailLabel: '详情',
+        detailHref: '/cn/projects/unshill/',
+        actions: [
+          { kind: 'web', label: 'Unshill 在线演示', href: 'https://unshill-web.pages.dev', external: true },
+          { kind: 'github', label: 'Unshill GitHub 仓库', href: 'https://github.com/shanezchang/unshill', external: true },
+        ],
+      },
+      {
         id: 'duologue',
         tab: '译声',
         tabLogo: { src: '/assets/brands/duologue.svg', mode: 'bleed' },
@@ -420,45 +441,24 @@ export const copy = {
         ],
       },
       {
-        id: 'unshill',
-        tab: 'Unshill',
-        tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        title: 'Unshill',
-        logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        badge: 'v3.0 · 零 LLM',
-        teaser: '用跨社区账号行为图谱识别 Reddit 隐蔽商业软广，防止联网大模型被水军劫持。',
+        id: 'hicreator',
+        tab: 'hiCreator',
+        tabLogo: { src: '/assets/brands/hicreator.svg', mode: 'bleed' },
+        title: 'hiCreator',
+        logo: { src: '/assets/brands/hicreator.svg', mode: 'bleed' },
+        badge: 'MCP · OAuth 2.1',
+        teaser: '全球达人营销 AI 平台，配套远端 MCP 与 Agent Skill。',
         image: {
-          light: '/assets/work/unshill-dashboard.png',
-          width: 1440,
-          height: 868,
-          alt: 'Unshill 帖子溯源与水军筛查工作台截图',
+          light: '/assets/work/hicreator-cover.png',
+          width: 1200,
+          height: 630,
+          alt: 'hiCreator 全球达人营销 AI 平台封面',
         },
         detailLabel: '详情',
-        detailHref: '/cn/projects/unshill/',
+        detailHref: '/cn/projects/hicreator/',
         actions: [
-          { kind: 'web', label: 'Unshill 在线演示', href: 'https://unshill-web.pages.dev', external: true },
-          { kind: 'github', label: 'Unshill GitHub 仓库', href: 'https://github.com/shanezchang/unshill', external: true },
-        ],
-      },
-      {
-        id: 'plotip',
-        tab: '落点',
-        tabLogo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
-        title: 'Plotip（落点）',
-        logo: { src: '/assets/brands/plotip.svg', mode: 'paper' },
-        badge: '离线地图 · 开源',
-        teaser: '自托管世界地图上的离线 IP 定位与区域 CIDR 反查工具。',
-        image: {
-          light: '/assets/work/plotip-preview.png',
-          width: 1440,
-          height: 960,
-          alt: 'Plotip 落点世界地图 IP 查询界面',
-        },
-        detailLabel: '详情',
-        detailHref: '/cn/projects/plotip/',
-        actions: [
-          { kind: 'web', label: '落点官网', href: 'https://plotip.vercel.app/', external: true },
-          { kind: 'github', label: '落点 GitHub 仓库', href: 'https://github.com/shanezchang/plotip', external: true },
+          { kind: 'web', label: 'hiCreator 官网', href: 'https://hicreator.ai/', external: true },
+          { kind: 'github', label: 'hicreator-agent GitHub', href: 'https://github.com/Archivev/hicreator-agent', external: true },
         ],
       },
     ] as ShowcaseSlide[],
@@ -466,10 +466,10 @@ export const copy = {
     credentials: [
       {
         id: 'superlinear',
-        title: '超线性 · Lessie',
+        title: '超线性科技',
         logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' },
-        subtitle: 'AI Agent 研发 · 2025 – 至今',
-        href: '/cn/projects/lessie-developer-surfaces/',
+        subtitle: 'Lessie AI & hiCreator · 2025 – 至今',
+        href: '/cn/projects/hicreator/',
       },
       {
         id: 'emnlp',
@@ -518,7 +518,7 @@ export const copy = {
         venue: '预印本 v3.0 · 2026',
         role: '独立作者',
         summary:
-          '实证揭示 Reddit 无外链软广反超与关键词过滤在真实 RAG 中的回火效应，并提出毫秒级零 LLM 账号溯源防线。',
+          '揭示无外链 Reddit 软广引发的关键词过滤回火效应，并提出毫秒级零 LLM 账号溯源防线。',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         detailHref: '/cn/projects/unshill/',
         detailLabel: '详情',
@@ -530,8 +530,9 @@ export const copy = {
       },
     ] as PublicationItem[],
     sections: {
-      workTitle: '作品',
-      workMore: '全部 10 个项目',
+      workTitle: '代表作品',
+      workMore: '全部 11 个项目',
+      moreToolsLabel: '更多小工具与实验',
       researchTitle: '研究与论文',
       writingTitle: '文章',
       writingMore: '全部文章',
@@ -546,7 +547,7 @@ export const copy = {
     },
     pages: {
       projectsTitle: '作品',
-      projectsLead: '开源工具、评测基准与开发者入口。',
+      projectsLead: '代表开源工具、平台与评测基准；其余轻量小工具收纳在下方折叠区。',
       filters: [
         { key: 'all', label: '全部' },
         { key: 'ai', label: 'AI 与评测' },
@@ -574,16 +575,15 @@ export const copy = {
       {
         heading: '工作',
         items: [
-          '在超线性科技继续做 Lessie AI 的多 Agent 架构、工具调用稳定性与评测体系。',
-          '维护面向开发者的 CLI、MCP 与 Skill 入口。',
+          '在超线性科技继续做 Lessie AI 与 hiCreator（hicreator.ai）的多 Agent 架构、评测体系和对外 MCP / Skill 入口。',
         ],
       },
       {
         heading: '研究与工具',
         items: [
-          '完成 Unshill v3.0 预印本，并把在线溯源筛查台部署到了 Cloudflare（unshill-web.pages.dev）。',
+          '完成 Unshill v3.0 预印本，并上线 Unshill Cloud v0.2 在线溯源筛查台（unshill-web.pages.dev）。',
           '发布 Duologue（译声）v1.2.0 双端正式版，拆出极速/高精双引擎与纯文本字幕模式。',
-          '继续维护 Osko（v1.8.1）及落点、Sideword、Sayly 等个人小工具。',
+          '继续维护 Osko（v1.8.1）及日常用到的轻量小工具。',
         ],
       },
       {
@@ -596,15 +596,15 @@ export const copy = {
     ],
     aboutBio: [
       '我是张帅（Shane Chang），25 岁，在深圳工作。2022 年毕业于深圳大学数学与应用数学专业。',
-      '工作四年，在生产环境里写过 Python、Java、Go 和 Rust：在腾讯 CSIG 做过亿级广告合规采集与风控，在扬腾三人小队三个月自建 WMS 替换 Odoo 并通过德勤 IPO 审计，现在在超线性科技做 Lessie AI 的多 Agent 系统和开源评测基准。',
-      '业余习惯顺手为自己遇到的小麻烦造工具——排查电脑卡顿与功耗写了 Osko，不想拉机器人进双语会议写了译声，研究 Reddit 隐蔽软广写了 Unshill，查 IP 写了落点，在终端背词写了 Sideword。',
+      '工作四年，在生产环境里写过 Python、Java、Go 和 Rust：在腾讯 CSIG 做过亿级广告合规采集与风控，在扬腾三人小队三个月自建 WMS 替换 Odoo 并通过德勤 IPO 审计，现在在超线性科技参与 Lessie AI 与 hiCreator 的多 Agent 系统、MCP 工具链和开源评测基准研发。',
+      '业余习惯顺手为自己遇到的小麻烦造工具——排查电脑卡顿与功耗写了 Osko，不想拉机器人进双语会议写了译声，研究 Reddit 隐蔽软广写了 Unshill。',
     ],
     timeline: [
       {
         date: '2025.05 – 至今',
         title: 'AI Agent 研发工程师 · 超线性科技',
         logo: { src: '/assets/superlinear-logo.svg', mode: 'mono' } as BrandMarkSpec,
-        body: '负责 Lessie AI 多 Agent 架构、工具调用优化（KOL 找人评测 26% → 63%）、评测体系与 CLI / MCP / Skill 入口。PeopleSearchBench 合著者（EMNLP 2026 Industry Track）。',
+        body: '负责 Lessie AI 与 hiCreator 的多 Agent 架构、工具调用优化（KOL 找人评测 26% → 63%）、评测体系与 CLI / MCP / Skill 入口。PeopleSearchBench 合著者（EMNLP 2026 Industry Track）。',
       },
       {
         date: '2023.08 – 2025.05',
