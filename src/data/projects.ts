@@ -42,6 +42,7 @@ export interface Project {
     citation: string;
   };
   category: ProjectCategory;
+  featured?: boolean;
   year: string;
   status: BiText;
   stack: string[];
@@ -63,20 +64,21 @@ export const projects: Project[] = [
     logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
     tagline: {
       en: 'Zero-LLM account-graph defense against undisclosed Reddit astroturfing',
-      zh: '零 LLM 的 Reddit 隐蔽水军图谱溯源与 RAG 净化系统',
+      zh: '零 LLM 的 Reddit 隐蔽水军溯源防线与在线筛查台',
     },
     teaser: {
-      en: 'Detects link-less commercial astroturfing on Reddit via cross-community account provenance, before polluted threads reach search-augmented LLMs.',
-      zh: '用跨社区账号行为图谱识别不带外链的 Reddit 商业软广，在污染讨论进入联网大模型前将其拦截。',
+      en: 'Detects link-less commercial astroturfing on Reddit via cross-community account provenance, paired with an interactive Cloudflare edge screening app and remote MCP.',
+      zh: '通过跨社区账号行为图谱识别无外链 Reddit 商业软广，配套 Cloudflare 边缘交互筛查台与远程 MCP。',
     },
     summary: {
-      en: 'Audits 16,883 multi-year Reddit items (2024–2026) showing link-less brand pitches have overtaken clickable URLs and cause naive URL/keyword filters to backfire in live RAG. Replaces prose heuristics with a deterministic, sub-millisecond account-provenance gate backed by PostgreSQL 17 or SQLite WAL.',
-      zh: '基于 2024–2026 年 16,883 条 Reddit 样本实证：不带外链的纯文本品牌软广已反超链接帖，并导致常规 URL/关键词过滤在真实 RAG 中适得其反。系统改用确定性账号溯源图谱在毫秒内完成筛查，支持 PostgreSQL 17 与 SQLite WAL，并配有在线交互筛查台。',
+      en: 'Audits 16,883 Reddit items (2024–2026) showing link-less brand pitches overtook URLs and make naive URL/keyword filters backfire in live RAG. Ships a sub-millisecond deterministic provenance gate (PostgreSQL 17 / SQLite WAL), reproducible benchmark, and live Cloudflare web workbench (Unshill Cloud v0.2).',
+      zh: '基于 2024–2026 年 16,883 条 Reddit 样本实证：无外链纯文本软广已反超链接帖，并导致常规 URL/关键词过滤在真实 RAG 中适得其反。提供毫秒级零 LLM 账号溯源引擎、可复现基准与在线 Cloudflare 交互筛查台（Unshill Cloud v0.2）。',
     },
     category: 'ai',
+    featured: true,
     year: '2026',
-    status: { en: 'Preprint v3.0 · MIT', zh: '预印本 v3.0 · MIT' },
-    stack: ['Python 3.13', 'PostgreSQL 17', 'FastAPI', 'Cloudflare', 'MIT'],
+    status: { en: 'Preprint v3.0 · Live Demo', zh: '预印本 v3.0 · 在线演示' },
+    stack: ['Python 3.13', 'PostgreSQL 17', 'Cloudflare', 'MCP', 'MIT'],
     role: { en: 'Sole author & maintainer', zh: '独立作者与维护者' },
     specs: [
       { label: { en: 'Stealth F1 / FPR', zh: '隐蔽水军 F1 / 误报' }, value: { en: '62.8% F1 · 3.0% organic FPR', zh: '62.8% F1 · 3.0% 纯自然误报' } },
@@ -85,39 +87,39 @@ export const projects: Project[] = [
     ],
     why: [
       {
-        en: 'Subreddit moderation strips external links, so astroturfing shifted to calm, plain-text brand mentions. Naive URL and buzzword filters remove link-bearing organic replies while leaving link-less shills uncontested — actually raising shill recommendation rates in live RAG (78.5% → 82.7% across 3 of 4 frontier labs).',
-        zh: '版规拦截外链后，商业水军转向了语气克制、不带链接的纯文本安利。常规 URL/关键词过滤反而误删了带参考链接的真实用户回复，让隐蔽水军独占上下文，导致四大家族实测中 3 家模型的软广推荐率不降反升（78.5% → 82.7%）。',
+        en: 'Subreddit moderation strips external URLs, pushing promoters toward calm plain-text brand mentions. Naive URL/keyword filters strip link-bearing organic replies while leaving link-less shills uncontested — raising shill recommendation rates in live RAG (78.5% → 82.7% across 3 of 4 frontier labs).',
+        zh: '版规屏蔽外链后，水军转向不带链接的纯文本软广。常规 URL/关键词过滤反而误删带参考链接的真实回复，导致四大家族模型中 3 家的软广推荐率不降反升（78.5% → 82.7%）。',
       },
       {
-        en: 'Instead of asking another LLM to guess tone from a single comment, Unshill scores cross-community account provenance: syntactic self-claim binding, subreddit base-rate entity lift, log-lift bipartite peeling, and temporal Jensen–Shannon regime shifts.',
-        zh: '与其让大模型盯着单条评论猜语气，不如看账号跨社区的行为轨迹：句法自宣绑定、版块基准实体提升度、二分图剥离以及时间序列 Jensen–Shannon 分布突变，全部是可审计的确定性规则与轻量特征。',
+        en: 'Unshill shifts trust scoring from single-comment prose to cross-subreddit account provenance: syntactic self-claim binding, subreddit base-rate entity lift, bipartite peeling, and temporal regime shifts.',
+        zh: 'Unshill 不再盯着单条评论猜语气，而是用跨社区账号溯源特征（句法自宣绑定、版块基准实体提升度、二分图剥离与时间分布突变）在毫秒内完成筛查。',
       },
     ],
     highlights: [
       {
-        en: 'Outperforms TF-IDF, MLP, BGE-small, and GPT-5.4m LLM-Judge on strict stealth astroturfing (62.8% F1, 0.630 PR-AUC vs. LLM-Judge 49.1% F1 at 4,470× lower latency).',
-        zh: '在剥离明牌创始人后的严格隐蔽水军集（n = 262）上达到 62.8% F1 / 0.630 PR-AUC，显著高于 TF-IDF、MLP、BGE-small 与 LLM-Judge（49.1% F1），且延迟低 4,470 倍。',
+        en: 'Beats TF-IDF, MLP, BGE-small, and GPT-5.4m LLM-Judge on strict stealth astroturfing (62.8% F1, 0.630 PR-AUC at 4,470× lower latency than LLM-Judge).',
+        zh: '在严格隐蔽水军集上达到 62.8% F1 / 0.630 PR-AUC，显著胜过 TF-IDF、MLP、BGE-small 与 LLM-Judge，延迟低 4,470 倍。',
       },
       {
-        en: 'Across 912 live RAG trials on 4 frontier model families (GPT-4.1, Claude, DeepSeek, Qwen), cuts Shill Recommendation Rate from 78.5% to 7.0% (−91.1% rel.) while lifting organic grounding from 59.9% to 68.9%.',
-        zh: '在四大家族模型（912 次真实帖 RAG 实验）上，将水军推荐率从 78.5% 压降至 7.0%（相对降 91.1%），同时把真实用户观点覆盖度从 59.9% 提到 68.9%。',
+        en: 'Across 912 live RAG trials on 4 frontier families, cuts Shill Recommendation Rate from 78.5% to 7.0% (−91.1% rel.) while lifting organic grounding from 59.9% to 68.9%.',
+        zh: '在四大家族 912 次真实 RAG 实验中，将水军推荐率从 78.5% 降至 7.0%（−91.1%），同时将真实用户观点覆盖度从 59.9% 提到 68.9%。',
       },
       {
-        en: 'Ships a FastAPI workbench, reproducible UnshillBench suite, and a live Cloudflare Workers + Pages demo with a remote MCP endpoint.',
-        zh: '提供本地 FastAPI 工作台、可复现的 UnshillBench 基准，以及部署在 Cloudflare 上的在线筛查台与远程 MCP 接口。',
+        en: 'Live web workbench (Unshill Cloud v0.2) on Cloudflare Workers + D1 + Pages with interactive 3-mode Hero Sieve, Live Edge Auditor, Opportunity Radar, and remote MCP.',
+        zh: '在线筛查台 Unshill Cloud v0.2 部署于 Cloudflare Workers + D1 + Pages，支持三模式对比、实时帖子体检与远程 MCP 接入。',
       },
     ],
     cover: {
       light: '/assets/work/unshill-dashboard.png',
-      width: 1440,
-      height: 868,
+      width: 1380,
+      height: 860,
       alt: {
-        en: 'Unshill thread diagnostics and provenance auditing workbench',
-        zh: 'Unshill 帖子溯源与水军筛查工作台截图',
+        en: 'Unshill Cloud v0.2 interactive provenance sieve and live auditing workbench',
+        zh: 'Unshill Cloud v0.2 交互式溯源筛查台截图',
       },
       caption: {
-        en: 'Unshill auditing workbench showing provenance signals and thread-level diagnostics.',
-        zh: 'Unshill 溯源工作台与帖子诊断界面。',
+        en: 'Unshill Cloud v0.2 live demo — 3-mode provenance sieve comparing Raw RAG, URL Filter backfire, and Unshill Gate.',
+        zh: 'Unshill Cloud v0.2 在线演示界面：Raw RAG、URL 过滤回火与 Unshill 溯源拦截三模式对照。',
       },
     },
     gallery: [
@@ -158,6 +160,7 @@ export const projects: Project[] = [
       zh: '共享 Rust 守护进程（oskod）配合 macOS SwiftUI 与 Windows Tauri v2 客户端。分层记录硬件负载与应用能耗到 SQLite WAL，全程本地，并提供 3 个只读 stdio MCP 工具供本地 AI 排查卡顿。',
     },
     category: 'systems',
+    featured: true,
     year: '2026',
     status: { en: 'v1.8.1 · MIT', zh: 'v1.8.1 · MIT' },
     stack: ['Rust', 'SQLite WAL', 'Tauri v2', 'SwiftUI', 'MCP'],
@@ -252,6 +255,7 @@ export const projects: Project[] = [
       zh: '支持 macOS（Apple Silicon）与 Windows 的本地会议同传小窗。采用按应用采集系统音频（WASAPI / ScreenCaptureKit）、极速/高精双引擎、防回环保护和本地加密个人术语库。',
     },
     category: 'tools',
+    featured: true,
     year: '2026',
     status: { en: 'v1.2.0 · MIT', zh: 'v1.2.0 · MIT' },
     stack: ['Python', 'PySide6', 'WASAPI / ScreenCaptureKit', 'Gemini API'],
@@ -321,6 +325,118 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'hicreator',
+    name: { en: 'hiCreator', zh: 'hiCreator' },
+    logo: { src: '/assets/brands/hicreator.svg', mode: 'bleed' },
+    tagline: {
+      en: 'AI creator marketing platform — remote MCP server (OAuth 2.1) & Agent Skill',
+      zh: '全球达人营销 AI 平台，配套远端 MCP（OAuth 2.1）与 Agent Skill',
+    },
+    teaser: {
+      en: 'Creator discovery across Instagram, TikTok, YouTube, and X, bulk emails, audience reports, and outreach — exposed to Claude Code, Codex, and Cursor via hicreator-agent.',
+      zh: '覆盖 Instagram、TikTok、YouTube 与 X 的达人检索、邮箱挖掘、受众与假粉报告及建联流程，并通过 hicreator-agent 接入 Claude Code、Codex 与 Cursor。',
+    },
+    summary: {
+      en: 'AI execution platform for global creator marketing at Superlinear (hicreator.ai). Working with the team on the agent layer, evaluation workflows, and the public Streamable HTTP MCP server + zero-dependency hicreator-agent CLI/Skill installer.',
+      zh: '在超线性科技参与研发的全球达人营销 AI 平台（hicreator.ai）。负责智能体链路、评测体系，以及对外开放的 Streamable HTTP MCP 服务与零依赖 hicreator-agent 一键安装器/Skill。',
+    },
+    category: 'ai',
+    featured: true,
+    year: '2026',
+    status: { en: 'Live · hicreator-agent v0.7.0', zh: '已上线 · hicreator-agent v0.7.0' },
+    stack: ['TypeScript', 'MCP', 'OAuth 2.1', 'Python', 'CLI'],
+    role: { en: 'Core engineer · Superlinear team', zh: '核心研发 · 超线性团队' },
+    specs: [
+      { label: { en: 'Platform', zh: '官网' }, value: { en: 'hicreator.ai', zh: 'hicreator.ai' } },
+      { label: { en: 'CLI / Skill', zh: '公开包' }, value: { en: 'hicreator-agent v0.7.0 (npm)', zh: 'hicreator-agent v0.7.0 (npm)' } },
+      { label: { en: 'Auth', zh: '鉴权协议' }, value: { en: 'OAuth 2.1 · API Key', zh: 'OAuth 2.1 · API Key' } },
+    ],
+    why: [
+      {
+        en: 'Running influencer campaigns across four social platforms involves searching creators, vetting fake followers, finding contact emails, and managing outreach threads. Exposing the platform over remote MCP lets coding and workspace agents run those steps directly.',
+        zh: '跨四个社媒平台做达人营销需要反复查账号、验假粉、找邮箱和跟进建联邮件。把核心能力通过远端 MCP 与 Agent Skill 暴露出来，AI 助手即可直接调用。',
+      },
+    ],
+    highlights: [
+      {
+        en: 'One-command setup (npx -y hicreator-agent@latest setup) installs the Agent Skill and configures remote Streamable HTTP MCP for Codex, Claude Code, and Cursor with zero third-party runtime dependencies.',
+        zh: '一行命令（npx -y hicreator-agent@latest setup）即可为 Codex、Claude Code 与 Cursor 配置远端 Streamable HTTP MCP 与 Agent Skill，零第三方运行依赖。',
+      },
+      {
+        en: 'Supports browser OAuth 2.1 sign-in across workspaces as well as Developer API keys for headless scripts, covering creator search, email reverse lookup, audience/fake-follower reports, folders, and mailbox workflows.',
+        zh: '同时支持浏览器 OAuth 2.1 多工作区授权与无头 API Key 模式，覆盖达人搜索、邮箱反查、受众假粉报告、收藏夹与邮箱建联工具。',
+      },
+    ],
+    cover: {
+      light: '/assets/work/hicreator-cover.png',
+      width: 1200,
+      height: 630,
+      alt: {
+        en: 'hiCreator — AI execution platform for global creator marketing',
+        zh: 'hiCreator 全球达人营销 AI 平台封面',
+      },
+    },
+    links: [
+      { label: { en: 'Website', zh: '官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://hicreator.ai/', kind: 'web', external: true },
+      { label: { en: 'MCP & Skills guide', zh: 'MCP 与 Skills 文档' }, shortLabel: { en: 'Skills', zh: 'Skills' }, href: 'https://hicreator.ai/skills', kind: 'essay', external: true },
+      { label: { en: 'hicreator-agent (npm)', zh: 'hicreator-agent (npm)' }, shortLabel: { en: 'npm', zh: 'npm' }, href: 'https://www.npmjs.com/package/hicreator-agent', kind: 'npm', external: true },
+      { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/Archivev/hicreator-agent', kind: 'github', external: true },
+    ],
+  },
+  {
+    slug: 'lessie-developer-surfaces',
+    name: { en: 'Lessie CLI, MCP & Skill', zh: 'Lessie CLI / MCP / Skill' },
+    logo: { src: '/assets/brands/lessie.svg', mode: 'mono' },
+    tagline: {
+      en: 'Lessie AI people-search agent packaged for terminals, Claude Desktop, and coding agents',
+      zh: '把 Lessie AI 找人智能体封装为终端 CLI、MCP Server 与 Skill',
+    },
+    teaser: {
+      en: 'Prebuilt cross-platform CLI (@lessie/cli), MCP server (@lessie/mcp-server), and agent skill (lessie-skill) over the production people-search backend.',
+      zh: '把生产级找人 Agent 打包为三端 CLI、MCP Server 与编程智能体 Skill，让人类与 AI 助手都能直接调用。',
+    },
+    summary: {
+      en: 'Shipped the developer entry points for Lessie AI: @lessie/cli (prebuilt macOS/Linux/Windows binaries across 14 npm releases), @lessie/mcp-server for Claude Desktop, and lessie-skill for Claude Code and Codex.',
+      zh: '为 Lessie AI 封装三种开发者入口：@lessie/cli（14 个 npm 版本、三端预编译二进制）、@lessie/mcp-server（Claude Desktop）与 lessie-skill（Claude Code / Codex）。',
+    },
+    category: 'ai',
+    featured: true,
+    year: '2026',
+    status: { en: 'npm & GitHub', zh: '已发布 npm / GitHub' },
+    stack: ['TypeScript', 'Node.js', 'MCP', 'CLI'],
+    role: { en: 'Core engineer · Superlinear', zh: '核心研发 · 超线性科技' },
+    specs: [
+      { label: { en: '@lessie/cli', zh: '@lessie/cli' }, value: { en: 'v0.11.0 · 14 releases', zh: 'v0.11.0 · 14 个版本' } },
+      { label: { en: '@lessie/mcp-server', zh: '@lessie/mcp-server' }, value: { en: 'v0.1.4 · 11 releases', zh: 'v0.1.4 · 11 个版本' } },
+      { label: { en: 'lessie-skill', zh: 'lessie-skill' }, value: { en: '36 GitHub stars', zh: '36 GitHub Stars' } },
+    ],
+    why: [
+      {
+        en: 'Developers and coding agents increasingly stay inside the terminal rather than switching to a web app. Exposing the same backend via CLI, MCP, and Skill removes manual copy-paste.',
+        zh: '越来越多工作直接在终端和编程助手里完成。把同一套后端同时做成 CLI、MCP 与 Skill，不用再来回切浏览器复制粘贴。',
+      },
+    ],
+    highlights: [
+      {
+        en: 'Natural-language-first people-search commands with cost-aware help text and email-unlock subcommands.',
+        zh: '自然语言优先的找人命令，带成本提示的帮助文档与邮箱解锁子命令。',
+      },
+      {
+        en: 'Prebuilt macOS, Linux, and Windows binaries published across 14 npm releases.',
+        zh: '连续发布 14 个 npm 版本，提供 macOS / Linux / Windows 预编译二进制。',
+      },
+    ],
+    caveat: {
+      en: 'npm download counts (5,242 CLI / 2,525 MCP as of Dec 2026) include CI runners and registry mirrors.',
+      zh: 'npm 累计下载量（截至 2026 年 12 月：CLI 5,242 / MCP 2,525）包含 CI 与镜像拉取。',
+    },
+    links: [
+      { label: { en: '@lessie/cli on npm', zh: '@lessie/cli (npm)' }, shortLabel: { en: 'npm', zh: 'npm' }, href: 'https://www.npmjs.com/package/@lessie/cli', kind: 'npm', external: true },
+      { label: { en: '@lessie/mcp-server', zh: '@lessie/mcp-server' }, href: 'https://www.npmjs.com/package/@lessie/mcp-server', kind: 'npm', external: true },
+      { label: { en: 'lessie-skill on GitHub', zh: 'lessie-skill' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/LessieAI/lessie-skill', kind: 'github', external: true },
+    ],
+  },
+  {
     slug: 'people-search-bench',
     name: { en: 'PeopleSearchBench', zh: 'PeopleSearchBench' },
     logo: { src: '/assets/brands/acl.svg', mode: 'paper', width: 22, height: 15 },
@@ -345,6 +461,7 @@ export const projects: Project[] = [
       citation: 'Proceedings of EMNLP 2026: Industry Track · Budapest, Oct 2026 · DOI: 10.18653/2026.emnlp-industry.66',
     },
     category: 'ai',
+    featured: true,
     year: '2026',
     status: { en: 'EMNLP 2026 · MIT', zh: 'EMNLP 2026 · MIT' },
     stack: ['Python', 'Evaluation Harness', 'Tavily Search', 'MIT'],
@@ -620,58 +737,6 @@ export const projects: Project[] = [
     },
     links: [
       { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/watchface-lab', kind: 'github', external: true },
-    ],
-  },
-  {
-    slug: 'lessie-developer-surfaces',
-    name: { en: 'Lessie CLI, MCP & Skill', zh: 'Lessie CLI / MCP / Skill' },
-    logo: { src: '/assets/brands/lessie.svg', mode: 'mono' },
-    tagline: {
-      en: 'Lessie AI packaged for terminals, Claude Desktop, and coding agents',
-      zh: '把 Lessie AI 找人能力封装为终端 CLI、MCP Server 与 Skill',
-    },
-    teaser: {
-      en: 'Prebuilt cross-platform CLI (@lessie/cli), MCP server (@lessie/mcp-server), and agent skill (lessie-skill) over the production people-search backend.',
-      zh: '把生产级找人 Agent 打包为三端 CLI、MCP Server 与编程智能体 Skill，让人类与 AI 助手都能直接调用。',
-    },
-    summary: {
-      en: 'Shipped the developer entry points for Lessie AI: @lessie/cli (prebuilt macOS/Linux/Windows binaries across 14 npm releases), @lessie/mcp-server for Claude Desktop, and lessie-skill for Claude Code and Codex.',
-      zh: '为 Lessie AI 封装三种开发者入口：@lessie/cli（14 个 npm 版本、三端预编译二进制）、@lessie/mcp-server（Claude Desktop）与 lessie-skill（Claude Code / Codex）。',
-    },
-    category: 'ai',
-    year: '2026',
-    status: { en: 'npm & GitHub', zh: '已发布 npm / GitHub' },
-    stack: ['TypeScript', 'Node.js', 'MCP', 'CLI'],
-    role: { en: 'Core engineer · Superlinear', zh: '核心研发 · 超线性科技' },
-    specs: [
-      { label: { en: '@lessie/cli', zh: '@lessie/cli' }, value: { en: 'v0.11.0 · 14 releases', zh: 'v0.11.0 · 14 个版本' } },
-      { label: { en: '@lessie/mcp-server', zh: '@lessie/mcp-server' }, value: { en: 'v0.1.4 · 11 releases', zh: 'v0.1.4 · 11 个版本' } },
-      { label: { en: 'lessie-skill', zh: 'lessie-skill' }, value: { en: '36 GitHub stars', zh: '36 GitHub Stars' } },
-    ],
-    why: [
-      {
-        en: 'Developers and coding agents increasingly stay inside the terminal rather than switching to a web app. Exposing the same backend via CLI, MCP, and Skill removes manual copy-paste.',
-        zh: '越来越多工作直接在终端和编程助手里完成。把同一套后端同时做成 CLI、MCP 与 Skill，不用再来回切浏览器复制粘贴。',
-      },
-    ],
-    highlights: [
-      {
-        en: 'Natural-language-first people-search commands with cost-aware help text and email-unlock subcommands.',
-        zh: '自然语言优先的找人命令，带成本提示的帮助文档与邮箱解锁子命令。',
-      },
-      {
-        en: 'Prebuilt macOS, Linux, and Windows binaries published across 14 npm releases.',
-        zh: '连续发布 14 个 npm 版本，提供 macOS / Linux / Windows 预编译二进制。',
-      },
-    ],
-    caveat: {
-      en: 'npm download counts (5,242 CLI / 2,525 MCP as of Dec 2026) include CI runners and registry mirrors.',
-      zh: 'npm 累计下载量（截至 2026 年 12 月：CLI 5,242 / MCP 2,525）包含 CI 与镜像拉取。',
-    },
-    links: [
-      { label: { en: '@lessie/cli on npm', zh: '@lessie/cli (npm)' }, shortLabel: { en: 'npm', zh: 'npm' }, href: 'https://www.npmjs.com/package/@lessie/cli', kind: 'npm', external: true },
-      { label: { en: '@lessie/mcp-server', zh: '@lessie/mcp-server' }, href: 'https://www.npmjs.com/package/@lessie/mcp-server', kind: 'npm', external: true },
-      { label: { en: 'lessie-skill on GitHub', zh: 'lessie-skill' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/LessieAI/lessie-skill', kind: 'github', external: true },
     ],
   },
   {

@@ -12,22 +12,23 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
 const resolveLink = (href: string, external?: boolean) => (external ? href : `${base}${href}`);
-const indexOrder = [
+
+const featuredOrder = [
   'unshill',
   'osko',
   'duologue',
+  'hicreator',
   'people-search-bench',
-  'plotip',
-  'sideword',
-  'sayly',
-  'watchface-lab',
   'lessie-developer-surfaces',
-  'walle-wiki',
 ];
-const orderedProjects = [
-  ...indexOrder.map((s) => projects.find((p) => p.slug === s)).filter((p): p is (typeof projects)[number] => Boolean(p)),
-  ...projects.filter((p) => !indexOrder.includes(p.slug)),
-];
+const moreOrder = ['plotip', 'sideword', 'sayly', 'watchface-lab', 'walle-wiki'];
+
+const featuredProjects = featuredOrder
+  .map((s) => projects.find((p) => p.slug === s))
+  .filter((p): p is (typeof projects)[number] => Boolean(p));
+const moreProjects = moreOrder
+  .map((s) => projects.find((p) => p.slug === s))
+  .filter((p): p is (typeof projects)[number] => Boolean(p));
 ---
 
 <header class="page-head">
@@ -51,7 +52,7 @@ const orderedProjects = [
 
 <section class="band" style="padding-top: 20px;" aria-label={t.pages.projectsTitle}>
   <div class="feature-stack">
-    {orderedProjects.map((p, idx) => {
+    {featuredProjects.map((p, idx) => {
       const quickLinks = p.links.filter((l) => l.shortLabel);
       const isPaper = p.slug === 'people-search-bench';
       return (
@@ -119,12 +120,55 @@ const orderedProjects = [
       );
     })}
   </div>
+
+  <details class="more-projects" data-more-projects>
+    <summary class="more-projects-summary">
+      <span>{t.sections.moreToolsLabel}</span>
+      <span class="more-projects-meta">
+        <span class="tnum" data-more-count>{moreProjects.length}</span>
+        <svg class="more-projects-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
+    </summary>
+    <div class="mini-list">
+      {moreProjects.map((p) => {
+        const quickLinks = p.links.filter((l) => l.shortLabel);
+        return (
+          <div class="mini-row" data-project-cat={p.category} data-more-item>
+            <div class="mini-row-title">
+              <BrandMark logo={p.logo} size="xs" />
+              <a class="mini-row-name" href={`${base}/projects/${p.slug}/`}>{p.name[lang]}</a>
+            </div>
+            <p class="mini-row-desc">{p.tagline[lang]}</p>
+            <div class="action-row">
+              {quickLinks.map((lk) => (
+                <a
+                  class="icon-btn"
+                  href={resolveLink(lk.href, lk.external)}
+                  target={lk.external ? '_blank' : undefined}
+                  rel={lk.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${p.name[lang]} — ${lk.label[lang]}`}
+                  title={lk.label[lang]}
+                >
+                  <LinkIcon kind={lk.kind} size={13} />
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </details>
 </section>
 
 <script is:inline>
   (function () {
     var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-project-cat]'));
+    var moreDetails = document.querySelector('[data-more-projects]');
+    var moreItems = Array.prototype.slice.call(document.querySelectorAll('[data-more-item]'));
+    var moreCount = document.querySelector('[data-more-count]');
     if (!btns.length) return;
     function apply(cat, syncUrl) {
       btns.forEach(function (b) {
@@ -135,6 +179,13 @@ const orderedProjects = [
         c.hidden = !show;
         c.style.display = show ? '' : 'none';
       });
+      if (moreDetails) {
+        var visibleMore = moreItems.filter(function (el) { return !el.hidden; }).length;
+        if (moreCount) moreCount.textContent = String(visibleMore);
+        moreDetails.hidden = visibleMore === 0;
+        if (cat !== 'all' && visibleMore > 0) moreDetails.open = true;
+        else if (cat === 'all') moreDetails.open = false;
+      }
       if (syncUrl && window.history && history.replaceState) {
         var url = new URL(window.location.href);
         if (cat === 'all') url.searchParams.delete('cat');

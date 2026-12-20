@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# Shane Chang (张帅)',
     '',
-    '> AI agent engineer at Superlinear (Lessie AI) in Shenzhen. Building multi-agent systems, open benchmarks, and local tools in Rust and Python.',
+    '> AI agent engineer at Superlinear (Lessie AI & hiCreator) in Shenzhen. Building multi-agent systems, MCP surfaces, open benchmarks, and local tools in Rust and Python.',
     '',
     `- Website (EN): ${SITE_ORIGIN}/`,
     `- Website (ZH): ${SITE_ORIGIN}/cn/`,
