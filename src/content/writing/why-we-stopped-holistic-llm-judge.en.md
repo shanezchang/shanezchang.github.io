@@ -4,13 +4,12 @@ slug: "why-we-stopped-holistic-llm-judge"
 lang: "en"
 date: "2026-12-19"
 summary: "Asking an LLM to score AI people-search results on a 1–10 scale failed on stale knowledge, score drift, and circularity. Here is how Criteria-Grounded Verification reached 86.5% agreement with human annotators (κ = 0.84) against a double-blind human ceiling of κ = 0.87."
-teaser: "Letting an AI grade another AI on a 1–10 scale is like letting restaurants write their own Yelp reviews. How we redesigned people-search evaluation from the ground up — and got it published at EMNLP 2026."
+teaser: "Holistic 1–10 LLM grading broke on stale facts, prompt drift, and style bias. How Criteria-Grounded Verification in PeopleSearchBench solved it for EMNLP 2026."
 tags:
   - Eval
   - Agent
   - PeopleSearchBench
 readingMinutes: 7
-evidence: "L1 · PUBLIC"
 pair: "why-we-stopped-holistic-llm-judge"
 ---
 

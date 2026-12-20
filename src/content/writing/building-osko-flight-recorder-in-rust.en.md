@@ -4,14 +4,13 @@ slug: "building-osko-flight-recorder-in-rust"
 lang: "en"
 date: "2026-12-19"
 summary: "Task Manager always looks innocent two seconds after a stutter ends. So I built Osko—a MIT-licensed Rust + SQLite WAL flight recorder with three read-only MCP tools—caught a 47,735-row ping-pong bug in my own schema, and found my RTX 5070 Ti sitting at ~50W during remote streaming."
-teaser: "Task Manager always looks innocent two seconds after a stutter ends. Building a quiet Rust black box caught a surprise bug in my own database — and a quiet hardware leak hiding in plain sight."
+teaser: "Task Manager always looks calm two seconds after a stutter ends. Writing a local Rust recorder caught a schema bug of my own and a GPU burning 50W idle."
 tags:
   - Systems
   - Tools
   - Rust
   - MCP
 readingMinutes: 5
-evidence: "L1 · PUBLIC"
 pair: "building-osko-flight-recorder-in-rust"
 ---
 
@@ -21,7 +20,7 @@ Live monitors are great at telling you what is busy right now. They are useless 
 
 So I built [Osko](https://github.com/shanezchang/osko) ([osko-mac.vercel.app](https://osko-mac.vercel.app), MIT-licensed): a local flight recorder for personal computers that tracks hardware telemetry and power draw across Windows and macOS.
 
-As of December 18, 2026, it is on `v1.8.1` with 8 releases and 51 cumulative release asset downloads (for full honesty, that count includes my own testing and CI downloads). On GitHub, it currently sits at **0 stars**.
+As of December 18, 2026, it is on `v1.8.1` across 8 releases. On GitHub, it currently sits at **0 stars**.
 
 ## Keeping the stack boring on purpose
 
@@ -59,8 +58,6 @@ I regularly connect back to my desktop over remote streaming to work. Looking at
 A 30–38 W gap does not sound dramatic at a glance. Left attached around the clock, though, simple math puts that idle overhead at roughly **0.72 to 0.91 kWh per day**, plus steady extra heat inside the case for doing nothing.
 
 What I like most about this catch is that you would never notice it by feel. The fans stay tame, the desktop feels snappy, and nothing looks like a 3D workload. Without a continuous local timeline, 50 W can quietly vanish into thin air for months.
-
-Looking back, building Osko comes from the exact same habit I lean on when evaluating AI agents at work: **do not mistake "looks fine" for verified truth.** A calm desktop does not mean the GPU is sleeping; a healthy-looking UI does not mean `profile_versions` is not quietly ballooning behind it. Splitting the workflow into a continuous recorder plus three read-only MCP tools turns guesswork into replay. An assistant checks `osko_doctor` first to confirm the recorder itself is intact, calls `osko_replay` to inspect a specific timestamp, and runs `osko_diagnose` across the wider window. It reasons over logged telemetry instead of two vague sentences I typed from memory.
 
 ## A quick note on 0 stars
 

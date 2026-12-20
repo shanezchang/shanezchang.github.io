@@ -8,12 +8,11 @@ interface Props {
   summary: string;
   date: string;
   readingMinutes: number;
-  evidence: string;
   tags: string[];
   otherLangHref: string;
 }
 
-const { lang, title, summary, date, readingMinutes, evidence, tags, otherLangHref } = Astro.props;
+const { lang, title, summary, date, readingMinutes, tags, otherLangHref } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
 ---
@@ -25,7 +24,6 @@ const base = lang === 'zh' ? '/cn' : '';
   <div class="meta-bar">
     <span>{date}</span>
     <span>{readingMinutes} {t.pages.minRead}</span>
-    <span class="tag tag-accent">{evidence}</span>
     {tags.map((tag) => <span class="tag">{tag}</span>)}
     <a href={otherLangHref} style="color: var(--accent);">{t.pages.readInOther}</a>
   </div>

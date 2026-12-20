@@ -2,6 +2,7 @@ export type LinkKind =
   | 'github'
   | 'acl'
   | 'arxiv'
+  | 'paper'
   | 'npm'
   | 'web'
   | 'essay'
@@ -9,9 +10,7 @@ export type LinkKind =
   | 'rss'
   | 'llms'
   | 'x'
-  | 'linkedin'
-  | 'note'
-  | 'chat';
+  | 'linkedin';
 
 export type BrandMarkMode = 'bleed' | 'framed' | 'mono' | 'paper';
 

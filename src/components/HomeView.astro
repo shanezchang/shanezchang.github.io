@@ -14,13 +14,20 @@ const { lang, posts } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
 const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
-const flagship = projects.filter((p) => p.homeCard === 'flagship');
-const toolOrder = ['plotip', 'sideword', 'sayly', 'watchface-lab', 'lessie-developer-surfaces', 'walle-wiki'];
-const toolCards = toolOrder
+const workOrder = [
+  'unshill',
+  'osko',
+  'duologue',
+  'plotip',
+  'sideword',
+  'sayly',
+  'watchface-lab',
+  'lessie-developer-surfaces',
+];
+const workCards = workOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => Boolean(p));
 const recentPosts = posts.slice(0, 3);
-const isExternal = (href: string) => href.startsWith('http://') || href.startsWith('https://');
 const resolveLink = (href: string, external?: boolean) => (external ? href : `${base}${href}`);
 ---
 
@@ -41,8 +48,8 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
           <a
             class="icon-btn icon-btn--lg"
             href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={s.external ? '_blank' : undefined}
+            rel={s.external ? 'noopener noreferrer' : undefined}
             aria-label={s.label}
             title={s.label}
           >
@@ -56,7 +63,7 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
   <aside class="showcase" aria-label={t.showcaseLabel}>
     <div class="showcase-head">
       <span>{t.showcaseLabel}</span>
-      <span>{t.showcaseHint}</span>
+      <span class="tnum">{t.showcaseHint}</span>
     </div>
     <div class="showcase-tabs" role="tablist" aria-label={t.showcaseLabel}>
       {t.showcase.map((item, idx) => (
@@ -84,56 +91,41 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
           aria-labelledby={`tab-${item.id}`}
           hidden={idx !== 0}
         >
-          {item.variant === 'image' && item.image ? (
-            <a class={`showcase-stage${item.image.portrait ? ' showcase-stage--portrait' : ''}`} href={item.detailHref} tabindex="-1" aria-hidden="true">
-              {item.image.dark ? (
-                <>
-                  <img
-                    class="img-light"
-                    src={item.image.light}
-                    width={item.image.width}
-                    height={item.image.height}
-                    alt=""
-                    loading="eager"
-                  />
-                  <img
-                    class="img-dark"
-                    src={item.image.dark}
-                    width={item.image.width}
-                    height={item.image.height}
-                    alt=""
-                    loading="eager"
-                  />
-                </>
-              ) : (
+          <a
+            class={`showcase-stage${item.image.portrait ? ' showcase-stage--portrait' : ''}`}
+            href={item.detailHref}
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            {item.image.dark ? (
+              <>
                 <img
+                  class="img-light"
                   src={item.image.light}
                   width={item.image.width}
                   height={item.image.height}
                   alt=""
                   loading="eager"
                 />
-              )}
-            </a>
-          ) : (
-            <a class="showcase-stage showcase-stage--paper" href={item.detailHref} tabindex="-1" aria-hidden="true">
-              <div class="plaque-mini">
-                <div class="plaque-mini-emblem">
-                  <img src="/assets/brands/emnlp-2026.png" width="840" height="146" alt="" loading="eager" />
-                </div>
-                {item.paperMeta && (
-                  <>
-                    <div class="plaque-mini-venue">{item.paperMeta.venueLine}</div>
-                    <div class="plaque-mini-title">{item.paperMeta.fullTitle}</div>
-                    <div class="plaque-mini-foot">
-                      <span>{item.paperMeta.anthologyId}</span>
-                      <img src="/assets/brands/lessie.svg" width="16" height="16" alt="" loading="eager" />
-                    </div>
-                  </>
-                )}
-              </div>
-            </a>
-          )}
+                <img
+                  class="img-dark"
+                  src={item.image.dark}
+                  width={item.image.width}
+                  height={item.image.height}
+                  alt=""
+                  loading="eager"
+                />
+              </>
+            ) : (
+              <img
+                src={item.image.light}
+                width={item.image.width}
+                height={item.image.height}
+                alt=""
+                loading="eager"
+              />
+            )}
+          </a>
 
           <div class="showcase-caption">
             <div class="showcase-title-row">
@@ -141,7 +133,7 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
                 <BrandMark logo={item.logo} size="sm" />
                 <strong>{item.title}</strong>
               </span>
-              <span class="tag tag-accent">{item.badge}</span>
+              <span class="tag tag-accent tnum">{item.badge}</span>
             </div>
             <p class="showcase-teaser">{item.teaser}</p>
             <div class="showcase-foot">
@@ -201,86 +193,12 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
 
 <section class="band" id="work" aria-labelledby="work-heading">
   <div class="band-head">
-    <div>
-      <h2 id="work-heading">{t.sections.workTitle}</h2>
-      <p>{t.sections.workSub}</p>
-    </div>
+    <h2 id="work-heading">{t.sections.workTitle}</h2>
     <a class="band-more" href={`${base}/projects/`}>{t.sections.workMore}</a>
   </div>
 
-  <div class="feature-stack">
-    {flagship.map((p, idx) => {
-      const quickLinks = p.links.filter((l) => l.shortLabel);
-      return (
-        <article class={`feature-row${idx % 2 === 1 ? ' feature-row--flip' : ''}`}>
-          {p.cover && (
-            <div class={`plate${p.cover.portrait ? ' plate--portrait' : ''}`}>
-              {p.cover.dark ? (
-                <>
-                  <img
-                    class="img-light"
-                    src={p.cover.light}
-                    width={p.cover.width}
-                    height={p.cover.height}
-                    alt={p.cover.alt[lang]}
-                    loading="eager"
-                  />
-                  <img
-                    class="img-dark"
-                    src={p.cover.dark}
-                    width={p.cover.width}
-                    height={p.cover.height}
-                    alt={p.cover.alt[lang]}
-                    loading="eager"
-                  />
-                </>
-              ) : (
-                <img
-                  src={p.cover.light}
-                  width={p.cover.width}
-                  height={p.cover.height}
-                  alt={p.cover.alt[lang]}
-                  loading="eager"
-                />
-              )}
-            </div>
-          )}
-          <div class="feature-copy">
-            <div class="feature-meta">
-              <span class="tag tag-accent">{p.status[lang]}</span>
-              <span class="tnum">{p.year}</span>
-            </div>
-            <h3 class="title-with-mark">
-              <BrandMark logo={p.logo} size="md" />
-              <a class="card-link" href={`${base}/projects/${p.slug}/`}>{p.name[lang]}</a>
-            </h3>
-            <p>{p.teaser[lang]}</p>
-            {p.hook && <div class="feature-hook">{p.hook[lang]}</div>}
-            <div class="card-footer">
-              <span class="card-footer-hint" aria-hidden="true">{t.sections.detailsLabel}</span>
-              <div class="action-row">
-                {quickLinks.map((lk) => (
-                  <a
-                    class="pill-link"
-                    href={resolveLink(lk.href, lk.external)}
-                    target={lk.external ? '_blank' : undefined}
-                    rel={lk.external ? 'noopener noreferrer' : undefined}
-                    aria-label={`${p.name[lang]} — ${lk.label[lang]}`}
-                  >
-                    <LinkIcon kind={lk.kind} size={13} />
-                    <span>{lk.shortLabel?.[lang] ?? lk.label[lang]}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </article>
-      );
-    })}
-  </div>
-
-  <div class="tool-ledger" aria-label={t.sections.moreTools}>
-    {toolCards.map((p) => {
+  <div class="tool-ledger" aria-label={t.sections.workTitle}>
+    {workCards.map((p) => {
       const quickLinks = p.links.filter((l) => l.shortLabel);
       return (
         <article class="tool-item">
@@ -317,71 +235,63 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
 
 <section class="band" id="research" aria-labelledby="research-heading">
   <div class="band-head">
-    <div>
-      <h2 id="research-heading">{t.research.heading}</h2>
-      <p>{t.research.sub}</p>
-    </div>
+    <h2 id="research-heading">{t.sections.researchTitle}</h2>
   </div>
 
-  <article class="paper-card">
-    <div class="paper-plaque">
-      <div class="paper-plaque-emnlp">
-        <img
-          src="/assets/brands/emnlp-2026.png"
-          width="840"
-          height="146"
-          alt="EMNLP 2026 Budapest official logo"
-          loading="eager"
-        />
-      </div>
-      <div class="paper-plaque-meta">
-        <div class="paper-plaque-org">
-          <img src="/assets/brands/acl.svg" width="24" height="16" alt="ACL" loading="eager" />
-          <span>{t.research.venueTag}</span>
-        </div>
-        <div class="paper-plaque-place">{t.research.venuePlace}</div>
-      </div>
-      <div class="paper-plaque-partner">
-        <img src="/assets/brands/lessie.svg" width="18" height="18" alt="Lessie AI" loading="eager" />
-        <span>Lessie AI</span>
-      </div>
-    </div>
+  <div class="paper-list">
+    {t.publications.map((pub) => (
+      <article class="paper-row">
+        <div class="paper-row-head">
+          <div class="paper-row-id">
+            {pub.emblem ? (
+              <span class="paper-row-emblem">
+                <img
+                  src={pub.emblem.src}
+                  width={pub.emblem.width}
+                  height={pub.emblem.height}
+                  alt={pub.emblem.alt}
+                  loading="eager"
+                />
+              </span>
+            ) : pub.logo ? (
+              <BrandMark logo={pub.logo} size="md" />
+            ) : null}
+            <div class="paper-row-meta">
+              <span class="tag tag-accent tnum">{pub.venue}</span>
+              <span class="tag">{pub.role}</span>
+            </div>
+          </div>
 
-    <div class="paper-copy">
-      <div class="feature-meta">
-        <span class="tag tag-accent">{t.research.badge}</span>
-        <span class="tag">{t.research.role}</span>
-      </div>
-      <p class="paper-venue-bg">{t.research.emnlpBg}</p>
-      <h3>
-        <a class="paper-title-link" href={t.research.detailHref}>{t.research.title}</a>
-      </h3>
-      <p class="paper-fulltitle">{t.research.fullTitle}</p>
-      <p class="paper-pitch">{t.research.pitch}</p>
-      <div class="paper-actions">
-        {t.research.links.map((lk) => (
-          <a
-            class="pill-link pill-link--brand"
-            href={lk.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <LinkIcon kind={lk.kind} size={14} />
-            <span>{lk.label}</span>
-          </a>
-        ))}
-        <a class="band-more" href={t.research.detailHref}>{t.research.detailLabel}</a>
-      </div>
-    </div>
-  </article>
+          <div class="paper-row-main">
+            <h3>
+              <a class="paper-title-link" href={pub.detailHref}>{pub.title}</a>
+            </h3>
+            <p class="paper-fulltitle">{pub.fullTitle}</p>
+            <p class="paper-pitch">{pub.summary}</p>
+            <div class="paper-actions">
+              {pub.links.map((lk) => (
+                <a
+                  class="pill-link pill-link--brand"
+                  href={lk.href}
+                  target={lk.external ? '_blank' : undefined}
+                  rel={lk.external ? 'noopener noreferrer' : undefined}
+                >
+                  <LinkIcon kind={lk.kind} size={14} />
+                  <span>{lk.label}</span>
+                </a>
+              ))}
+              <a class="band-more" href={pub.detailHref}>{pub.detailLabel}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
 </section>
 
-<section class="band" aria-labelledby="writing-heading">
+<section class="band" id="writing" aria-labelledby="writing-heading">
   <div class="band-head">
-    <div>
-      <h2 id="writing-heading">{t.sections.writingTitle}</h2>
-      <p>{t.sections.writingSub}</p>
-    </div>
+    <h2 id="writing-heading">{t.sections.writingTitle}</h2>
     <a class="band-more" href={`${base}/writing/`}>{t.sections.writingMore}</a>
   </div>
 
@@ -400,79 +310,6 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
         </div>
       </a>
     ))}
-  </div>
-</section>
-
-<section class="band" aria-labelledby="principles-heading">
-  <div class="split-grid">
-    <div>
-      <div class="band-head">
-        <h2 id="principles-heading">{t.sections.principlesTitle}</h2>
-        <a class="band-more" href={`${base}/about/`}>{t.nav.about}</a>
-      </div>
-      <ul class="principle-list">
-        {t.principles.map((item) => (
-          <li>
-            <strong>{item.title}</strong>
-            <p>{item.body}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <aside class="now-card" aria-labelledby="now-heading">
-      <h3 id="now-heading">
-        <span>{t.sections.nowTitle}</span>
-        <span class="tag tag-signal">LIVE</span>
-      </h3>
-      <ul>
-        {t.nowSummary.map((line) => (
-          <li>{line}</li>
-        ))}
-      </ul>
-      <a class="band-more" href={`${base}/now/`}>{t.sections.nowMore}</a>
-    </aside>
-  </div>
-</section>
-
-<section class="band" id="contact" aria-labelledby="contact-heading">
-  <div class="band-head">
-    <div>
-      <h2 id="contact-heading">{t.sections.connectTitle}</h2>
-      <p>{t.sections.connectSub}</p>
-    </div>
-  </div>
-  <div class="channel-grid">
-    {t.channels.map((ch) =>
-      'href' in ch && ch.href ? (
-        <a
-          class="channel-card"
-          href={ch.href}
-          target={isExternal(ch.href) ? '_blank' : undefined}
-          rel={isExternal(ch.href) ? 'noopener noreferrer' : undefined}
-        >
-          <div class="channel-card-top">
-            <span>
-              <LinkIcon kind={ch.kind} size={14} />
-              {ch.name}
-            </span>
-            <span style="color: var(--ink-mute); font-size: 11px;">{ch.handle}</span>
-          </div>
-          <p>{ch.note}</p>
-        </a>
-      ) : (
-        <div class="channel-card">
-          <div class="channel-card-top">
-            <span>
-              <LinkIcon kind={ch.kind} size={14} />
-              {ch.name}
-            </span>
-            <span style="color: var(--ink-mute); font-size: 11px;">{ch.handle}</span>
-          </div>
-          <p>{ch.note}</p>
-        </div>
-      )
-    )}
   </div>
 </section>
 

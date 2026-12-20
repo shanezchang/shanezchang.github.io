@@ -36,15 +36,8 @@ const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
     ))}
   </div>
 
-  <h2>{t.sections.principlesTitle}</h2>
-  <ul>
-    {t.principles.map((p) => (
-      <li><strong>{p.title}</strong> {p.body}</li>
-    ))}
-  </ul>
-
-  <h2>{lang === 'zh' ? '常用工具栈' : 'Stack & tools'}</h2>
-  <table>
+  <h2>{lang === 'zh' ? '常用工具栈' : 'Stack'}</h2>
+  <table class="stack-table">
     <tbody>
       {t.uses.map(([k, v]) => (
         <tr>
