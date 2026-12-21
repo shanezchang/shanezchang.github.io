@@ -239,7 +239,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: { en: 'Website', zh: '官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://osko-mac.vercel.app/', kind: 'web', external: true },
+      { label: { en: 'Website', zh: '官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://osko-app.vercel.app/', kind: 'web', external: true },
       { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/osko', kind: 'github', external: true },
     ],
   },
