@@ -1,20 +1,21 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { copy } from '../data/site';
 import { projects, type Lang } from '../data/projects';
+import { enOnePage, zhOnePage } from '../data/resume';
 import BrandMark from './BrandMark.astro';
 import LinkIcon from './LinkIcon.astro';
 import LiveStage from './LiveStage.astro';
 
 interface Props {
   lang: Lang;
-  posts: CollectionEntry<'writing'>[];
 }
 
-const { lang, posts } = Astro.props;
+const { lang } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
 const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
+const onePageHref = lang === 'zh' ? '/resume/zh-1p/' : '/resume/en-1p/';
+const compactResume = lang === 'zh' ? zhOnePage : enOnePage;
 const workOrder = ['lessie', 'hicreator'];
 const ossOrder = ['unshill', 'osko', 'duologue'];
 const moreOrder = ['plotip', 'sideword', 'sayly', 'watchface-lab', 'walle-wiki'];
@@ -27,7 +28,6 @@ const ossCards = ossOrder
 const moreCards = moreOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => Boolean(p));
-const recentPosts = posts.slice(0, 3);
 const resolveLink = (href: string, external?: boolean) => (external ? href : `${base}${href}`);
 ---
 
@@ -391,27 +391,59 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
   </div>
 </section>
 
-<section class="band" id="writing" aria-labelledby="writing-heading">
+<section class="band" id="experience" aria-labelledby="experience-heading">
   <div class="band-head">
-    <h2 id="writing-heading">{t.sections.writingTitle}</h2>
-    <a class="band-more" href={`${base}/writing/`}>{t.sections.writingMore}</a>
+    <h2 id="experience-heading">{t.sections.experienceTitle}</h2>
+    <div class="band-links">
+      <a class="band-more" href={onePageHref}>{t.sections.resumeOnePage}</a>
+      <span class="band-sep" aria-hidden="true">·</span>
+      <a class="band-more" href={resumeHref}>{t.sections.resumeFull}</a>
+    </div>
   </div>
 
-  <div class="post-list">
-    {recentPosts.map((post) => (
-      <a class="post-row" href={`${base}/writing/${post.data.slug}/`}>
-        <span class="post-date">{post.data.date}</span>
-        <div class="post-main">
-          <h3>{post.data.title}</h3>
-          <p>{post.data.teaser ?? post.data.summary}</p>
+  <div class="exp-ledger">
+    {compactResume.experience.map((job, idx) => (
+      <article class="exp-row">
+        <div class="exp-row-head">
+          <div class="exp-row-id">
+            {job.logo && (
+              <BrandMark
+                logo={{ src: job.logo, mode: job.mono ? 'mono' : 'paper' }}
+                size="sm"
+              />
+            )}
+            <div class="exp-row-title">
+              <h3>{job.company}</h3>
+              <span class="exp-row-role">{job.role}</span>
+            </div>
+          </div>
+          <span class="exp-row-date tnum">{job.date}</span>
         </div>
-        <div class="post-tags">
-          {post.data.tags.slice(0, 2).map((tag) => (
-            <span class="tag">{tag}</span>
-          ))}
-        </div>
-      </a>
+
+        {job.scope && <p class="exp-row-scope">{job.scope}</p>}
+
+        {t.experienceHighlights[idx] && (
+          <ul class="exp-row-bullets">
+            {t.experienceHighlights[idx].map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        )}
+      </article>
     ))}
+
+    <div class="exp-edu-bar">
+      <div class="exp-edu-main">
+        <BrandMark logo={{ src: compactResume.education.logo, mode: 'paper' }} size="xs" />
+        <strong>{compactResume.education.school}</strong>
+        <span class="exp-edu-detail">{compactResume.education.detail}</span>
+        <span class="exp-edu-date tnum">{compactResume.education.date}</span>
+      </div>
+      <div class="exp-edu-actions">
+        <a class="pill-link pill-link--brand" href={onePageHref}>{t.sections.resumeOnePage}</a>
+        <a class="pill-link" href={resumeHref}>{t.sections.resumeFull}</a>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -19,21 +19,13 @@ const projectSlugs = [
   'walle-wiki',
 ];
 
-const writingSlugs = [
-  'compiled-llm-wiki-instead-of-rag',
-  'why-we-stopped-holistic-llm-judge',
-  'building-osko-flight-recorder-in-rust',
-];
-
 const paired = [
   ['/', '/cn/'],
   ['/projects/', '/cn/projects/'],
-  ['/writing/', '/cn/writing/'],
   ['/now/', '/cn/now/'],
   ['/about/', '/cn/about/'],
   ['/resume/en/', '/resume/zh/'],
   ...projectSlugs.map((slug) => [`/projects/${slug}/`, `/cn/projects/${slug}/`]),
-  ...writingSlugs.map((slug) => [`/writing/${slug}/`, `/cn/writing/${slug}/`]),
 ];
 
 const formal = paired.flatMap(([enPath, zhPath]) => [
@@ -105,17 +97,15 @@ test('robots advertises the sitemap and allows HTML noindex to be read', async (
   assert.doesNotMatch(robots, /^Noindex:/im);
 });
 
-test('llms.txt and rss.xml are generated with real content', async () => {
+test('llms.txt is generated with real experience, research, and project content', async () => {
   const llms = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
   assert.match(llms, /# Shane Chang/);
+  assert.match(llms, /## Experience/);
   assert.match(llms, /PeopleSearchBench/);
   assert.match(llms, /Unshill/);
   assert.match(llms, /hiCreator/);
   assert.match(llms, /Osko/);
-  assert.doesNotMatch(llms, /L1 publicly verifiable|pozoo|破竹/i);
-  const rss = await readFile(new URL('../dist/rss.xml', import.meta.url), 'utf8');
-  assert.match(rss, /<rss version="2\.0"/);
-  assert.equal((rss.match(/<item>/g) ?? []).length, writingSlugs.length * 2);
+  assert.doesNotMatch(llms, /L1 publicly verifiable|pozoo|破竹|\/writing\/|rss\.xml/i);
 });
 
 test('404 artifact is unindexed and provides real recovery links', async () => {
@@ -149,6 +139,9 @@ test('homepages use official brand marks, fold secondary tools, avoid raw stat d
     assert.equal($('details.more-projects').attr('open'), undefined, `${path}: secondary tools should stay collapsed by default`);
     assert.equal($('#research a[href="https://aclanthology.org/2026.emnlp-industry.66/"]').length, 1);
     assert.equal($('#research a[href="https://github.com/shanezchang/unshill"]').length, 1);
+    assert.equal($('#experience .exp-row').length, 3, `${path}: compact resume band should show 3 companies`);
+    assert.equal($('#experience .exp-edu-bar').length, 1, `${path}: compact resume band should include education and resume links`);
+    assert.equal($('a[href*="/writing/"]').length, 0, `${path}: writing routes should be removed`);
     assert.equal($('a a').length, 0, `${path}: nested anchor tags found`);
   }
   for (const [path] of formal) {

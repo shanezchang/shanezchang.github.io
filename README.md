@@ -36,9 +36,8 @@ Publicly accessible is not the same as searchable. `src/data/search.ts` is the e
 
 | Route | Language | Purpose | Search policy |
 | --- | --- | --- | --- |
-| `/` · `/cn/` | English · Chinese | Personal homepage (4-build preview, projects ledger, research, writing) | Self-canonical; in sitemap; reciprocal `hreflang` |
+| `/` · `/cn/` | English · Chinese | Personal homepage (4-build preview, projects ledger, research, compact experience résumé) | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/projects/` · `/cn/projects/` (+ `/[slug]/`) | English · Chinese | 11 bilingual projects (6 featured + collapsible archive for smaller tools) | Self-canonical; in sitemap; reciprocal `hreflang` |
-| `/writing/` · `/cn/writing/` (+ `/[slug]/`) | English · Chinese | Long-form essays & engineering logs (Astro content collection) | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/now/` · `/cn/now/` | English · Chinese | Monthly snapshot of current focus | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/about/` · `/cn/about/` | English · Chinese | Bio, timeline, working beliefs, and tool stack | Self-canonical; in sitemap; reciprocal `hreflang` |
 | `/resume/en/` · `/resume/zh/` | English · Chinese | Full résumé (4-page A4 print) | Self-canonical; in sitemap; reciprocal `hreflang` |
@@ -51,7 +50,7 @@ Publicly accessible is not the same as searchable. `src/data/search.ts` is the e
 | `/resume/zh-1p.txt` | Chinese | Plain-text copy | Excluded from sitemap; fetching disallowed by robots |
 | `/preview/v3/`, `/preview/v5/` | English | Archived design experiments | `noindex`; no canonical/hreflang/sitemap |
 | `/404.html` | English + Chinese message | GitHub Pages missing-page document | `noindex`; no canonical/hreflang/sitemap; unknown URLs retain HTTP 404 |
-| `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/llms.txt` | Not applicable | Crawler, RSS & AI agent index metadata | Generated at build time |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Not applicable | Crawler & AI agent index metadata | Generated at build time |
 
 The résumé alternates include themselves, each other, and `x-default` pointing to the English résumé. The homepage is not a translation of the résumé.
 
