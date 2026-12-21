@@ -73,8 +73,8 @@ export const projects: Project[] = [
       zh: '通过跨社区账号行为图谱识别无外链 Reddit 商业软广，配套 Cloudflare 边缘交互筛查台与远程 MCP。',
     },
     summary: {
-      en: 'Audits 16,883 Reddit items (2024–2026) showing link-less brand pitches overtook URLs and make naive URL/keyword filters backfire in live RAG. Ships a sub-millisecond deterministic provenance gate (PostgreSQL 17 / SQLite WAL), reproducible benchmark, and live Cloudflare web workbench (Unshill Cloud v0.2).',
-      zh: '基于 2024–2026 年 16,883 条 Reddit 样本实证：无外链纯文本软广已反超链接帖，并导致常规 URL/关键词过滤在真实 RAG 中适得其反。提供毫秒级零 LLM 账号溯源引擎、可复现基准与在线 Cloudflare 交互筛查台（Unshill Cloud v0.2）。',
+      en: 'Audits 16,883 Reddit items (2024–2026) showing link-less brand pitches overtook URLs and make naive URL/keyword filters backfire in live RAG. Ships a sub-millisecond deterministic provenance gate (PostgreSQL 17 / SQLite WAL), reproducible benchmark, and live Cloudflare web workbench (Unshill Cloud v0.4 with live Reddit URL auditing and Remote MCP).',
+      zh: '基于 2024–2026 年 16,883 条 Reddit 样本实证：无外链纯文本软广已反超链接帖，并导致常规 URL/关键词过滤在真实 RAG 中适得其反。提供毫秒级零 LLM 账号溯源引擎、可复现基准与在线 Cloudflare 交互筛查台（Unshill Cloud v0.4，支持实时 Reddit 帖子 URL 体检与远端 MCP）。',
     },
     category: 'ai',
     featured: true,
@@ -107,21 +107,22 @@ export const projects: Project[] = [
         zh: '在四大家族 912 次真实 RAG 实验中，将水军推荐率从 78.5% 降至 7.0%（−91.1%），同时将真实用户观点覆盖度从 59.9% 提到 68.9%。',
       },
       {
-        en: 'Live web workbench (Unshill Cloud v0.2) on Cloudflare Workers + D1 + Pages with interactive 3-mode Hero Sieve, Live Edge Auditor, Opportunity Radar, and remote MCP.',
-        zh: '在线筛查台 Unshill Cloud v0.2 部署于 Cloudflare Workers + D1 + Pages，支持三模式对比、实时帖子体检与远程 MCP 接入。',
+        en: 'Live web workbench (Unshill Cloud v0.4) on Cloudflare Workers + D1 + Pages with interactive 3-mode Hero Sieve, live Reddit URL auditing (24h D1 cache), 912-trial Backfire contrast chart, and MCP 2025-03-26 endpoint.',
+        zh: '在线筛查台 Unshill Cloud v0.4 部署于 Cloudflare Workers + D1 + Pages，提供三模式 Hero 对比筛、免登录实时 Reddit URL 体检（D1 24h 缓存）、912 次实验回火对照图与 MCP 2025-03-26 远端入口。',
       },
     ],
     cover: {
       light: '/assets/work/unshill-dashboard.png',
-      width: 1380,
-      height: 860,
+      dark: '/assets/work/unshill-dashboard-dark.png',
+      width: 1320,
+      height: 715,
       alt: {
-        en: 'Unshill Cloud v0.2 interactive provenance sieve and live auditing workbench',
-        zh: 'Unshill Cloud v0.2 交互式溯源筛查台截图',
+        en: 'Unshill Cloud v0.4 interactive provenance sieve and live auditing workbench',
+        zh: 'Unshill Cloud v0.4 交互式溯源筛查台截图（随明暗主题切换）',
       },
       caption: {
-        en: 'Unshill Cloud v0.2 live demo — 3-mode provenance sieve comparing Raw RAG, URL Filter backfire, and Unshill Gate.',
-        zh: 'Unshill Cloud v0.2 在线演示界面：Raw RAG、URL 过滤回火与 Unshill 溯源拦截三模式对照。',
+        en: 'Unshill Cloud v0.4 live demo (switches with light/dark theme) — 0.67 ms CPU gate and 3-mode provenance sieve.',
+        zh: 'Unshill Cloud v0.4 在线演示界面（随明暗主题自动切换）：0.67 ms 溯源闸门与三模式对照筛。',
       },
     },
     liveEmbed: {
@@ -129,6 +130,19 @@ export const projects: Project[] = [
       host: 'unshill-web.pages.dev',
     },
     gallery: [
+      {
+        light: '/assets/work/unshill-backfire.png',
+        width: 1260,
+        height: 506,
+        alt: {
+          en: 'Unshill Cloud v0.4 dark-contrast URL filter backfire chart across GPT-4.1, Claude-5.5, DeepSeek-4.1, and Qwen-3.8',
+          zh: 'Unshill Cloud v0.4 四大前沿模型外链过滤回火对照图',
+        },
+        caption: {
+          en: '912 live frontier-LLM RAG trials: naive URL + buzzword filtering raises shill recommendation rates on 3 of 4 model families, while Unshill cuts hijacking by 91.1%.',
+          zh: '912 次真实前沿模型 RAG 实验：常规 URL+关键词过滤让四大家族中 3 家水军推荐率反升，Unshill 将劫持率整体压低 91.1%。',
+        },
+      },
       {
         light: '/assets/work/unshill-fig1.png',
         width: 3000,
@@ -209,20 +223,48 @@ export const projects: Project[] = [
       zh: 'Windows 墙插功率由 CPU RAPL + GPU NVML 估算，非物理电表实测。',
     },
     cover: {
-      light: '/assets/work/osko-overview-light.webp',
-      dark: '/assets/work/osko-overview-dark.webp',
+      light: '/assets/work/osko-win-overview-light.webp',
+      dark: '/assets/work/osko-win-overview-dark.webp',
       width: 1760,
       height: 1149,
       alt: {
-        en: 'Osko overview window matching light and dark theme',
-        zh: 'Osko 总览界面实拍（随明暗主题切换）',
+        en: 'Osko v1.8.1 Windows 11 Tauri overview window matching light and dark theme',
+        zh: 'Osko v1.8.1 Windows 11 总览界面实拍（随明暗主题切换）',
       },
       caption: {
-        en: 'Overview screen (switches with the site theme).',
-        zh: '总览界面实拍（随明暗主题自动切换）。',
+        en: 'Windows 11 Tauri v2 overview screen (switches with light/dark theme) — live CPU, GPU, memory, events, and daily wall power.',
+        zh: 'Windows 11 Tauri v2 总览界面实拍（随明暗主题自动切换）：实时 CPU、GPU、内存、事件回放与日耗电估算。',
       },
     },
     gallery: [
+      {
+        light: '/assets/work/osko-win-energy-light.webp',
+        dark: '/assets/work/osko-win-energy-dark.webp',
+        width: 1760,
+        height: 1149,
+        alt: {
+          en: 'Osko v1.8.1 Windows 11 permanent energy ledger and monthly electricity report',
+          zh: 'Osko v1.8.1 Windows 11 长期能耗账单与月度电费统计实拍',
+        },
+        caption: {
+          en: 'Permanent energy ledger (Windows 11) — daily wall estimates, monthly kWh / cost breakdown, and peak power tracking.',
+          zh: 'Windows 11 长期能耗账单：按日/月统计墙插估算耗电、电费与峰值功率。',
+        },
+      },
+      {
+        light: '/assets/work/osko-overview-light.webp',
+        dark: '/assets/work/osko-overview-dark.webp',
+        width: 1760,
+        height: 1149,
+        alt: {
+          en: 'Osko macOS SwiftUI overview window matching light and dark theme',
+          zh: 'Osko macOS SwiftUI 总览界面实拍（随明暗主题切换）',
+        },
+        caption: {
+          en: 'macOS native SwiftUI overview screen (Apple Silicon).',
+          zh: 'macOS 原生 SwiftUI 总览界面（Apple Silicon）。',
+        },
+      },
       {
         light: '/assets/work/osko-timeline-light.webp',
         dark: '/assets/work/osko-timeline-dark.webp',
@@ -233,8 +275,8 @@ export const projects: Project[] = [
           zh: 'Osko 历史时间线回放界面截图',
         },
         caption: {
-          en: 'Historical timeline for scrubbing past load spikes.',
-          zh: '历史时间线回放界面。',
+          en: 'Historical timeline for scrubbing past load spikes (macOS).',
+          zh: '历史时间线回放界面（macOS）。',
         },
       },
     ],
