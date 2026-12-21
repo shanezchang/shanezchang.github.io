@@ -81,17 +81,36 @@ const resolveHref = (href: string, external?: boolean) =>
         title={project.name[lang]}
         variant="plate"
       >
-        <div class={`plate${project.cover.portrait ? ' plate--portrait' : ''}`}>
+        <div
+          class={`plate plate-zoomable${project.cover.portrait ? ' plate--portrait' : ''}`}
+          data-zoom-plate
+          data-zoom-light={lang === 'zh' && project.cover.zhLight ? project.cover.zhLight : project.cover.light}
+          data-zoom-caption={project.cover.caption?.[lang] ?? project.cover.alt[lang]}
+        >
           <img
             src={lang === 'zh' && project.cover.zhLight ? project.cover.zhLight : project.cover.light}
             width={project.cover.width}
             height={project.cover.height}
             alt={project.cover.alt[lang]}
           />
+          <button
+            type="button"
+            class="plate-zoom-btn"
+            data-zoom-open
+            aria-label={lang === 'zh' ? '放大查看截图' : 'Zoom screenshot'}
+          >
+            {lang === 'zh' ? '查看大图' : 'Zoom'}
+          </button>
         </div>
       </LiveStage>
     ) : (
-      <div class={`plate${project.cover.portrait ? ' plate--portrait' : ''}`}>
+      <div
+        class={`plate plate-zoomable${project.cover.portrait ? ' plate--portrait' : ''}`}
+        data-zoom-plate
+        data-zoom-light={lang === 'zh' && project.cover.zhLight ? project.cover.zhLight : project.cover.light}
+        data-zoom-dark={project.cover.dark}
+        data-zoom-caption={project.cover.caption?.[lang] ?? project.cover.alt[lang]}
+      >
         {project.cover.dark ? (
           <>
             <img class="img-light" src={project.cover.light} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
@@ -105,6 +124,14 @@ const resolveHref = (href: string, external?: boolean) =>
             alt={project.cover.alt[lang]}
           />
         )}
+        <button
+          type="button"
+          class="plate-zoom-btn"
+          data-zoom-open
+          aria-label={lang === 'zh' ? '放大查看截图' : 'Zoom screenshot'}
+        >
+          {lang === 'zh' ? '查看大图' : 'Zoom'}
+        </button>
       </div>
     )}
     {project.cover.caption && (
@@ -158,7 +185,13 @@ const resolveHref = (href: string, external?: boolean) =>
     <div class="feature-stack">
       {project.gallery.map((img) => (
         <figure style="margin: 0;">
-          <div class={`plate${img.portrait ? ' plate--portrait' : ''}`}>
+          <div
+            class={`plate plate-zoomable${img.portrait ? ' plate--portrait' : ''}`}
+            data-zoom-plate
+            data-zoom-light={img.light}
+            data-zoom-dark={img.dark}
+            data-zoom-caption={img.caption?.[lang] ?? img.alt[lang]}
+          >
             {img.dark ? (
               <>
                 <img class="img-light" src={img.light} width={img.width} height={img.height} alt={img.alt[lang]} loading="eager" />
@@ -167,6 +200,14 @@ const resolveHref = (href: string, external?: boolean) =>
             ) : (
               <img src={img.light} width={img.width} height={img.height} alt={img.alt[lang]} loading="eager" />
             )}
+            <button
+              type="button"
+              class="plate-zoom-btn"
+              data-zoom-open
+              aria-label={lang === 'zh' ? '放大查看截图' : 'Zoom screenshot'}
+            >
+              {lang === 'zh' ? '查看大图' : 'Zoom'}
+            </button>
           </div>
           {img.caption && (
             <figcaption style="margin-top: 10px; font-size: 12px; color: var(--ink-mute);">
@@ -178,3 +219,58 @@ const resolveHref = (href: string, external?: boolean) =>
     </div>
   </section>
 )}
+
+{(project.cover || (project.gallery && project.gallery.length > 0)) && (
+  <dialog class="lightbox" data-lightbox aria-label={lang === 'zh' ? '截图放大预览' : 'Screenshot lightbox'}>
+    <div class="lightbox-bar">
+      <span class="lightbox-caption" data-lightbox-caption></span>
+      <button type="button" class="lightbox-close" data-lightbox-close>
+        {lang === 'zh' ? '关闭 · Esc' : 'Close · Esc'}
+      </button>
+    </div>
+    <div class="lightbox-body" data-lightbox-body></div>
+  </dialog>
+)}
+
+<script is:inline>
+  (function () {
+    var dialog = document.querySelector('[data-lightbox]');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var lbBody = dialog.querySelector('[data-lightbox-body]');
+    var lbCap = dialog.querySelector('[data-lightbox-caption]');
+    var closeBtn = dialog.querySelector('[data-lightbox-close]');
+
+    function openPlate(plate) {
+      var isDark = document.documentElement.dataset.theme === 'dark';
+      var lightSrc = plate.getAttribute('data-zoom-light');
+      var darkSrc = plate.getAttribute('data-zoom-dark');
+      var src = isDark && darkSrc ? darkSrc : lightSrc;
+      var caption = plate.getAttribute('data-zoom-caption') || '';
+      if (!src || !lbBody) return;
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = caption;
+      lbBody.innerHTML = '';
+      lbBody.appendChild(img);
+      if (lbCap) lbCap.textContent = caption;
+      dialog.showModal();
+    }
+
+    document.querySelectorAll('[data-zoom-plate]').forEach(function (plate) {
+      var btn = plate.querySelector('[data-zoom-open]');
+      if (btn) {
+        btn.addEventListener('click', function () { openPlate(plate); });
+      }
+      plate.querySelectorAll('img').forEach(function (img) {
+        img.addEventListener('click', function () { openPlate(plate); });
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () { dialog.close(); });
+    }
+    dialog.addEventListener('click', function (ev) {
+      if (ev.target === dialog) dialog.close();
+    });
+  })();
+</script>

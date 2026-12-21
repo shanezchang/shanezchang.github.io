@@ -65,7 +65,8 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
       <span>{t.showcaseLabel}</span>
       <span class="tnum">{t.showcaseHint}</span>
     </div>
-    <div class="showcase-tabs" role="tablist" aria-label={t.showcaseLabel}>
+    <div class="showcase-tabs" role="tablist" aria-label={t.showcaseLabel} data-pill-group>
+      <span class="tab-pill" aria-hidden="true" data-tab-pill></span>
       {t.showcase.map((item, idx) => (
         <button
           type="button"
@@ -449,8 +450,32 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
 
 <script is:inline>
   (function () {
+    var tablist = document.querySelector('.showcase-tabs');
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-showcase-tab]'));
+    var pill = tablist ? tablist.querySelector('[data-tab-pill]') : null;
     if (!tabs.length) return;
+
+    function movePill(target, animate) {
+      if (!tablist || !pill || !target) return;
+      var x = target.offsetLeft;
+      var y = target.offsetTop;
+      var w = target.offsetWidth;
+      var h = target.offsetHeight;
+      if (!w || !h) return;
+      if (!animate) pill.setAttribute('data-ready', 'false');
+      pill.style.width = w + 'px';
+      pill.style.height = h + 'px';
+      pill.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      tablist.setAttribute('data-pill-ready', 'true');
+      if (!animate) {
+        requestAnimationFrame(function () {
+          pill.setAttribute('data-ready', 'true');
+        });
+      } else {
+        pill.setAttribute('data-ready', 'true');
+      }
+    }
+
     function activate(target, moveFocus) {
       var showcase = target.closest('.showcase');
       if (showcase) {
@@ -461,10 +486,30 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
         tab.setAttribute('aria-selected', on ? 'true' : 'false');
         tab.setAttribute('tabindex', on ? '0' : '-1');
         var panel = document.getElementById(tab.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
+        if (panel) {
+          panel.hidden = !on;
+          panel.classList.remove('is-entering');
+          if (on) {
+            void panel.offsetWidth;
+            panel.classList.add('is-entering');
+          }
+        }
       });
+      movePill(target, true);
       if (moveFocus) target.focus();
     }
+
+    var activeTab = function () {
+      return tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; }) || tabs[0];
+    };
+    movePill(activeTab(), false);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { movePill(activeTab(), false); });
+    }
+    if (typeof ResizeObserver !== 'undefined' && tablist) {
+      new ResizeObserver(function () { movePill(activeTab(), false); }).observe(tablist);
+    }
+
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { activate(tab, false); });
       tab.addEventListener('keydown', function (ev) {

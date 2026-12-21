@@ -138,6 +138,7 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : path;
         ))}
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" class="sheet">
@@ -151,7 +152,16 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : path;
         <a href="https://github.com/shanezchang" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://x.com/shanezchang" target="_blank" rel="noopener noreferrer">X</a>
         <a href="https://www.linkedin.com/in/shanezchang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+        <button
+          type="button"
+          class="copy-email-btn"
+          data-copy-email={SITE_EMAIL}
+          aria-label={lang === 'zh' ? `复制邮箱 ${SITE_EMAIL}` : `Copy email ${SITE_EMAIL}`}
+          title={lang === 'zh' ? '点击复制邮箱' : 'Click to copy email'}
+        >
+          <span class="copy-idle">{SITE_EMAIL}</span>
+          <span class="copy-done" aria-hidden="true">{lang === 'zh' ? '已复制 ✓' : 'Copied ✓'}</span>
+        </button>
         <a href={resumeHref}>{t.footer.englishResume}</a>
         <a href="/llms.txt">{t.footer.llms}</a>
         <a href={otherLangHref} lang={lang === 'en' ? 'zh' : 'en'}>{t.footer.chineseHome}</a>
@@ -188,6 +198,25 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : path;
           }
         });
       }
+      document.querySelectorAll('[data-copy-email]').forEach(function (el) {
+        var timer = null;
+        el.addEventListener('click', function () {
+          var email = el.getAttribute('data-copy-email');
+          if (!email) return;
+          var done = function () {
+            el.setAttribute('data-copied', 'true');
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () {
+              el.removeAttribute('data-copied');
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(done);
+          } else {
+            done();
+          }
+        });
+      });
     })();
   </script>
 </body>
