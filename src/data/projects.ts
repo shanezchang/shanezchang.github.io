@@ -10,6 +10,7 @@ export interface BiText {
 
 export interface ProjectImage {
   light: string;
+  zhLight?: string;
   dark?: string;
   width: number;
   height: number;
@@ -52,6 +53,7 @@ export interface Project {
   highlights: BiText[];
   caveat?: BiText;
   cover?: ProjectImage;
+  liveEmbed?: { url: BiText; host: string };
   gallery?: ProjectImage[];
   codeSnippet?: { label: string; body: string };
   links: ProjectLink[];
@@ -121,6 +123,10 @@ export const projects: Project[] = [
         en: 'Unshill Cloud v0.2 live demo — 3-mode provenance sieve comparing Raw RAG, URL Filter backfire, and Unshill Gate.',
         zh: 'Unshill Cloud v0.2 在线演示界面：Raw RAG、URL 过滤回火与 Unshill 溯源拦截三模式对照。',
       },
+    },
+    liveEmbed: {
+      url: { en: 'https://unshill-web.pages.dev/', zh: 'https://unshill-web.pages.dev/' },
+      host: 'unshill-web.pages.dev',
     },
     gallery: [
       {
@@ -369,12 +375,17 @@ export const projects: Project[] = [
     ],
     cover: {
       light: '/assets/work/hicreator-cover.png',
-      width: 1200,
-      height: 630,
+      zhLight: '/assets/work/hicreator-cover-zh.png',
+      width: 1424,
+      height: 824,
       alt: {
-        en: 'hiCreator — AI execution platform for global creator marketing',
-        zh: 'hiCreator 全球达人营销 AI 平台封面',
+        en: 'hiCreator global creator marketing interface showing cross-platform discovery and metrics',
+        zh: 'hiCreator 全球达人营销平台界面实拍，展示多平台达人发现与数据洞察',
       },
+    },
+    liveEmbed: {
+      url: { en: 'https://hicreator.ai/', zh: 'https://hicreator.ai/zh' },
+      host: 'hicreator.ai',
     },
     links: [
       { label: { en: 'Website', zh: '官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://hicreator.ai/', kind: 'web', external: true },
@@ -446,6 +457,10 @@ export const projects: Project[] = [
         en: 'Lessie AI people search engine interface',
         zh: 'Lessie AI 找人搜索引擎界面截图',
       },
+    },
+    liveEmbed: {
+      url: { en: 'https://lessie.ai/', zh: 'https://lessie.ai/' },
+      host: 'lessie.ai',
     },
     links: [
       { label: { en: 'Website', zh: '官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://lessie.ai/', kind: 'web', external: true },

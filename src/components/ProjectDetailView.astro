@@ -3,6 +3,7 @@ import { copy } from '../data/site';
 import type { Lang, Project } from '../data/projects';
 import BrandMark from './BrandMark.astro';
 import LinkIcon from './LinkIcon.astro';
+import LiveStage from './LiveStage.astro';
 
 interface Props {
   lang: Lang;
@@ -72,16 +73,40 @@ const resolveHref = (href: string, external?: boolean) =>
 
 {project.cover && (
   <figure style="margin: 24px 0;">
-    <div class={`plate${project.cover.portrait ? ' plate--portrait' : ''}`}>
-      {project.cover.dark ? (
-        <>
-          <img class="img-light" src={project.cover.light} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
-          <img class="img-dark" src={project.cover.dark} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
-        </>
-      ) : (
-        <img src={project.cover.light} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
-      )}
-    </div>
+    {project.liveEmbed ? (
+      <LiveStage
+        lang={lang}
+        embedUrl={project.liveEmbed.url[lang]}
+        host={project.liveEmbed.host}
+        title={project.name[lang]}
+        variant="plate"
+      >
+        <div class={`plate${project.cover.portrait ? ' plate--portrait' : ''}`}>
+          <img
+            src={lang === 'zh' && project.cover.zhLight ? project.cover.zhLight : project.cover.light}
+            width={project.cover.width}
+            height={project.cover.height}
+            alt={project.cover.alt[lang]}
+          />
+        </div>
+      </LiveStage>
+    ) : (
+      <div class={`plate${project.cover.portrait ? ' plate--portrait' : ''}`}>
+        {project.cover.dark ? (
+          <>
+            <img class="img-light" src={project.cover.light} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
+            <img class="img-dark" src={project.cover.dark} width={project.cover.width} height={project.cover.height} alt={project.cover.alt[lang]} />
+          </>
+        ) : (
+          <img
+            src={lang === 'zh' && project.cover.zhLight ? project.cover.zhLight : project.cover.light}
+            width={project.cover.width}
+            height={project.cover.height}
+            alt={project.cover.alt[lang]}
+          />
+        )}
+      </div>
+    )}
     {project.cover.caption && (
       <figcaption style="margin-top: 10px; font-size: 12px; color: var(--ink-mute);">
         {project.cover.caption[lang]}

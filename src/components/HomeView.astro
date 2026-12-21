@@ -4,6 +4,7 @@ import { copy } from '../data/site';
 import { projects, type Lang } from '../data/projects';
 import BrandMark from './BrandMark.astro';
 import LinkIcon from './LinkIcon.astro';
+import LiveStage from './LiveStage.astro';
 
 interface Props {
   lang: Lang;
@@ -90,41 +91,66 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
           aria-labelledby={`tab-${item.id}`}
           hidden={idx !== 0}
         >
-          <a
-            class={`showcase-stage${item.image.portrait ? ' showcase-stage--portrait' : ''}`}
-            href={item.detailHref}
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            {item.image.dark ? (
-              <>
+          {item.liveEmbed ? (
+            <LiveStage
+              lang={lang}
+              embedUrl={item.liveEmbed.url}
+              host={item.liveEmbed.host}
+              title={item.title}
+              variant="showcase"
+            >
+              <a
+                class={`showcase-stage${item.image.portrait ? ' showcase-stage--portrait' : ''}`}
+                href={item.detailHref}
+                tabindex="-1"
+                aria-hidden="true"
+              >
                 <img
-                  class="img-light"
                   src={item.image.light}
                   width={item.image.width}
                   height={item.image.height}
                   alt=""
                   loading="eager"
                 />
+              </a>
+            </LiveStage>
+          ) : (
+            <a
+              class={`showcase-stage${item.image.portrait ? ' showcase-stage--portrait' : ''}`}
+              href={item.detailHref}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              {item.image.dark ? (
+                <>
+                  <img
+                    class="img-light"
+                    src={item.image.light}
+                    width={item.image.width}
+                    height={item.image.height}
+                    alt=""
+                    loading="eager"
+                  />
+                  <img
+                    class="img-dark"
+                    src={item.image.dark}
+                    width={item.image.width}
+                    height={item.image.height}
+                    alt=""
+                    loading="eager"
+                  />
+                </>
+              ) : (
                 <img
-                  class="img-dark"
-                  src={item.image.dark}
+                  src={item.image.light}
                   width={item.image.width}
                   height={item.image.height}
                   alt=""
                   loading="eager"
                 />
-              </>
-            ) : (
-              <img
-                src={item.image.light}
-                width={item.image.width}
-                height={item.image.height}
-                alt=""
-                loading="eager"
-              />
-            )}
-          </a>
+              )}
+            </a>
+          )}
 
           <div class="showcase-caption">
             <div class="showcase-title-row">
@@ -394,6 +420,10 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-showcase-tab]'));
     if (!tabs.length) return;
     function activate(target, moveFocus) {
+      var showcase = target.closest('.showcase');
+      if (showcase) {
+        showcase.dispatchEvent(new CustomEvent('live-stage:close-all', { bubbles: true }));
+      }
       tabs.forEach(function (tab) {
         var on = tab === target;
         tab.setAttribute('aria-selected', on ? 'true' : 'false');
