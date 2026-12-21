@@ -106,13 +106,34 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
                 tabindex="-1"
                 aria-hidden="true"
               >
-                <img
-                  src={item.image.light}
-                  width={item.image.width}
-                  height={item.image.height}
-                  alt=""
-                  loading="eager"
-                />
+                {item.image.dark ? (
+                  <>
+                    <img
+                      class="img-light"
+                      src={item.image.light}
+                      width={item.image.width}
+                      height={item.image.height}
+                      alt=""
+                      loading="eager"
+                    />
+                    <img
+                      class="img-dark"
+                      src={item.image.dark}
+                      width={item.image.width}
+                      height={item.image.height}
+                      alt=""
+                      loading="eager"
+                    />
+                  </>
+                ) : (
+                  <img
+                    src={item.image.light}
+                    width={item.image.width}
+                    height={item.image.height}
+                    alt=""
+                    loading="eager"
+                  />
+                )}
               </a>
             </LiveStage>
           ) : (
