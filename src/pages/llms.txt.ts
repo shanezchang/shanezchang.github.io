@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
     '## Research',
     '',
     '- [PeopleSearchBench](https://aclanthology.org/2026.emnlp-industry.66/): Evaluating AI-Powered People Search Platforms with Criteria-Grounded Verification — EMNLP 2026 Industry Track (ACL Anthology 2026.emnlp-industry.66, arXiv:2603.27476), co-author.',
-    '- [Unshill](https://github.com/shanezchang/unshill): Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Community Provenance — Preprint v4.0 (2026), sole author. PDF: https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.0.pdf · Live demo: https://unshill-web.pages.dev',
+    '- [Unshill](https://github.com/shanezchang/unshill): Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Community Provenance — Preprint v4.1 (2026), sole author. PDF: https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.1.pdf · Live demo: https://unshill-web.pages.dev',
     '',
     '## Projects',
     '',

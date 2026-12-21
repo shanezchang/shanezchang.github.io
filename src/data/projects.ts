@@ -73,19 +73,19 @@ export const projects: Project[] = [
       zh: '通过跨社区账号行为图谱识别 Reddit 与 Hacker News 无外链商业软广，配套 Cloudflare 边缘交互筛查台与远程 MCP。',
     },
     summary: {
-      en: 'Audits 17,973 Reddit items (2024–2026) and a zero-LLM Hacker News cohort (n = 362 Show HN founders & Ask HN peers), showing link-less pitches make naive URL/keyword filters backfire across 1,272 live frontier-LLM RAG trials. Ships a sub-millisecond deterministic provenance gate (PostgreSQL 17 / SQLite WAL), reproducible benchmark, and live Cloudflare web workbench.',
-      zh: '基于 17,973 条 Reddit 样本（2024–2026）与全零 LLM Hacker News 跨平台基准（n = 362），在 1,272 次真实大模型 RAG 实验中证实常规 URL/关键词过滤引发反噬。提供毫秒级零 LLM 跨社区溯源引擎、可复现基准与在线 Cloudflare 交互筛查台。',
+      en: 'Audits 17,973 Reddit items (2024–2026) and a leak-free zero-LLM Hacker News cohort (n = 513; n = 333 Founders-Only), showing link-less pitches make naive URL/keyword filters backfire across 1,272 live frontier-LLM RAG trials. Ships a deterministic zero-LLM provenance gate (PostgreSQL 17 / SQLite WAL), reproducible benchmark, and live Cloudflare web workbench.',
+      zh: '基于 17,973 条 Reddit 样本（2024–2026）与零泄漏零 LLM Hacker News 跨平台基准（n = 513；纯创始人切片 n = 333），在 1,272 次真实大模型 RAG 实验中证实常规 URL/关键词过滤引发反噬。提供零 LLM 跨社区溯源引擎、可复现基准与在线 Cloudflare 交互筛查台。',
     },
     category: 'ai',
     featured: true,
     year: '2026',
-    status: { en: 'Preprint v4.0 · Live Demo', zh: '预印本 v4.0 · 在线演示' },
+    status: { en: 'Preprint v4.1 · Live Demo', zh: '预印本 v4.1 · 在线演示' },
     stack: ['Python 3.13', 'PostgreSQL 17', 'Cloudflare', 'MCP', 'MIT'],
     role: { en: 'Sole author & maintainer', zh: '独立作者与维护者' },
     specs: [
-      { label: { en: 'Cross-platform F1', zh: '跨平台溯源 F1' }, value: { en: '87.1% HN · 80.6% Track B · 62.8% Strict', zh: 'HN 87.1% · Track B 80.6% · 严格集 62.8%' } },
-      { label: { en: 'Live RAG defense', zh: '真实 RAG 防护' }, value: { en: '−91.1% Reddit · −100% Ask HN hijacking', zh: 'Reddit −91.1% · Ask HN −100% 劫持' } },
-      { label: { en: 'Latency', zh: '推理延迟' }, value: { en: '0.47–0.67 ms · zero GPU/LLM', zh: '0.47–0.67 ms · 零 GPU / 零 LLM' } },
+      { label: { en: 'Cross-platform F1', zh: '跨平台溯源 F1' }, value: { en: '75.4% HN (77.9% Fnd.) · 77.1% Track B · 61.0% Strict', zh: 'HN 75.4%（创始人 77.9%）· Track B 77.1% · 严格集 61.0%' } },
+      { label: { en: 'Live RAG defense', zh: '真实 RAG 防护' }, value: { en: '−91.1% Reddit · −80.3% Real Ask HN', zh: 'Reddit −91.1% · Ask HN 端到端 −80.3%' } },
+      { label: { en: 'E2E Latency', zh: '端到端延迟' }, value: { en: '5.95 ms Reddit · 26.5 ms HN · zero GPU/LLM', zh: 'Reddit 5.95 ms · HN 26.5 ms · 零 GPU / 零 LLM' } },
     ],
     why: [
       {
@@ -99,16 +99,16 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        en: 'Zero-LLM Hacker News cross-platform benchmark (n = 362): transfers zero-shot at 63.2% F1 and reaches 87.1% F1 / 0.930 PR-AUC / 0.0% pure-organic FPR with GBDT, beating full-timeline GPT-5.4m by +11.5 F1 (p = 0.0001) at 6,555× lower latency.',
-        zh: '全零 LLM Hacker News 跨平台实测（n = 362）：零样本迁移 63.2% F1，校准 GBDT 达 87.1% F1 / 0.930 PR-AUC / 0.0% 纯有机误报，胜完整时间线 GPT-5.4m +11.5 F1（p = 0.0001，快 6,555 倍）。',
+        en: 'Leak-free zero-LLM Hacker News benchmark (n = 513; n = 333 Founders-Only, zero Show HN tag shortcut): zero-shot Reddit transfer hits 0.804 PR-AUC (1.7% organic FPR; 0.841 Founders-Only PR), and calibrated GBDT reaches 75.4% F1 (77.9% Founders-Only) at 108× lower end-to-end latency than Timeline-LLM.',
+        zh: '零泄漏零 LLM Hacker News 跨平台实测（n = 513；纯创始人 n = 333，无 Show HN 标签捷径）：零样本迁移达 0.804 PR-AUC（1.7% 纯有机误报，创始人组 0.841 PR），校准 GBDT 达 75.4% F1（创始人组 77.9%），端到端耗时比完整时间线大模型快 108 倍。',
       },
       {
-        en: 'Across 1,272 live frontier-LLM RAG trials on Reddit and 30 Ask HN threads, naive URL+buzzword filtering backfires on 3 of 4 labs (78.5% → 82.7% Reddit; 55.5% → 67.3% Ask HN), while Unshill cuts hijacking to 7.0% (−91.1% rel.) on Reddit and 0.0% on Ask HN.',
-        zh: '在 Reddit 与 30 贴 Ask HN 共 1,272 次真实前沿模型 RAG 实验中，常规过滤让四大家族中 3 家反噬（78.5% → 82.7% / 55.5% → 67.3%），Unshill 将劫持压至 Reddit 7.0%（−91.1%）与 Ask HN 0.0%。',
+        en: 'Across 1,272 live frontier-LLM RAG trials on Reddit and 30 Ask HN threads, naive URL+buzzword filtering backfires on 3 of 4 labs (78.5% → 82.7% Reddit; 55.5% → 67.3% Ask HN), while real end-to-end Unshill cuts hijacking to 7.0% (−91.1% rel.) on Reddit and 11.0% (−80.3% rel., retaining 91.3% organic replies) on Ask HN.',
+        zh: '在 Reddit 与 30 贴 Ask HN 共 1,272 次真实前沿模型 RAG 实验中，常规过滤让四大家族中 3 家反噬（78.5% → 82.7% / 55.5% → 67.3%），真实端到端 Unshill 将劫持压至 Reddit 7.0%（−91.1%）与 Ask HN 11.0%（−80.3%，保留 91.3% 真实回复）。',
       },
       {
-        en: 'Expanded zero-LLM moderator-removal Track B (n = 470) reaches 80.6% F1 (+19.7 pts over title-only TF-IDF, p = 0.0001), paired with a live Cloudflare Workers + D1 + Pages workbench and MCP 2025-03-26 endpoint.',
-        zh: '零 LLM 版主删帖 Track B 扩至 n = 470 达 80.6% F1（领先纯标题 TF-IDF +19.7 F1，p = 0.0001），并配套 Cloudflare Workers + D1 + Pages 在线筛查台与 MCP 2025-03-26 远端入口。',
+        en: 'Symmetric title-only zero-LLM Track B (n = 470) reaches 77.1% F1 (+16.2 pts over TF-IDF, p = 0.0001; only method beating the 75.3% majority dummy), paired with a live Cloudflare Workers + D1 + Pages workbench and MCP 2025-03-26 endpoint.',
+        zh: '全对称纯标题零 LLM Track B（n = 470）达 77.1% F1（领先 TF-IDF +16.2 F1，p = 0.0001，唯一超多数基线），并配套 Cloudflare Workers + D1 + Pages 在线筛查台与 MCP 2025-03-26 远端入口。',
       },
     ],
     cover: {
@@ -121,8 +121,8 @@ export const projects: Project[] = [
         zh: 'Unshill Cloud v0.4 交互式溯源筛查台截图（随明暗主题切换）',
       },
       caption: {
-        en: 'Unshill Cloud v0.4 live demo (switches with light/dark theme) — 0.67 ms CPU gate and 3-mode provenance sieve.',
-        zh: 'Unshill Cloud v0.4 在线演示界面（随明暗主题自动切换）：0.67 ms 溯源闸门与三模式对照筛。',
+        en: 'Unshill Cloud v0.4 live demo (switches with light/dark theme) — 5.95 ms E2E CPU gate and 3-mode provenance sieve.',
+        zh: 'Unshill Cloud v0.4 在线演示界面（随明暗主题自动切换）：5.95 ms 端到端溯源闸门与三模式对照筛。',
       },
     },
     liveEmbed: {
@@ -139,8 +139,8 @@ export const projects: Project[] = [
           zh: 'Unshill Cloud v0.4 四大前沿模型外链过滤回火对照图',
         },
         caption: {
-          en: '1,272 live frontier-LLM RAG trials across Reddit & Ask HN: naive URL + buzzword filtering backfires on 3 of 4 model families, while Unshill cuts hijacking by 91.1% on Reddit and 100% on Ask HN.',
-          zh: 'Reddit 与 Ask HN 共 1,272 次真实前沿模型 RAG 实验：常规过滤让 3/4 家族反噬，Unshill 将劫持率分别压低 91.1% 与 100%。',
+          en: '1,272 live frontier-LLM RAG trials across Reddit & Ask HN: naive URL + buzzword filtering backfires on 3 of 4 model families, while real end-to-end Unshill cuts hijacking by 91.1% on Reddit and 80.3% on Ask HN.',
+          zh: 'Reddit 与 Ask HN 共 1,272 次真实前沿模型 RAG 实验：常规过滤让 3/4 家族反噬，真实端到端 Unshill 将劫持率分别压低 91.1% 与 80.3%。',
         },
       },
       {
@@ -148,18 +148,18 @@ export const projects: Project[] = [
         width: 3000,
         height: 1380,
         alt: {
-          en: 'Figure 1 from Unshill v4.0 showing the URL filter backfire effect and provenance defense',
-          zh: 'Unshill v4.0 论文 Figure 1：外链过滤回火效应与上游溯源防护',
+          en: 'Figure 1 from Unshill v4.1 showing the URL filter backfire effect and provenance defense',
+          zh: 'Unshill v4.1 论文 Figure 1：外链过滤回火效应与上游溯源防护',
         },
         caption: {
-          en: 'Figure 1 (v4.0 preprint): link-less astroturfing, filter backfire, and upstream provenance quarantine.',
-          zh: '论文 v4.0 Figure 1：无链软广转移、关键词过滤回火与上游溯源拦截效果。',
+          en: 'Figure 1 (v4.1 preprint): link-less astroturfing, filter backfire, and upstream provenance quarantine.',
+          zh: '论文 v4.1 Figure 1：无链软广转移、关键词过滤回火与上游溯源拦截效果。',
         },
       },
     ],
     links: [
       { label: { en: 'Live demo', zh: '在线演示' }, shortLabel: { en: 'Demo', zh: '演示' }, href: 'https://unshill-web.pages.dev', kind: 'web', external: true },
-      { label: { en: 'Preprint v4.0 PDF', zh: '预印本 v4.0 PDF' }, shortLabel: { en: 'PDF', zh: 'PDF' }, href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.0.pdf', kind: 'paper', external: true },
+      { label: { en: 'Preprint v4.1 PDF', zh: '预印本 v4.1 PDF' }, shortLabel: { en: 'PDF', zh: 'PDF' }, href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.1.pdf', kind: 'paper', external: true },
       { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/unshill', kind: 'github', external: true },
     ],
   },
