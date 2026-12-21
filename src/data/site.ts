@@ -115,8 +115,8 @@ export const copy = {
         tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         title: 'Unshill',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        badge: 'v3.0 · Live Demo',
-        teaser: 'Zero-LLM account-graph provenance defense against undisclosed Reddit astroturfing.',
+        badge: 'v4.0 · Live Demo',
+        teaser: 'Zero-LLM cross-community provenance defense against link-less astroturfing on Reddit and Hacker News.',
         image: {
           light: '/assets/work/unshill-dashboard.png',
           dark: '/assets/work/unshill-dashboard-dark.png',
@@ -229,17 +229,17 @@ export const copy = {
       {
         id: 'unshill',
         title: 'Unshill',
-        fullTitle: 'Auditing and Defending LLM Market Intelligence Against Undisclosed Astroturfing on Reddit',
-        venue: 'Preprint v3.0 · 2026',
+        fullTitle: 'Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Community Provenance',
+        venue: 'Preprint v4.0 · 2026',
         role: 'Sole Author',
         summary:
-          'Shows link-less Reddit astroturfing makes naive URL filters backfire in RAG, and introduces a sub-millisecond zero-LLM account-provenance defense.',
+          'Audits Reddit and Hacker News (1,272 live frontier-LLM RAG trials), showing link-less astroturfing makes naive URL filters backfire while sub-millisecond cross-community provenance cuts hijacking up to 100%.',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         detailHref: '/projects/unshill/',
         detailLabel: 'Case study',
         links: [
           { kind: 'web', label: 'Live demo', href: 'https://unshill-web.pages.dev', external: true },
-          { kind: 'paper', label: 'Preprint PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v3.0.pdf', external: true },
+          { kind: 'paper', label: 'Preprint v4.0 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.0.pdf', external: true },
           { kind: 'github', label: 'GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
         ],
       },
@@ -308,7 +308,7 @@ export const copy = {
       {
         heading: 'Research & tools',
         items: [
-          'Finished Unshill v3.0 preprint and launched Unshill Cloud v0.4 on Cloudflare (unshill-web.pages.dev) with live Reddit URL auditing and MCP 2025-03-26.',
+          'Finished Unshill v4.0 preprint (adding zero-LLM Hacker News cross-platform verification and 1,272 live RAG trials) and launched Unshill Cloud on Cloudflare (unshill-web.pages.dev) with live Reddit URL auditing and MCP 2025-03-26.',
           'Shipped Duologue v1.2.0 for macOS and Windows with dual fast/precision pipelines and pure-text subtitle mode.',
           'Maintaining Osko (v1.8.1) and smaller tools.',
         ],
@@ -417,8 +417,8 @@ export const copy = {
         tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         title: 'Unshill',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        badge: 'v3.0 · 在线演示',
-        teaser: '用跨社区账号行为图谱识别 Reddit 隐蔽软广，配套在线交互筛查台。',
+        badge: 'v4.0 · 在线演示',
+        teaser: '用跨社区账号行为图谱识别 Reddit 与 Hacker News 无链软广，配套在线交互筛查台。',
         image: {
           light: '/assets/work/unshill-dashboard.png',
           dark: '/assets/work/unshill-dashboard-dark.png',
@@ -531,17 +531,17 @@ export const copy = {
       {
         id: 'unshill',
         title: 'Unshill',
-        fullTitle: 'Auditing and Defending LLM Market Intelligence Against Undisclosed Astroturfing on Reddit',
-        venue: '预印本 v3.0 · 2026',
+        fullTitle: 'Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Community Provenance',
+        venue: '预印本 v4.0 · 2026',
         role: '独立作者',
         summary:
-          '揭示无外链 Reddit 软广引发的关键词过滤回火效应，并提出毫秒级零 LLM 账号溯源防线。',
+          '横跨 Reddit 与 Hacker News（1,272 次真实大模型 RAG 实测），揭示无外链软广引发的过滤反噬效应，并提出毫秒级零 LLM 跨社区溯源防线。',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         detailHref: '/cn/projects/unshill/',
         detailLabel: '详情',
         links: [
           { kind: 'web', label: '在线演示', href: 'https://unshill-web.pages.dev', external: true },
-          { kind: 'paper', label: '预印本 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v3.0.pdf', external: true },
+          { kind: 'paper', label: '预印本 v4.0 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.0.pdf', external: true },
           { kind: 'github', label: 'GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
         ],
       },
@@ -610,7 +610,7 @@ export const copy = {
       {
         heading: '研究与工具',
         items: [
-          '完成 Unshill v3.0 预印本，并上线 Unshill Cloud v0.4 在线溯源筛查台（unshill-web.pages.dev），支持实时 Reddit URL 体检与 MCP 2025-03-26。',
+          '完成 Unshill v4.0 跨平台预印本（新增全零 LLM Hacker News 基准与 1,272 次真实大模型 RAG 实测），并上线 Unshill Cloud 在线溯源筛查台（unshill-web.pages.dev），支持实时 Reddit URL 体检与 MCP 2025-03-26。',
           '发布 Duologue（译声）v1.2.0 双端正式版，拆出极速/高精双引擎与纯文本字幕模式。',
           '继续维护 Osko（v1.8.1）及日常用到的轻量小工具。',
         ],
