@@ -1,0 +1,194 @@
+---
+import type { Lang } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  embedUrl: string;
+  host: string;
+  title: string;
+  variant?: 'showcase' | 'plate';
+}
+
+const { lang, embedUrl, host, title, variant = 'showcase' } = Astro.props;
+const labels =
+  lang === 'zh'
+    ? {
+        launch: '交互预览',
+        loading: '加载中…',
+        open: '新窗口',
+        close: '返回截图',
+        ariaLaunch: `打开 ${title} 实时交互预览`,
+        ariaClose: `关闭 ${title} 实时预览并返回截图`,
+      }
+    : {
+        launch: 'Live preview',
+        loading: 'Loading...',
+        open: 'Open',
+        close: 'Static',
+        ariaLaunch: `Open interactive live preview of ${title}`,
+        ariaClose: `Close live preview of ${title} and return to screenshot`,
+      };
+---
+
+<div
+  class={`live-stage live-stage--${variant}`}
+  data-live-stage
+  data-embed-url={embedUrl}
+  data-embed-title={title}
+>
+  <div class="live-static" data-live-static>
+    <slot />
+    <button
+      type="button"
+      class="live-launch"
+      data-live-open
+      aria-label={labels.ariaLaunch}
+    >
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>{labels.launch}</span>
+    </button>
+  </div>
+
+  <div class="live-shell" data-live-shell hidden>
+    <div class="live-bar">
+      <div class="live-bar-left">
+        <span class="live-bar-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="live-bar-host">{host}</span>
+        <span class="live-bar-status" data-live-status>{labels.loading}</span>
+      </div>
+      <div class="live-bar-actions">
+        <a
+          class="live-bar-btn"
+          href={embedUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {labels.open} &#8599;
+        </a>
+        <button
+          type="button"
+          class="live-bar-btn live-bar-btn--close"
+          data-live-close
+          aria-label={labels.ariaClose}
+        >
+          {labels.close}
+        </button>
+      </div>
+    </div>
+    <div class="live-viewport" data-live-viewport></div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__shaneLiveStageBound) return;
+    window.__shaneLiveStageBound = true;
+
+    function scaleViewport(vp, frame) {
+      if (!vp || !frame) return;
+      var w = vp.clientWidth;
+      if (!w) return;
+      var vw = w < 460 ? 1024 : 1280;
+      var vh = Math.round(vw * 0.625);
+      var s = w / vw;
+      frame.style.width = vw + 'px';
+      frame.style.height = vh + 'px';
+      frame.style.transform = 'scale(' + s + ')';
+      vp.style.height = Math.round(vh * s) + 'px';
+    }
+
+    function closeStage(stage) {
+      if (!stage || !stage.__liveActive) return;
+      stage.__liveActive = false;
+      if (stage.__liveTimer) {
+        clearTimeout(stage.__liveTimer);
+        stage.__liveTimer = null;
+      }
+      if (stage.__liveRO) {
+        stage.__liveRO.disconnect();
+        stage.__liveRO = null;
+      }
+      var vp = stage.querySelector('[data-live-viewport]');
+      if (vp) {
+        vp.innerHTML = '';
+        vp.style.height = '';
+      }
+      var shell = stage.querySelector('[data-live-shell]');
+      var stat = stage.querySelector('[data-live-static]');
+      if (shell) shell.hidden = true;
+      if (stat) stat.hidden = false;
+      stage.removeAttribute('data-live-active');
+    }
+
+    function openStage(stage) {
+      if (!stage || stage.__liveActive) return;
+      var url = stage.getAttribute('data-embed-url');
+      var title = stage.getAttribute('data-embed-title') || 'Live preview';
+      var stat = stage.querySelector('[data-live-static]');
+      var shell = stage.querySelector('[data-live-shell]');
+      var vp = stage.querySelector('[data-live-viewport]');
+      var status = stage.querySelector('[data-live-status]');
+      if (!url || !stat || !shell || !vp) return;
+
+      stage.__liveActive = true;
+      stage.setAttribute('data-live-active', 'true');
+      stat.hidden = true;
+      shell.hidden = false;
+      if (status) status.hidden = false;
+
+      var frame = document.createElement('iframe');
+      frame.className = 'live-iframe';
+      frame.src = url;
+      frame.title = title;
+      frame.loading = 'eager';
+      frame.referrerPolicy = 'no-referrer';
+      frame.setAttribute(
+        'sandbox',
+        'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox'
+      );
+      frame.addEventListener('load', function () {
+        if (stage.__liveTimer) {
+          clearTimeout(stage.__liveTimer);
+          stage.__liveTimer = null;
+        }
+        if (status) status.hidden = true;
+      });
+      stage.__liveTimer = setTimeout(function () {
+        stage.__liveTimer = null;
+        if (status) status.hidden = true;
+      }, 3200);
+      vp.innerHTML = '';
+      vp.appendChild(frame);
+      scaleViewport(vp, frame);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(function () {
+          scaleViewport(vp, frame);
+        });
+        ro.observe(vp);
+        stage.__liveRO = ro;
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      var target = ev.target;
+      if (!(target instanceof Element)) return;
+      var openBtn = target.closest('[data-live-open]');
+      if (openBtn) {
+        var stage = openBtn.closest('[data-live-stage]');
+        if (stage) openStage(stage);
+        return;
+      }
+      var closeBtn = target.closest('[data-live-close]');
+      if (closeBtn) {
+        var stage2 = closeBtn.closest('[data-live-stage]');
+        if (stage2) closeStage(stage2);
+      }
+    });
+
+    document.addEventListener('live-stage:close-all', function (ev) {
+      var root = ev && ev.target instanceof Element ? ev.target : document;
+      root.querySelectorAll('[data-live-stage]').forEach(closeStage);
+    });
+  })();
+</script>

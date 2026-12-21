@@ -25,6 +25,7 @@ export interface ShowcaseSlide {
   };
   detailLabel: string;
   detailHref: string;
+  liveEmbed?: { url: string; host: string };
   actions: ActionIconLink[];
 }
 
@@ -125,6 +126,7 @@ export const copy = {
         },
         detailLabel: 'Details',
         detailHref: '/projects/unshill/',
+        liveEmbed: { url: 'https://unshill-web.pages.dev/', host: 'unshill-web.pages.dev' },
         actions: [
           { kind: 'web', label: 'Unshill live demo', href: 'https://unshill-web.pages.dev', external: true },
           { kind: 'github', label: 'Unshill on GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
@@ -146,6 +148,7 @@ export const copy = {
         },
         detailLabel: 'Details',
         detailHref: '/projects/lessie/',
+        liveEmbed: { url: 'https://lessie.ai/', host: 'lessie.ai' },
         actions: [
           { kind: 'web', label: 'Lessie AI website', href: 'https://lessie.ai/', external: true },
           { kind: 'github', label: 'lessie-skill on GitHub', href: 'https://github.com/LessieAI/lessie-skill', external: true },
@@ -161,12 +164,13 @@ export const copy = {
         teaser: 'Global creator marketing AI platform with remote MCP and Agent Skill.',
         image: {
           light: '/assets/work/hicreator-cover.png',
-          width: 1200,
-          height: 630,
-          alt: 'hiCreator — AI execution platform for global creator marketing',
+          width: 1424,
+          height: 824,
+          alt: 'hiCreator global creator marketing interface showing cross-platform discovery and metrics',
         },
         detailLabel: 'Details',
         detailHref: '/projects/hicreator/',
+        liveEmbed: { url: 'https://hicreator.ai/', host: 'hicreator.ai' },
         actions: [
           { kind: 'web', label: 'hiCreator website', href: 'https://hicreator.ai/', external: true },
           { kind: 'github', label: 'hicreator-agent on GitHub', href: 'https://github.com/Archivev/hicreator-agent', external: true },
@@ -414,6 +418,7 @@ export const copy = {
         },
         detailLabel: '详情',
         detailHref: '/cn/projects/unshill/',
+        liveEmbed: { url: 'https://unshill-web.pages.dev/', host: 'unshill-web.pages.dev' },
         actions: [
           { kind: 'web', label: 'Unshill 在线演示', href: 'https://unshill-web.pages.dev', external: true },
           { kind: 'github', label: 'Unshill GitHub 仓库', href: 'https://github.com/shanezchang/unshill', external: true },
@@ -435,6 +440,7 @@ export const copy = {
         },
         detailLabel: '详情',
         detailHref: '/cn/projects/lessie/',
+        liveEmbed: { url: 'https://lessie.ai/', host: 'lessie.ai' },
         actions: [
           { kind: 'web', label: 'Lessie AI 官网', href: 'https://lessie.ai/', external: true },
           { kind: 'github', label: 'lessie-skill GitHub', href: 'https://github.com/LessieAI/lessie-skill', external: true },
@@ -449,13 +455,14 @@ export const copy = {
         badge: 'MCP · OAuth 2.1',
         teaser: '全球达人营销 AI 平台，配套远端 MCP 与 Agent Skill。',
         image: {
-          light: '/assets/work/hicreator-cover.png',
-          width: 1200,
-          height: 630,
-          alt: 'hiCreator 全球达人营销 AI 平台封面',
+          light: '/assets/work/hicreator-cover-zh.png',
+          width: 1424,
+          height: 824,
+          alt: 'hiCreator 全球达人营销平台界面实拍，展示多平台达人发现与数据洞察',
         },
         detailLabel: '详情',
         detailHref: '/cn/projects/hicreator/',
+        liveEmbed: { url: 'https://hicreator.ai/zh', host: 'hicreator.ai' },
         actions: [
           { kind: 'web', label: 'hiCreator 官网', href: 'https://hicreator.ai/', external: true },
           { kind: 'github', label: 'hicreator-agent GitHub', href: 'https://github.com/Archivev/hicreator-agent', external: true },

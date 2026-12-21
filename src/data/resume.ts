@@ -33,6 +33,8 @@ export interface ExperienceEntry {
   date: string;
   /** Org unit within the company (e.g. "CSIG · Security Product Dept. II"). Optional; only rendered when set. */
   department?: string;
+  /** Two-sentence context: company scale/credibility + personal remit. */
+  overview?: string;
   /** Tech / capability tags that span the whole tenure at this company. */
   tags: string[];
   /** One or more projects shipped at this company, listed in importance order. */
@@ -155,6 +157,8 @@ export const en: ResumeData = {
       role: 'AI Agent Engineer',
       date: 'May 2025 - Present',
       department: 'R&D Team',
+      overview:
+        'Singapore-headquartered global AI Agent startup building Lessie AI (people search) and hiCreator (creator marketing) for international markets, backed by early-stage VCs including Alpha Startups with EMNLP 2026 Industry Track published research. As a core R&D engineer, I drive multi-agent architecture, tool-calling optimization, evaluation from zero, public CLI / MCP / Skill developer surfaces across both products, and internal R&D productivity agents.',
       tags: ['LangChain', 'LangGraph', 'ReAct', 'Multi-Agent', 'Context Engineering', 'Tool Calling', 'MCP', 'Agent Evaluation', 'Multica'],
       projects: [
         {
@@ -210,6 +214,8 @@ export const en: ResumeData = {
       role: 'Backend Engineer',
       date: 'Aug 2023 - May 2025',
       department: 'IT Department',
+      overview:
+        'Leading China cross-border automotive aftermarket e-commerce company (A-Premium, Frankberg; multi-billion RMB annual revenue, 150K+ SKUs, ~200K m² overseas warehouses across 8 countries, backed by Tencent, Hillhouse, and Shunwei and preparing for IPO). As core backend engineer in IT, I led replacing open-source Odoo with an in-house WMS, picking-path optimization, German warehouse robotics integration, slow-SQL remediation, and Deloitte IPO audit compliance.',
       tags: ['SpringBoot', 'MyBatis', 'MySQL', 'Distributed Transactions', 'Floyd-Warshall', 'PDA', 'RBAC/ABAC'],
       projects: [
         {
@@ -236,6 +242,8 @@ export const en: ResumeData = {
       role: 'Backend / Data Engineer',
       date: 'Jul 2022 - Jul 2023',
       department: 'CSIG · Security Product Dept. II',
+      overview:
+        'Leading internet and cloud technology giant; CSIG Security Product Dept. II delivers internet-wide content safety and brand protection data products to government regulators, financial risk teams, and Tencent Cloud enterprise clients. As backend and data engineer, I built the 100M+/day ad-collection and legal-evidence pipeline, Trie-based financial fraud entity matching over 100M+ companies, and the Go backend for Tencent Cloud Brand Protection.',
       tags: ['Selenium', 'Airtest', 'MitmProxy', 'Kafka', 'K8s', 'Redis', 'Hive', 'PySpark', 'Go'],
       projects: [
         {
@@ -458,6 +466,8 @@ export const zh: ResumeData = {
       role: 'AI Agent 研发工程师',
       date: '2025.05 - 至今',
       department: '研发组',
+      overview:
+        '总部位于新加坡的全球化 AI Agent 初创公司，面向海外市场打造 AI 找人引擎 Lessie AI 与达人营销平台 hiCreator，获阿尔法公社等早期机构投资，开源评测基准入选 EMNLP 2026 Industry Track。作为研发组核心成员，主导多 Agent 架构演进、工具调用优化与评测体系从 0 到 1 建设，并负责两款产品的对外 CLI / MCP / Skill 开发者入口与内部研发效能 Agent 落地。',
       tags: ['LangChain', 'LangGraph', 'ReAct', '多 Agent', '上下文工程', '工具调用', 'MCP', 'Agent 评测', 'Multica'],
       projects: [
         {
@@ -513,6 +523,8 @@ export const zh: ResumeData = {
       role: '后端工程师',
       date: '2023.08 - 2025.05',
       department: 'IT 技术部',
+      overview:
+        '国内头部跨境汽配出海企业（旗下 A-Premium、Frankberg 等自有品牌，年营收数十亿元、15 万+ SKU、布局美德等 8 国近 20 万 m² 海外仓，获腾讯、高瓴、顺为等机构投资并推进上市）。担任 IT 技术部核心后端研发，主导从开源 Odoo 迁移至自建 WMS 仓储系统，负责拣货路径算法、德国仓机器人跨系统调度、慢 SQL 治理及德勤 IPO 审计合规改造。',
       tags: ['SpringBoot', 'MyBatis', 'MySQL', '分布式事务', 'Floyd-Warshall', 'PDA', 'RBAC/ABAC'],
       projects: [
         {
@@ -539,6 +551,8 @@ export const zh: ResumeData = {
       role: '后端 / 数据开发',
       date: '2022.07 - 2023.07',
       department: 'CSIG · 安全产品二部',
+      overview:
+        '国内领先的互联网与云计算科技公司，云与智慧产业事业群（CSIG）安全产品线面向政府监管机构、金融风控及腾讯云企业客户交付全网内容安全与品牌保护数据产品。担任后端与数据研发，负责日均亿级全网广告采集与司法取证主链路、亿级企业实体匹配风控服务及腾讯云品牌保护 Go 后端建设。',
       tags: ['Selenium', 'Airtest', 'MitmProxy', 'Kafka', 'K8s', 'Redis', 'Hive', 'PySpark', 'Go'],
       projects: [
         {
@@ -791,7 +805,7 @@ export const zhOnePage: OnePageResume = {
     { icon: 'github', label: 'GitHub · shanezchang', href: 'https://github.com/shanezchang' },
   ],
   summary:
-    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责 Lessie AI 与 hiCreator 核心智能体及对外 MCP 体系，主导多 Agent 架构、工具调用优化与评测建设，开源基准被 EMNLP 2026 录用；此前在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
+    'AI Agent 研发工程师，兼具后端、大数据与智能体全链路工程能力，独立推进架构、工具与上下文工程、评测到线上稳定落地。现于超线性科技主导 Lessie AI 与 hiCreator 核心智能体及对外 MCP 体系（EMNLP 2026 合著者）；此前在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
   sectionTitles: { summary: '个人简介', education: '教育经历', openSource: '开源与论文', experience: '工作经历' },
   education: {
     school: '深圳大学',
@@ -828,39 +842,37 @@ export const zhOnePage: OnePageResume = {
       mono: true,
       role: 'AI Agent 研发工程师 · 研发组',
       date: '2025.05 – 至今',
+      scope:
+        '新加坡全球化 AI Agent 初创公司（Lessie AI / hiCreator，获阿尔法公社等投资，EMNLP 2026 录用）。核心研发：主导多 Agent 架构、工具调用与评测体系，及两产品对外 CLI / MCP / Skill 与内部效能 Agent。',
       projects: [
         {
           name: 'Lessie AI — 找人 Agent 核心系统',
           stack: 'Python、LangChain、LangGraph、ReAct、Tool Calling、上下文工程、Middleware',
           bullets: [
-            '主导 Agent 工具调用效果优化：重构工具的组织方式、对 Skill 知识做渐进式披露、通过 middleware 注入运行时上下文，KOL 找人场景评测中工具调用通过率 **26% → 63%**',
-            '主导核心产品架构演进，从早期流程编排升级为基于 LangChain 与 LangGraph 的多 Agent 协作架构，并持续优化上下文工程',
-            '落地 KOL 达人营销、科技圈 B 端客户搜索、学术圈专业搜索三条端到端垂直场景，每条配套针对性的召回与排序策略',
+            '主导工具调用优化：重构工具组织、渐进披露 Skill 知识、middleware 注入运行时上下文，KOL 找人通过率 **26% → 63%**',
+            '主导架构从流程编排演进至 LangChain / LangGraph 多 Agent 协作，落地 KOL 营销、科技 B 端、学术搜索三条垂直场景',
           ],
         },
         {
           name: 'PeopleSearchBench — Agent 评测体系',
           stack: 'Python、评测基准设计、Criteria-Grounded Verification、外部检索验证',
           bullets: [
-            '主导开源评测基准从 0 到 1，提出判据验证方法：把查询拆成可独立核查的判据逐条外部验证，与人工标注一致性 **κ = 0.84**',
-            '把评测接入日常迭代，让 Agent 效果成为可回归、可对比的指标，上述工具调用优化即在这套评测下量化',
+            '从 0 主导开源评测基准，提出判据拆分外部验证法（人工一致性 **κ = 0.84**），接入日常回归量化上述调用优化收益',
           ],
         },
         {
           name: 'hiCreator & AI SDR — 达人营销 MCP 与外贸获客',
           stack: 'Streamable HTTP MCP、OAuth 2.1、Agent 编排、Tool Calling、多渠道触达',
           bullets: [
-            '建设 [hiCreator](https://hicreator.ai/) 对外 Streamable HTTP MCP 与 Skill，支持 OAuth 2.1 多 Workspace 与 API Key，经 hicreator-agent 接入 Codex / Claude Code / Cursor',
-            '主导将 AI 获客体系落地国内 B 端外贸，触达 **50+** 家客户，打通画像探矿、样本探索到邮箱 / LinkedIn / WhatsApp 全流程运营',
-            '跟进商务与客户反馈，持续调优分析思路、邮件质量与发送策略，以「AI 获客员工」稳定交付',
+            '建设 [hiCreator](https://hicreator.ai/) 对外 Streamable HTTP MCP 与 Skill（OAuth 2.1 多 Workspace / API Key），经 hicreator-agent 接入 Codex / Claude Code / Cursor',
+            '主导 AI 获客落地国内 B 端外贸，触达 **50+** 家客户，打通探矿到邮箱 / LinkedIn / WhatsApp 触达并随反馈持续调优策略',
           ],
         },
         {
           name: '内部研发效能与知识 Agent 体系',
           stack: 'Multica、Codex、Claude Code、Hermes、Skill、知识库',
           bullets: [
-            '基于开源框架 Multica 自建内部 agent 体系，接入 Codex / Claude Code / Hermes，打通代码、部署、日志、case 全流程',
-            '建设内部知识 harness agent，维护知识库与 Skill 体系，把个人经验沉淀为 agent 可调用的能力，显著缩短新人上手周期',
+            '基于 Multica 自建内部 agent 体系接入 Codex / Claude Code / Hermes 打通代码部署日志，配合知识 harness 缩短新人上手周期',
           ],
         },
       ],
@@ -870,11 +882,12 @@ export const zhOnePage: OnePageResume = {
       logo: '/assets/yangteng-logo.svg',
       role: '后端工程师 · IT 技术部',
       date: '2023.08 – 2025.05',
-      scope: '跨境仓储业务：用自研系统替掉开源 ERP，支撑国内外站点的日常履约，并让仓储数据经得起上市审计',
+      scope:
+        '国内头部跨境汽配出海企业（A-Premium 等品牌，年营收数十亿、15 万+ SKU、8 国近 20 万 m² 海外仓，腾讯/高瓴/顺为投资并推进上市）。核心后端：主导自建 WMS 替掉 Odoo、拣货算法、德国仓机器人调度及德勤 IPO 合规改造。',
       stack: 'Java、SpringBoot、MyBatis、MySQL、分布式事务、Floyd-Warshall、RBAC / ABAC',
       bullets: [
-        '**自研 WMS 替换开源 ERP**：主导从 [Odoo](https://www.odoo.com/) 迁移到自研 WMS，覆盖入库到出库全链路、日均 **3 万+** 作业，以分布式事务保障库存一致；用 Floyd-Warshall 做拣货路径引擎，5000+ 库位毫秒级调度、路径缩短 **37%**',
-        '**支撑海外站点与上市审计**：对接德国站点仓储机器人，设计软硬件跨系统调度；重构 RBAC + ABAC 鉴权与全链路审计日志通过德勤 IPO 审计，慢 SQL 治理使关键响应 **3.2s → 0.8s**',
+        '**自研 WMS 与拣货算法**：主导从 [Odoo](https://www.odoo.com/) 迁移至自研 WMS，支撑日均 **3 万+** 作业并保分布式事务一致；Floyd-Warshall 覆 5000+ 库位，路径缩短 **37%**',
+        '**海外机器人与 IPO 审计**：对接德国仓机器人跨系统调度；RBAC+ABAC 与全链路日志过德勤 IPO 审计，慢 SQL 治理使响应 **3.2s → 0.8s**',
       ],
     },
     {
@@ -882,11 +895,12 @@ export const zhOnePage: OnePageResume = {
       logo: '/assets/tencent-logo.avif',
       role: '后端 / 数据开发 · CSIG 安全产品二部',
       date: '2022.07 – 2023.07',
-      scope: '内容安全方向：把全网违规广告做成可交付的数据产品，服务政府监管取证、金融风控与品牌方维权',
+      scope:
+        '国内领先互联网与云计算科技公司，CSIG 安全产品线服务政府监管、金融风控与腾讯云企业品牌保护。后端与数据研发：负责日均亿级全网广告采集与司法取证主链路、亿级企业实体匹配风控及品牌保护 Go 后端建设。',
       stack: 'Python、Go、Kafka、K8s、Redis、Airtest、MitmProxy、PySpark、SQL',
       bullets: [
-        '**面向监管的违规广告取证**：建成覆盖 Web / APP / 小程序的采集体系（Kafka + K8s 主链路日均 **1 亿+** 条、Airtest 50+ 设备并发抓移动端、布隆过滤器去重），并把落地页截图做成带水印与时间戳的证据链，直接交付政府监管平台',
-        '**面向风控与品牌方的线索生产**：用 Trie 把违规文本关联到 1 亿+ 企业主体，让金融传销线索从零星检出变成规模化日更交付，有效主体识别率 **30% → 95%**；同一套能力用 Go 落到腾讯云品牌保护，为品牌方稳定产出可直接处置的侵权线索',
+        '**违规广告采集与司法取证**：Kafka + K8s 日均采集 **1 亿+** 条（Airtest 50+ 并发抓移动端、布隆过滤去重），落地页水印时间戳证据链直供监管平台',
+        '**金融风控与品牌保护**：Trie 关联 1 亿+ 企业主体，有效主体识别率 **30% → 95%**；用 Go 落到腾讯云品牌保护，日更可处置侵权线索',
       ],
     },
   ],
@@ -904,7 +918,7 @@ export const enOnePage: OnePageResume = {
     { icon: 'github', label: 'shanezchang', href: 'https://github.com/shanezchang' },
   ],
   summary:
-    'AI Agent engineer with full-stack backend, big data and agent depth — architecture, tool & context engineering, evaluation and production reliability. At Superlinear I build agent systems and MCP tooling for Lessie AI and hiCreator (EMNLP 2026 co-author). Previously: WMS backend at Yangteng; data & risk at Tencent.',
+    'AI Agent engineer with full-stack backend, big data and agent depth — architecture, tool & context engineering, evaluation and production reliability. At Superlinear I build Lessie AI and hiCreator agent & MCP systems (EMNLP 2026 co-author); previously WMS backend at Yangteng and data/risk at Tencent.',
   sectionTitles: {
     summary: 'Summary',
     education: 'Education',
@@ -946,39 +960,37 @@ export const enOnePage: OnePageResume = {
       mono: true,
       role: 'AI Agent Engineer · R&D',
       date: 'May 2025 – Present',
+      scope:
+        'Singapore-HQ global AI Agent startup (Lessie AI & hiCreator; VC-backed incl. Alpha Startups, EMNLP 2026 published). Core R&D: own multi-agent architecture, tool-calling & evals, public CLI / MCP / Skill surfaces, and internal R&D agents.',
       projects: [
         {
           name: 'Lessie AI — Core People-Search Agent System',
           stack: 'Python, LangChain, LangGraph, ReAct, Tool Calling, Context Engineering, Middleware',
           bullets: [
-            'Led tool-calling optimization — restructured tools, progressive disclosure of skill knowledge, middleware context injection — lifting pass rate from **26% to 63%** on the KOL people-search eval',
-            'Moved the product from procedural workflows to multi-agent collaboration on LangChain / LangGraph',
-            'Shipped three vertical flows — KOL outreach, B2B prospecting, academic search — each with its own retrieval and ranking',
+            'Led tool-calling optimization (restructured tools, progressive skill disclosure, middleware context), lifting KOL eval pass rate **26% → 63%**',
+            'Evolved workflows to LangChain / LangGraph multi-agent collaboration across KOL, B2B prospecting and academic search verticals',
           ],
         },
         {
           name: 'PeopleSearchBench — Agent Evaluation',
           stack: 'Python, benchmark design, Criteria-Grounded Verification, external retrieval verification',
           bullets: [
-            'Built the benchmark from zero: queries split into checkable criteria, each verified externally — **κ = 0.84** vs. human raters',
-            'Wired it into daily iteration as a regression metric — the tool-calling gain above was measured on it',
+            'Built benchmark from zero with external per-criterion verification (**κ = 0.84** vs. humans), wired into daily regression gating',
           ],
         },
         {
           name: 'hiCreator & AI SDR — Creator Marketing MCP & B2B Outreach',
           stack: 'Streamable HTTP MCP, OAuth 2.1, Agent orchestration, Tool Calling, email / LinkedIn / WhatsApp',
           bullets: [
-            'Built [hiCreator](https://hicreator.ai/)\'s unified remote Streamable HTTP MCP & Skill (OAuth 2.1 multi-workspace + API key) via hicreator-agent for Codex, Claude Code and Cursor',
-            'Ported the AI acquisition stack to China B2B export (**50+** clients): prospecting, deep dives, domain warm-up and email / LinkedIn / WhatsApp outreach run by agents',
-            'Iterated with business leads and clients on analysis, email quality and sending strategy from live feedback',
+            'Built [hiCreator](https://hicreator.ai/)\'s remote Streamable HTTP MCP & Skill (OAuth 2.1 multi-workspace + API key) via hicreator-agent for Codex / Claude Code / Cursor',
+            'Ported AI acquisition to China B2B export (**50+** clients): prospecting through email / LinkedIn / WhatsApp outreach, iterated on live client feedback',
           ],
         },
         {
           name: 'Internal R&D Productivity & Knowledge Agents',
           stack: 'Multica, Codex, Claude Code, Hermes, Skills, knowledge base',
           bullets: [
-            'Built an internal agent system on Multica, wiring Codex / Claude Code / Hermes into code, deploys, logs and cases',
-            'Built a knowledge harness — a curated knowledge base and skills agents call directly — shortening new-hire ramp-up',
+            'Built Multica internal agent system (Codex / Claude Code / Hermes for code, deploys, logs) + knowledge harness shortening ramp-up',
           ],
         },
       ],
@@ -988,11 +1000,12 @@ export const enOnePage: OnePageResume = {
       logo: '/assets/yangteng-logo.svg',
       role: 'Backend Engineer · IT Department',
       date: 'Aug 2023 – May 2025',
-      scope: 'Cross-border warehousing: replacing an off-the-shelf ERP with an in-house system that runs daily fulfilment and holds up under an IPO audit',
+      scope:
+        'Leading cross-border auto-parts e-commerce company (A-Premium; multi-billion RMB revenue, 150K+ SKUs, ~200K m² warehouses across 8 countries, backed by Tencent/Hillhouse/Shunwei, pre-IPO). Core backend: led in-house WMS, picking engine, German robotics and IPO audit.',
       stack: 'Java, SpringBoot, MyBatis, MySQL, distributed transactions, Floyd-Warshall, RBAC / ABAC',
       bullets: [
-        '**In-house WMS replacing the open-source ERP**: led the migration from [Odoo](https://www.odoo.com/) to a WMS covering inbound through outbound at **30K+** daily operations with distributed-transaction consistency; a Floyd-Warshall picking engine over 5,000+ locations cut average paths **37%**',
-        '**Overseas sites and the IPO audit**: built the scheduling interface to warehouse robots at the German site; RBAC + ABAC plus full-chain audit logging passed the Deloitte IPO audit, and slow-SQL work cut response time **3.2s → 0.8s**',
+        '**In-house WMS & picking engine**: migrated from [Odoo](https://www.odoo.com/) to a distributed-transaction WMS (**30K+** daily ops); Floyd-Warshall over 5,000+ slots cut paths **37%**',
+        '**Robotics & IPO audit**: integrated German warehouse robots; RBAC + ABAC and audit logs passed Deloitte IPO audit; slow-SQL fixes cut latency **3.2s → 0.8s**',
       ],
     },
     {
@@ -1000,11 +1013,12 @@ export const enOnePage: OnePageResume = {
       logo: '/assets/tencent-logo.avif',
       role: 'Backend / Data Engineer · CSIG',
       date: 'Jul 2022 – Jul 2023',
-      scope: 'Content safety: turning internet-wide ad violations into deliverable data products for regulators, risk teams and brand owners',
+      scope:
+        'Leading internet & cloud giant; CSIG Security delivers content-safety and brand-protection data products to regulators, risk teams and Tencent Cloud clients. Backend/data: owned 100M+/day ad capture & legal evidence, 100M+ entity fraud matching and Go Brand Protection.',
       stack: 'Python, Go, Kafka, K8s, Redis, Airtest, MitmProxy, PySpark, SQL',
       bullets: [
-        '**Evidence for regulators**: built collection across web, app and Mini Program (Kafka + K8s at **100M+** records a day, Airtest on 50+ concurrent devices, Bloom-filter dedup) and turned landing-page captures into watermarked, timestamped evidence delivered to government platforms',
-        '**Leads for risk teams and brand owners**: Trie matching tied violation text to **100M+** companies, turning fraud detection from sporadic hits into a steady daily feed with valid identification **30% → 95%**; the same capability shipped in Go as Tencent Cloud Brand Protection, giving brand owners actionable leads every day',
+        '**Regulatory ad evidence**: Kafka + K8s collection (**100M+** records/day across web, app & Mini Program; 50+ Airtest devices, Bloom dedup) producing watermarked legal evidence',
+        '**Risk & brand protection**: Trie matching over **100M+** companies lifted valid identification **30% → 95%**; shipped Go backend for Tencent Cloud Brand Protection',
       ],
     },
   ],

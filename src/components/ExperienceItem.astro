@@ -46,6 +46,8 @@ const hasMultipleProjects = entry.projects.length > 1;
       {entry.tags.map((tag) => <span class="tag">{tag}</span>)}
     </div>
 
+    {entry.overview && <p class="exp-overview">{entry.overview}</p>}
+
     <div class:list={['projects', { 'has-many': hasMultipleProjects }]}>
       {entry.projects.map((project) => (
         <div class="project">
@@ -198,6 +200,15 @@ const hasMultipleProjects = entry.projects.length > 1;
     letter-spacing: 0.01em;
   }
 
+  .exp-overview {
+    margin: 0 0 16px;
+    padding-left: 12px;
+    border-left: 2px solid var(--rule);
+    font-size: 13.5px;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+
   /* Projects: each one rendered as a labeled block. When a company has many,
      blocks get a stronger separator so the eye can chunk them. */
   .projects { display: flex; flex-direction: column; gap: 14px; }
@@ -293,25 +304,34 @@ const hasMultipleProjects = entry.projects.length > 1;
     /* Tighten the marker gutter — on paper the timeline is decoration, not
        navigation. Keep each project block whole; let a long company entry
        split between pages rather than jumping wholesale to the next one. */
-    .timeline-item { grid-template-columns: 9px 1fr; gap: 11px; padding-bottom: 16px; }
+    .timeline-item { grid-template-columns: 9px 1fr; gap: 11px; padding-bottom: 14px; }
     .dot { width: 7px; height: 7px; border-width: 1.5px; }
     .project { break-inside: avoid; page-break-inside: avoid; }
     .project-head { break-after: avoid; page-break-after: avoid; }
     .exp-header { break-after: avoid; page-break-after: avoid; }
-    .exp-dept, .exp-tags {
+    .exp-dept, .exp-tags, .exp-overview {
       break-before: avoid;
       page-break-before: avoid;
       break-after: avoid;
       page-break-after: avoid;
     }
+    .exp-overview {
+      margin: 0 0 9px;
+      padding-left: 10px;
+      border-left-color: #bbb !important;
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: #333 !important;
+    }
     /* Print density: the screen version can breathe, a PDF a recruiter scrolls
        through cannot. Tighten type and rhythm without shrinking below 12px. */
-    .project-detail { font-size: 12.5px; line-height: 1.6; }
-    .project-detail li { margin-bottom: 5px; padding-left: 14px; }
+    .project-detail { font-size: 12.4px; line-height: 1.58; }
+    .project-detail li { margin-bottom: 4.5px; padding-left: 14px; }
     .project-detail li::before { top: 8px; }
-    .project-name { font-size: 12.5px; }
-    .project { margin-bottom: 12px; }
-    .exp-tags { margin-bottom: 10px; gap: 5px; }
-    .projects.has-many .project + .project { border-top-color: #ccc !important; }
+    .project-name { font-size: 12.4px; }
+    .project { margin-bottom: 11px; }
+    .projects { gap: 12px; }
+    .projects.has-many .project + .project { padding-top: 12px; border-top-color: #ccc !important; }
+    .exp-tags { margin-bottom: 9px; gap: 5px; }
   }
 </style>
