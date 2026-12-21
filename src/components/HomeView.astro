@@ -14,9 +14,13 @@ const { lang, posts } = Astro.props;
 const t = copy[lang];
 const base = lang === 'zh' ? '/cn' : '';
 const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
-const featuredOrder = ['unshill', 'osko', 'duologue', 'hicreator', 'lessie-developer-surfaces'];
+const workOrder = ['lessie', 'hicreator'];
+const ossOrder = ['unshill', 'osko', 'duologue'];
 const moreOrder = ['plotip', 'sideword', 'sayly', 'watchface-lab', 'walle-wiki'];
-const featuredCards = featuredOrder
+const workCards = workOrder
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is (typeof projects)[number] => Boolean(p));
+const ossCards = ossOrder
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is (typeof projects)[number] => Boolean(p));
 const moreCards = moreOrder
@@ -192,12 +196,48 @@ const resolveLink = (href: string, external?: boolean) => (external ? href : `${
     <a class="band-more" href={`${base}/projects/`}>{t.sections.workMore}</a>
   </div>
 
-  <div class="tool-ledger" aria-label={t.sections.workTitle}>
-    {featuredCards.map((p, idx) => {
+  <p class="work-group-label">{t.sections.workGroupCompany}</p>
+  <div class="tool-ledger" aria-label={t.sections.workGroupCompany}>
+    {workCards.map((p) => {
       const quickLinks = p.links.filter((l) => l.shortLabel);
-      const isWide = featuredCards.length % 2 === 1 && idx === featuredCards.length - 1;
       return (
-        <article class={`tool-item${isWide ? ' tool-item--wide' : ''}`}>
+        <article class="tool-item">
+          <div class="tool-item-top">
+            <h3 class="title-with-mark">
+              <BrandMark logo={p.logo} size="sm" />
+              <a class="card-link" href={`${base}/projects/${p.slug}/`}>{p.name[lang]}</a>
+            </h3>
+            <span class="tool-item-lang">{p.stack.slice(0, 2).join(' · ')}</span>
+          </div>
+          <p>{p.tagline[lang]}</p>
+          <div class="tool-item-foot">
+            <span class="tool-item-status">{p.status[lang]}</span>
+            <div class="action-row">
+              {quickLinks.map((lk) => (
+                <a
+                  class="icon-btn"
+                  href={resolveLink(lk.href, lk.external)}
+                  target={lk.external ? '_blank' : undefined}
+                  rel={lk.external ? 'noopener noreferrer' : undefined}
+                  aria-label={`${p.name[lang]} — ${lk.label[lang]}`}
+                  title={lk.label[lang]}
+                >
+                  <LinkIcon kind={lk.kind} size={14} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <p class="work-group-label work-group-label--spaced">{t.sections.workGroupOss}</p>
+  <div class="tool-ledger tool-ledger--3col" aria-label={t.sections.workGroupOss}>
+    {ossCards.map((p) => {
+      const quickLinks = p.links.filter((l) => l.shortLabel);
+      return (
+        <article class="tool-item">
           <div class="tool-item-top">
             <h3 class="title-with-mark">
               <BrandMark logo={p.logo} size="sm" />

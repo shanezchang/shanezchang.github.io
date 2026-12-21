@@ -9,8 +9,8 @@ Extends the Swiss precision sheet language established across Shane's own open-s
 It intentionally parts ways with generic black-and-white `#0070f3` developer templates and both generations of AI clichés:
 - Light ground reads like matte archival paper (`#f4f2ec`), never stark `#ffffff` glare.
 - Dark ground reads like calibrated dark slate-carbon (`#111312`), never pure `#000000`, using stepped surface lightness and a `1px` top inner specular hairline instead of heavy drop shadows.
-- One signature focal anchor per viewport (Chanel rule): in the hero fold, an interactive **4-build Preview** pairing real product screenshots (`Osko` with automatic Light/Dark plate switching, `Unshill`, `Duologue`, `hiCreator`) with brand-icon tabs; below it, a hairline-ruled **Affiliation Strip** (`Superlinear`, `EMNLP 2026`, `Tencent`, `GitHub`).
-- Zero repetition across bands: the homepage stays strictly to 4 compact sections (`Hero + Preview`, `Featured projects` with 5 flagship builds + a collapsed `<details>` archive for smaller experiments, `Research` 2-paper ledger, `Writing` 3-row list).
+- One signature focal anchor per viewport (Chanel rule): in the hero fold, an interactive **4-build Preview** pairing real product screenshots (`Osko` with automatic Light/Dark plate switching, `Unshill`, `Lessie AI`, `hiCreator`) with brand-icon tabs; below it, a hairline-ruled **Affiliation Strip** (`Superlinear`, `EMNLP 2026`, `Tencent`, `GitHub`).
+- Zero repetition across bands: the homepage stays strictly to 4 compact sections (`Hero + Preview`, `Projects` split cleanly into `At Superlinear` 2-col + `Open source` 3-col + collapsed `<details>` archive, `Research` 2-paper ledger, `Writing` 3-row list).
 
 ### What This System Refuses
 - Indigo-purple neon gradients, glowing radial blobs, and decorative glassmorphism over reading text.

@@ -1179,7 +1179,18 @@ html[lang^='zh'] .hero h1 {
   text-decoration: underline;
 }
 
-/* Compact 2-column archive index for tools & builds */
+/* Compact archive index for work & open-source builds */
+.work-group-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-mute);
+}
+
+.work-group-label--spaced {
+  margin-top: 22px;
+}
+
 .tool-ledger {
   margin-top: 0;
   display: grid;
@@ -1188,6 +1199,23 @@ html[lang^='zh'] .hero h1 {
   border-radius: var(--radius-panel);
   overflow: hidden;
   background: var(--surface-elev);
+}
+
+.tool-ledger--3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tool-ledger--3col .tool-item {
+  border-right: 1px solid var(--rule);
+  border-bottom: none;
+}
+
+.tool-ledger--3col .tool-item:nth-child(2n) {
+  border-right: 1px solid var(--rule);
+}
+
+.tool-ledger--3col .tool-item:last-child {
+  border-right: none;
 }
 
 .tool-item {
@@ -1978,16 +2006,21 @@ html[lang^='zh'] .page-head h1 {
   .menu-toggle {
     display: inline-flex;
   }
-  .tool-ledger {
+  .tool-ledger,
+  .tool-ledger--3col {
     grid-template-columns: minmax(0, 1fr);
   }
-  .tool-item {
+  .tool-item,
+  .tool-ledger--3col .tool-item,
+  .tool-ledger--3col .tool-item:nth-child(2n) {
     border-right: none;
+    border-bottom: 1px solid var(--rule);
   }
   .tool-item:nth-last-child(-n + 2) {
     border-bottom: 1px solid var(--rule);
   }
-  .tool-item:last-child {
+  .tool-item:last-child,
+  .tool-ledger--3col .tool-item:last-child {
     border-bottom: none;
   }
   .tool-item--wide {

@@ -10,7 +10,7 @@ const projectSlugs = [
   'osko',
   'duologue',
   'hicreator',
-  'lessie-developer-surfaces',
+  'lessie',
   'people-search-bench',
   'plotip',
   'sideword',
@@ -141,7 +141,8 @@ test('homepages use official brand marks, fold secondary tools, avoid raw stat d
     assert.ok($('img[src="/assets/brands/emnlp-2026.png"]').length >= 2, `${path}: missing EMNLP 2026 official logo`);
     assert.ok($('img[src="/assets/brands/unshill.svg"]').length >= 2, `${path}: missing Unshill logo`);
     assert.ok($('img[src="/assets/brands/osko.png"]').length >= 2, `${path}: missing Osko logo`);
-    assert.ok($('img[src="/assets/brands/duologue.svg"]').length >= 2, `${path}: missing Duologue logo`);
+    assert.ok($('img[src="/assets/brands/duologue.svg"]').length >= 1, `${path}: missing Duologue logo`);
+    assert.ok($('img[src="/assets/brands/lessie.svg"]').length >= 2, `${path}: missing Lessie AI logo`);
     assert.ok($('img[src="/assets/brands/hicreator.svg"]').length >= 2, `${path}: missing hiCreator logo`);
     assert.ok($('img[src="/assets/github.svg"]').length >= 6, `${path}: missing GitHub icon buttons`);
     assert.equal($('details.more-projects').length, 1, `${path}: secondary tools should live in one collapsible details block`);

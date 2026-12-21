@@ -125,7 +125,7 @@ export const en: ResumeData = {
   name: 'Shane Chang',
   meta: ['4 Years Experience'],
   summary:
-    'AI Agent engineer with end-to-end depth across backend, big data and agents — from architecture, tool and context engineering and evaluation to production reliability. At Superlinear I own the core agent system of Lessie AI, an AI people-search product, and co-authored its open benchmark PeopleSearchBench, accepted to EMNLP 2026 (Industry Track). Previously: WMS backend at Yangteng; data collection and risk analytics at Tencent.',
+    'AI Agent engineer with end-to-end depth across backend, big data and agents — from architecture, tool and context engineering and evaluation to production reliability. At Superlinear I build core agent systems and MCP tooling for Lessie AI and hiCreator, and co-authored PeopleSearchBench, accepted to EMNLP 2026 (Industry Track). Previously: WMS backend at Yangteng; data collection and risk analytics at Tencent.',
   contacts: [
     { type: 'email', value: 'shane.z.chang@gmail.com' },
     { type: 'phone', value: '185-5557-3888' },
@@ -183,10 +183,14 @@ export const en: ResumeData = {
           ],
         },
         {
-          name: 'Developer Surfaces — CLI / MCP Server / Skill',
+          name: 'hiCreator & Lessie — Developer Surfaces',
+          links: [
+            { label: 'hicreator.ai', url: 'https://hicreator.ai/' },
+            { label: 'hicreator-agent', url: 'https://github.com/Archivev/hicreator-agent' },
+          ],
           details: [
-            'Packaged people search and enrichment into three distributable forms: the @lessie/cli command-line tool (14 releases, prebuilt macOS / Linux / Windows binaries), @lessie/mcp-server for Claude Desktop, and lessie-skill for Claude Code / Codex',
-            'One agent capability set, exposed through CLI, MCP and Skill entry points so both human users and coding agents can call it directly',
+            'Built the unified remote Streamable HTTP MCP server and Agent Skill for hiCreator (global creator marketing across Instagram, TikTok, YouTube and X) with OAuth 2.1 multi-workspace auth and API-key support, shipped via the zero-dependency hicreator-agent CLI for Codex, Claude Code and Cursor',
+            'Packaged Lessie AI people search and enrichment into @lessie/cli (14 releases, prebuilt macOS / Linux / Windows binaries), @lessie/mcp-server for Claude Desktop, and lessie-skill for Claude Code / Codex',
           ],
         },
         {
@@ -330,11 +334,12 @@ export const en: ResumeData = {
       links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
     },
     {
-      title: 'Lessie CLI & MCP Server — shipped developer surfaces',
-      venue: 'npm \u00b7 @lessie/cli v0.11.0, @lessie/mcp-server',
+      title: 'hiCreator & Lessie CLI / MCP — shipped developer surfaces',
+      venue: 'npm · hicreator-agent v0.7.0, @lessie/cli v0.11.0, @lessie/mcp-server',
       summary:
-        'People search, enrichment and web research from the terminal, published across 14 releases with prebuilt macOS / Linux / Windows binaries; the MCP server exposes the same capabilities to Claude Desktop in natural language.',
+        'Zero-dependency hicreator-agent CLI/Skill for hiCreator remote OAuth 2.1 MCP across Codex, Claude Code and Cursor, alongside @lessie/cli (14 releases, cross-platform binaries) and @lessie/mcp-server.',
       links: [
+        { label: 'hicreator-agent', url: 'https://www.npmjs.com/package/hicreator-agent' },
         { label: '@lessie/cli', url: 'https://www.npmjs.com/package/@lessie/cli' },
         { label: '@lessie/mcp-server', url: 'https://www.npmjs.com/package/@lessie/mcp-server' },
       ],
@@ -423,7 +428,7 @@ export const zh: ResumeData = {
   name: '张帅',
   meta: ['男 / 25岁', '4年工作经验'],
   summary:
-    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责找人 AI Agent（Lessie AI）核心系统，主导多 Agent 架构、工具调用优化与评测体系建设，开源评测基准 PeopleSearchBench 被 EMNLP 2026 Industry Track 录用（合著者）。此前深耕后端与大数据，先后在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
+    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责 Lessie AI 与 hiCreator 核心智能体及对外 MCP 体系，主导多 Agent 架构、工具调用优化与评测建设，开源评测基准 PeopleSearchBench 被 EMNLP 2026 Industry Track 录用（合著者）。此前深耕后端与大数据，先后在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
   contacts: [
     { type: 'email', value: 'shane.z.chang@gmail.com' },
     { type: 'phone', value: '185-5557-3888' },
@@ -481,10 +486,14 @@ export const zh: ResumeData = {
           ],
         },
         {
-          name: '开发者入口 —— CLI / MCP Server / Skill',
+          name: 'hiCreator 与 Lessie —— 开发者入口',
+          links: [
+            { label: 'hicreator.ai', url: 'https://hicreator.ai/' },
+            { label: 'hicreator-agent', url: 'https://github.com/Archivev/hicreator-agent' },
+          ],
           details: [
-            '把找人与信息增强能力沉淀为三种可分发形态：命令行工具 @lessie/cli（已发布 14 个版本，含 macOS / Linux / Windows 预编译二进制）、接入 Claude Desktop 的 @lessie/mcp-server、以及面向 Claude Code / Codex 的 lessie-skill',
-            '同一套 Agent 能力对外暴露为 CLI、MCP 与 Skill 三个入口，让人类用户与编程智能体都能直接调用',
+            '建设 hiCreator（海外达人营销平台）对外统一 Streamable HTTP MCP 与 Agent Skill，支持 OAuth 2.1 多 Workspace 鉴权与 API Key，通过零依赖 hicreator-agent CLI 接入 Codex、Claude Code 与 Cursor',
+            '将 Lessie AI 找人与信息增强能力沉淀为 @lessie/cli（14 个版本，含 macOS / Linux / Windows 预编译二进制）、@lessie/mcp-server（Claude Desktop）与 lessie-skill（Claude Code / Codex）',
           ],
         },
         {
@@ -628,11 +637,12 @@ export const zh: ResumeData = {
       links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
     },
     {
-      title: 'Lessie CLI 与 MCP Server —— 已发布的开发者入口',
-      venue: 'npm \u00b7 @lessie/cli v0.11.0、@lessie/mcp-server',
+      title: 'hiCreator 与 Lessie CLI / MCP —— 已发布的开发者入口',
+      venue: 'npm · hicreator-agent v0.7.0、@lessie/cli v0.11.0、@lessie/mcp-server',
       summary:
-        '在命令行完成找人、信息增强与网络调研，已发布 14 个版本并提供 macOS / Linux / Windows 预编译二进制；MCP Server 则把同一套能力以自然语言接入 Claude Desktop。',
+        '零依赖 hicreator-agent CLI/Skill 将 hiCreator 统一 OAuth 2.1 MCP 接入 Codex、Claude Code 与 Cursor；@lessie/cli（14 个版本、三端预编译二进制）与 @lessie/mcp-server 将找人能力接入命令行与 Claude Desktop。',
       links: [
+        { label: 'hicreator-agent', url: 'https://www.npmjs.com/package/hicreator-agent' },
         { label: '@lessie/cli', url: 'https://www.npmjs.com/package/@lessie/cli' },
         { label: '@lessie/mcp-server', url: 'https://www.npmjs.com/package/@lessie/mcp-server' },
       ],
@@ -781,7 +791,7 @@ export const zhOnePage: OnePageResume = {
     { icon: 'github', label: 'GitHub · shanezchang', href: 'https://github.com/shanezchang' },
   ],
   summary:
-    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责找人 AI Agent（Lessie AI）核心系统，主导多 Agent 架构、工具调用优化与评测体系建设，开源评测基准被 EMNLP 2026 录用；此前深耕后端与大数据，先后在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
+    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责 Lessie AI 与 hiCreator 核心智能体及对外 MCP 体系，主导多 Agent 架构、工具调用优化与评测建设，开源基准被 EMNLP 2026 录用；此前在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
   sectionTitles: { summary: '个人简介', education: '教育经历', openSource: '开源与论文', experience: '工作经历' },
   education: {
     school: '深圳大学',
@@ -805,10 +815,10 @@ export const zhOnePage: OnePageResume = {
       links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
     },
     {
-      title: '@lessie/cli · @lessie/mcp-server',
-      inline: 'CLI 与 MCP 两种形态分发 Agent 能力',
-      meta: 'npm · 14 个版本',
-      links: [{ label: 'npm', url: 'https://www.npmjs.com/package/@lessie/cli' }],
+      title: 'hicreator-agent · @lessie/cli · @lessie/mcp-server',
+      inline: 'MCP、CLI 与 Skill 入口',
+      meta: 'npm',
+      links: [{ label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' }],
     },
   ],
   experience: [
@@ -837,13 +847,12 @@ export const zhOnePage: OnePageResume = {
           ],
         },
         {
-          name: 'AI SDR — 国内 B 端外贸获客',
-          stack: 'Agent 编排、Tool Calling、上下文工程、LLM 内容生成、邮件 / LinkedIn / WhatsApp 多渠道触达',
+          name: 'hiCreator & AI SDR — 达人营销 MCP 与外贸获客',
+          stack: 'Streamable HTTP MCP、OAuth 2.1、Agent 编排、Tool Calling、多渠道触达',
           bullets: [
-            '主导把整套 AI 获客服务体系从海外版复制到国内，适配 B 端外贸获客场景并上线，累计触达 **50+** 家外贸工厂与客户',
-            '打通获客全流程：客户画像分析与市场大盘 AI 探矿 → 目标公司样本深度探索 → 个性化触达内容生成与发送策略定义',
-            '打造 AI SDR 能力：自建邮箱域名与预热，支持 LinkedIn / WhatsApp 建联；全程由 Agent 运营，以「AI 获客员工」落地',
-            '深度跟进商务负责人与客户讨论、吸收反馈，持续调优前期分析、思路梳理、邮件质量与发送策略等各环节效果',
+            '建设 [hiCreator](https://hicreator.ai/) 对外 Streamable HTTP MCP 与 Skill，支持 OAuth 2.1 多 Workspace 与 API Key，经 hicreator-agent 接入 Codex / Claude Code / Cursor',
+            '主导将 AI 获客体系落地国内 B 端外贸，触达 **50+** 家客户，打通画像探矿、样本探索到邮箱 / LinkedIn / WhatsApp 全流程运营',
+            '跟进商务与客户反馈，持续调优分析思路、邮件质量与发送策略，以「AI 获客员工」稳定交付',
           ],
         },
         {
@@ -895,7 +904,7 @@ export const enOnePage: OnePageResume = {
     { icon: 'github', label: 'shanezchang', href: 'https://github.com/shanezchang' },
   ],
   summary:
-    'AI Agent engineer with end-to-end depth across backend, big data and agents — from architecture, tool and context engineering and evaluation to production reliability. At Superlinear I own the core agent system of Lessie AI, an AI people-search product; its open benchmark was accepted to EMNLP 2026. Previously: WMS backend at Yangteng; data collection and risk analytics at Tencent.',
+    'AI Agent engineer with full-stack backend, big data and agent depth — architecture, tool & context engineering, evaluation and production reliability. At Superlinear I build agent systems and MCP tooling for Lessie AI and hiCreator (EMNLP 2026 co-author). Previously: WMS backend at Yangteng; data & risk at Tencent.',
   sectionTitles: {
     summary: 'Summary',
     education: 'Education',
@@ -924,10 +933,10 @@ export const enOnePage: OnePageResume = {
       links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
     },
     {
-      title: '@lessie/cli · @lessie/mcp-server',
-      inline: 'agent capabilities shipped as a CLI and an MCP server',
-      meta: 'npm · 14 releases',
-      links: [{ label: 'npm', url: 'https://www.npmjs.com/package/@lessie/cli' }],
+      title: 'hicreator-agent · @lessie/cli · @lessie/mcp-server',
+      inline: 'MCP, CLI & Skill surfaces',
+      meta: 'npm',
+      links: [{ label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' }],
     },
   ],
   experience: [
@@ -956,13 +965,12 @@ export const enOnePage: OnePageResume = {
           ],
         },
         {
-          name: 'AI SDR — B2B Export Lead Generation (China)',
-          stack: 'Agent orchestration, Tool Calling, Context Engineering, LLM content generation, email / LinkedIn / WhatsApp outreach',
+          name: 'hiCreator & AI SDR — Creator Marketing MCP & B2B Outreach',
+          stack: 'Streamable HTTP MCP, OAuth 2.1, Agent orchestration, Tool Calling, email / LinkedIn / WhatsApp',
           bullets: [
-            'Led the port of the AI acquisition stack from the overseas product to China\'s B2B export market; reached **50+** clients',
-            'End-to-end flow: customer profiling and market-wide AI prospecting → target-company deep dives → personalized outreach',
-            'AI SDR: email domain setup and warm-up plus LinkedIn and WhatsApp outreach, run entirely by agents as an "AI sales rep"',
-            'Worked with the business lead and clients to tune every stage on feedback: analysis, reasoning, email quality, sending strategy',
+            'Built [hiCreator](https://hicreator.ai/)\'s unified remote Streamable HTTP MCP & Skill (OAuth 2.1 multi-workspace + API key) via hicreator-agent for Codex, Claude Code and Cursor',
+            'Ported the AI acquisition stack to China B2B export (**50+** clients): prospecting, deep dives, domain warm-up and email / LinkedIn / WhatsApp outreach run by agents',
+            'Iterated with business leads and clients on analysis, email quality and sending strategy from live feedback',
           ],
         },
         {
