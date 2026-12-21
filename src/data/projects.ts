@@ -83,9 +83,9 @@ export const projects: Project[] = [
     stack: ['Python 3.13', 'PostgreSQL 17', 'Cloudflare', 'MCP', 'MIT'],
     role: { en: 'Sole author & maintainer', zh: '独立作者与维护者' },
     specs: [
-      { label: { en: 'Cross-platform F1', zh: '跨平台溯源 F1' }, value: { en: '72.7% HN (0.804 PR) · 77.1% Track B · 61.0% Strict', zh: 'HN 72.7%（0.804 PR）· Track B 77.1% · 严格集 61.0%' } },
+      { label: { en: 'Cross-platform F1', zh: '跨平台溯源 F1' }, value: { en: '72.7% HN (0.804 PR) · 77.1% Track B · 63.7% +BGE (0.639 PR)', zh: 'HN 72.7%（0.804 PR）· Track B 77.1% · +BGE 63.7%（0.639 PR）' } },
       { label: { en: 'Live RAG defense', zh: '真实 RAG 防护' }, value: { en: '−91.1% Reddit · −56.4% 100%-Hydrated Ask HN', zh: 'Reddit −91.1% · 全水合 Ask HN −56.4%' } },
-      { label: { en: 'E2E Latency', zh: '端到端延迟' }, value: { en: '5.89 ms Reddit · 26.9 ms HN · zero GPU/LLM', zh: 'Reddit 5.89 ms · HN 26.9 ms · 零 GPU / 零 LLM' } },
+      { label: { en: 'E2E Latency', zh: '端到端延迟' }, value: { en: '5.96 ms Reddit · 26.9 ms HN · zero GPU/LLM', zh: 'Reddit 5.96 ms · HN 26.9 ms · 零 GPU / 零 LLM' } },
     ],
     why: [
       {
@@ -121,8 +121,8 @@ export const projects: Project[] = [
         zh: 'Unshill Cloud v0.4 交互式溯源筛查台截图（随明暗主题切换）',
       },
       caption: {
-        en: 'Unshill Cloud v0.4 live demo (switches with light/dark theme) — 5.89 ms E2E CPU gate and 3-mode provenance sieve.',
-        zh: 'Unshill Cloud v0.4 在线演示界面（随明暗主题自动切换）：5.89 ms 端到端溯源闸门与三模式对照筛。',
+        en: 'Unshill Cloud v0.4 live demo (switches with light/dark theme) — 5.96 ms E2E CPU gate and 3-mode provenance sieve.',
+        zh: 'Unshill Cloud v0.4 在线演示界面（随明暗主题自动切换）：5.96 ms 端到端溯源闸门与三模式对照筛。',
       },
     },
     liveEmbed: {
