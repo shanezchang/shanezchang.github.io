@@ -105,7 +105,7 @@ export const copy = {
         detailLabel: 'Details',
         detailHref: '/projects/osko/',
         actions: [
-          { kind: 'web', label: 'Osko website', href: 'https://osko-mac.vercel.app/', external: true },
+          { kind: 'web', label: 'Osko website', href: 'https://osko-app.vercel.app/', external: true },
           { kind: 'github', label: 'Osko on GitHub', href: 'https://github.com/shanezchang/osko', external: true },
         ],
       },
@@ -406,7 +406,7 @@ export const copy = {
         detailLabel: '详情',
         detailHref: '/cn/projects/osko/',
         actions: [
-          { kind: 'web', label: 'Osko 官网', href: 'https://osko-mac.vercel.app/', external: true },
+          { kind: 'web', label: 'Osko 官网', href: 'https://osko-app.vercel.app/', external: true },
           { kind: 'github', label: 'Osko GitHub 仓库', href: 'https://github.com/shanezchang/osko', external: true },
         ],
       },
