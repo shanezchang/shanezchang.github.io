@@ -37,7 +37,8 @@ const moreProjects = moreOrder
   <p class="page-lead">{t.pages.projectsLead}</p>
 </header>
 
-<div class="filter-bar" role="group" aria-label={lang === 'zh' ? '按类别筛选' : 'Filter by category'}>
+<div class="filter-bar" role="group" aria-label={lang === 'zh' ? '按类别筛选' : 'Filter by category'} data-pill-group>
+  <span class="tab-pill" aria-hidden="true" data-tab-pill></span>
   {t.pages.filters.map((f, idx) => (
     <button
       type="button"
@@ -164,16 +165,40 @@ const moreProjects = moreOrder
 
 <script is:inline>
   (function () {
+    var bar = document.querySelector('.filter-bar');
+    var pill = bar ? bar.querySelector('[data-tab-pill]') : null;
     var btns = Array.prototype.slice.call(document.querySelectorAll('[data-filter-cat]'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-project-cat]'));
     var moreDetails = document.querySelector('[data-more-projects]');
     var moreItems = Array.prototype.slice.call(document.querySelectorAll('[data-more-item]'));
     var moreCount = document.querySelector('[data-more-count]');
     if (!btns.length) return;
-    function apply(cat, syncUrl) {
+
+    function movePill(target, animate) {
+      if (!bar || !pill || !target) return;
+      var w = target.offsetWidth;
+      var h = target.offsetHeight;
+      if (!w || !h) return;
+      if (!animate) pill.setAttribute('data-ready', 'false');
+      pill.style.width = w + 'px';
+      pill.style.height = h + 'px';
+      pill.style.transform = 'translate3d(' + target.offsetLeft + 'px,' + target.offsetTop + 'px,0)';
+      bar.setAttribute('data-pill-ready', 'true');
+      if (!animate) {
+        requestAnimationFrame(function () { pill.setAttribute('data-ready', 'true'); });
+      } else {
+        pill.setAttribute('data-ready', 'true');
+      }
+    }
+
+    function apply(cat, syncUrl, animate) {
+      var active = btns[0];
       btns.forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-filter-cat') === cat ? 'true' : 'false');
+        var on = b.getAttribute('data-filter-cat') === cat;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) active = b;
       });
+      movePill(active, Boolean(animate));
       cards.forEach(function (c) {
         var show = cat === 'all' || c.getAttribute('data-project-cat') === cat;
         c.hidden = !show;
@@ -193,12 +218,24 @@ const moreProjects = moreOrder
         history.replaceState(null, '', url.pathname + url.search);
       }
     }
+
+    var currentBtn = function () {
+      return btns.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; }) || btns[0];
+    };
     var init = new URLSearchParams(window.location.search).get('cat');
     if (init && btns.some(function (b) { return b.getAttribute('data-filter-cat') === init; })) {
-      apply(init, false);
+      apply(init, false, false);
+    } else {
+      movePill(btns[0], false);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { movePill(currentBtn(), false); });
+    }
+    if (typeof ResizeObserver !== 'undefined' && bar) {
+      new ResizeObserver(function () { movePill(currentBtn(), false); }).observe(bar);
     }
     btns.forEach(function (b) {
-      b.addEventListener('click', function () { apply(b.getAttribute('data-filter-cat') || 'all', true); });
+      b.addEventListener('click', function () { apply(b.getAttribute('data-filter-cat') || 'all', true, true); });
     });
   })();
 </script>

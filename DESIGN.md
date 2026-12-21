@@ -67,10 +67,17 @@ Both themes set `color-scheme: light` / `dark` on `<html>` and synchronize `<met
 
 ## Motion Discipline
 
-- **Explicit transitions only** (zero `transition: all`): `color`, `background-color`, `border-color`, `transform`, `opacity`.
-- **Duration & easing**: `160ms–220ms cubic-bezier(0.23, 1, 0.32, 1)` for entrances and pointer responses; `:active { transform: scale(0.98); }` on buttons; `0ms` instant switch on sibling ledger tabs once focused via keyboard.
+- **Explicit transitions only** (zero `transition: all`): `color`, `background-color`, `border-color`, `transform`, `opacity`, `filter`.
+- **Duration & easing**: `160ms–220ms cubic-bezier(0.23, 1, 0.32, 1)` for entrances and pointer responses; asymmetric exit ~30% faster (`145ms`); `:active { transform: scale(0.98); }` on buttons.
+- **Native CSS motion primitives (zero runtime dependencies)**:
+  - `animation-timeline: scroll(root)` 2px masthead scroll progress bar;
+  - Sliding pill indicator (`translate3d`) behind showcase tabs and project category filters with locked font-weight;
+  - `190ms` subtle blur bridge (`scale(0.988) + blur(3px)`) on preview panel switches and footer email copy confirmation;
+  - `interpolate-size: allow-keywords` smooth `<details>` disclosure expansion;
+  - MPA `@view-transition { navigation: auto }` cross-route transitions with anchored masthead;
+  - Native `<dialog>` screenshot lightbox with `@starting-style` + `allow-discrete` asymmetric enter/exit.
 - **SSR safety**: Every element renders at `opacity: 1` on initial HTML paint.
-- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` collapses all transitions and animations to `0.01ms` / `none`.
+- **Reduced motion**: `@media (prefers-reduced-motion: reduce)` hides scroll progress, disables view transitions, and collapses all transitions and animations to `0.01ms` / `none`.
 
 ## Bilingual & Route Contract
 
