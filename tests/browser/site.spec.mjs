@@ -6,7 +6,6 @@ const routes = [
   { path: '/', lang: 'en', title: 'Shane Chang', theme: true },
   { path: '/cn/', lang: 'zh', title: '张帅', theme: true },
   { path: '/projects/', lang: 'en', title: 'Projects', theme: true },
-  { path: '/writing/', lang: 'en', title: 'Writing', theme: true },
   { path: '/now/', lang: 'en', title: 'Now', theme: true },
   { path: '/about/', lang: 'en', title: 'About', theme: true },
   { path: '/resume/en/', lang: 'en', title: 'Shane Chang', theme: true },

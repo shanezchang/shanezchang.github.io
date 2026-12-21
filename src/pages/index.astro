@@ -1,11 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeView from '../components/HomeView.astro';
 import { copy } from '../data/site';
 
-const posts = (await getCollection('writing', ({ data }) => data.lang === 'en'))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date));
 const t = copy.en;
 ---
 <SiteLayout
@@ -15,5 +12,5 @@ const t = copy.en;
   description={t.metaDesc}
   otherLangHref="/cn/"
 >
-  <HomeView lang="en" posts={posts} />
+  <HomeView lang="en" />
 </SiteLayout>

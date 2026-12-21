@@ -10,7 +10,7 @@ It intentionally parts ways with generic black-and-white `#0070f3` developer tem
 - Light ground reads like matte archival paper (`#f4f2ec`), never stark `#ffffff` glare.
 - Dark ground reads like calibrated dark slate-carbon (`#111312`), never pure `#000000`, using stepped surface lightness and a `1px` top inner specular hairline instead of heavy drop shadows.
 - One signature focal anchor per viewport (Chanel rule): in the hero fold, an interactive **4-build Preview** pairing real product screenshots (`Osko` with automatic Light/Dark plate switching, `Unshill`, `Lessie AI`, `hiCreator`) with brand-icon tabs and click-to-live scaled desktop `<iframe>` previews for web products; below it, a hairline-ruled **Affiliation Strip** (`Superlinear`, `EMNLP 2026`, `Tencent`, `GitHub`).
-- Zero repetition across bands: the homepage stays strictly to 4 compact sections (`Hero + Preview`, `Projects` split cleanly into `At Superlinear` 2-col + `Open source` 3-col + collapsed `<details>` archive, `Research` 2-paper ledger, `Writing` 3-row list).
+- Zero repetition across bands: the homepage stays strictly to 4 compact sections (`Hero + Preview`, `Projects` split cleanly into `At Superlinear` 2-col + `Open source` 3-col + collapsed `<details>` archive, `Research` 2-paper ledger, `Experience` compact résumé ledger with education and 1-page / full résumé links).
 
 ### What This System Refuses
 - Indigo-purple neon gradients, glowing radial blobs, and decorative glassmorphism over reading text.
@@ -59,7 +59,7 @@ Both themes set `color-scheme: light` / `dark` on `<html>` and synchronize `<met
 ## Layout Topology & Radii
 
 - **Container**: Centered `max-width: 1120px` architectural sheet (`padding-inline: clamp(18px, 4vw, 40px)`), bounded top/bottom by `1px` `--rule` hairlines and subtle section dividers.
-- **Sticky Masthead (`58px`)**: Opaque surface (`var(--bg)` with bottom `1px` `--rule`, optional subtle `color-mix` translucency strictly limited to the masthead), left brand wordmark (`shane-chang`), right flat navigation (`Projects`, `Writing`, `Now`, `About`, `Resume`, language toggle `中文`/`EN`, theme toggle). On narrow viewports (`<= 760px`), links collapse cleanly into a crisp `<details>` / toggle drawer without clipping or horizontal overflow at `320px`.
+- **Sticky Masthead (`58px`)**: Opaque surface (`var(--bg)` with bottom `1px` `--rule`, optional subtle `color-mix` translucency strictly limited to the masthead), left brand wordmark (`shane-chang`), right flat navigation (`Projects`, `Now`, `About`, `Resume`, language toggle `中文`/`EN`, theme toggle). On narrow viewports (`<= 760px`), links collapse cleanly into a crisp `<details>` / toggle drawer without clipping or horizontal overflow at `320px`.
 - **Asymmetric Hero (`56% / 44%`)**: Left column holds location/domain line, display name, concise two-line bio, two primary actions (`Projects`, `Resume`), and compact social/contact icon buttons (`GitHub`, `X`, `LinkedIn`, `Email`). Right column holds the interactive **4-build Preview** panel.
 - **Affiliation Strip**: 4 hairline-divided brand cells anchoring the fold (`Superlinear · Lessie`, `EMNLP 2026`, `Tencent`, `GitHub`).
 - **Editorial Restraint**: Keep copy direct, human, and free of AI-manifesto clichés or encyclopedic self-explanations; keep granular statistical metrics (such as `κ = 0.84` or raw row counts) inside project detail pages and essays.
@@ -75,6 +75,6 @@ Both themes set `color-scheme: light` / `dark` on `<html>` and synchronize `<met
 ## Bilingual & Route Contract
 
 - Legacy redirects `/en/` → `/resume/en/`, `/zh/` → `/resume/zh/`, `/resume/` → `/resume/en/` remain intact and `noindex`.
-- English formal routes live at `/`, `/projects/`, `/projects/[slug]/`, `/writing/`, `/writing/[slug]/`, `/now/`, `/about/`, `/resume/en/`.
-- Chinese formal routes live at `/cn/`, `/cn/projects/`, `/cn/projects/[slug]/`, `/cn/writing/`, `/cn/writing/[slug]/`, `/cn/now/`, `/cn/about/`, `/resume/zh/`.
-- Machine-readable outputs: `/sitemap.xml`, `/robots.txt`, `/rss.xml`, `/llms.txt`.
+- English formal routes live at `/`, `/projects/`, `/projects/[slug]/`, `/now/`, `/about/`, `/resume/en/`.
+- Chinese formal routes live at `/cn/`, `/cn/projects/`, `/cn/projects/[slug]/`, `/cn/now/`, `/cn/about/`, `/resume/zh/`.
+- Machine-readable outputs: `/sitemap.xml`, `/robots.txt`, `/llms.txt`.

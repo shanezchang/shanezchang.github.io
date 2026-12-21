@@ -11,7 +11,7 @@ interface Props {
   title: string;
   description: string;
   otherLangHref: string;
-  activeNav?: 'projects' | 'writing' | 'now' | 'about' | 'resume';
+  activeNav?: 'projects' | 'now' | 'about' | 'resume';
   ogType?: 'website' | 'article';
 }
 
@@ -31,7 +31,6 @@ const homeHref = lang === 'zh' ? '/cn/' : '/';
 const resumeHref = lang === 'zh' ? '/resume/zh/' : '/resume/en/';
 const navItems = [
   { key: 'projects', label: t.nav.projects, href: `${base}/projects/` },
-  { key: 'writing', label: t.nav.writing, href: `${base}/writing/` },
   { key: 'now', label: t.nav.now, href: `${base}/now/` },
   { key: 'about', label: t.nav.about, href: `${base}/about/` },
   { key: 'resume', label: t.nav.resume, href: resumeHref },
@@ -56,7 +55,6 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : path;
   <title>{title}</title>
   <SearchMetadata path={path} />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-  <link rel="alternate" type="application/rss+xml" title="Shane Chang — RSS" href="/rss.xml" />
   <SiteFonts />
   <script is:inline>
     (function () {
@@ -155,7 +153,6 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : path;
         <a href="https://www.linkedin.com/in/shanezchang/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
         <a href={resumeHref}>{t.footer.englishResume}</a>
-        <a href="/rss.xml">{t.footer.rss}</a>
         <a href="/llms.txt">{t.footer.llms}</a>
         <a href={otherLangHref} lang={lang === 'en' ? 'zh' : 'en'}>{t.footer.chineseHome}</a>
       </div>

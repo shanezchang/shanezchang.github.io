@@ -1,11 +1,5 @@
 import { projectSlugs } from './projects';
 
-export const writingSlugs = [
-  'compiled-llm-wiki-instead-of-rag',
-  'why-we-stopped-holistic-llm-judge',
-  'building-osko-flight-recorder-in-rust',
-] as const;
-
 export interface PublicPage {
   path: string;
   lang: 'en' | 'zh';
@@ -16,12 +10,10 @@ export interface PublicPage {
 const paired: [string, string][] = [
   ['/', '/cn/'],
   ['/projects/', '/cn/projects/'],
-  ['/writing/', '/cn/writing/'],
   ['/now/', '/cn/now/'],
   ['/about/', '/cn/about/'],
   ['/resume/en/', '/resume/zh/'],
   ...projectSlugs.map((slug): [string, string] => [`/projects/${slug}/`, `/cn/projects/${slug}/`]),
-  ...writingSlugs.map((slug): [string, string] => [`/writing/${slug}/`, `/cn/writing/${slug}/`]),
 ];
 
 /** Explicit search allowlist. Public access does not imply indexability. */

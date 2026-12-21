@@ -1,13 +1,9 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
 import { projects } from '../data/projects';
+import { enOnePage } from '../data/resume';
 import { SITE_EMAIL, SITE_ORIGIN } from '../data/site';
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection('writing')).sort((a, b) => b.data.date.localeCompare(a.data.date));
-  const enPosts = posts.filter((p) => p.data.lang === 'en');
-  const zhPosts = posts.filter((p) => p.data.lang === 'zh');
-
   const lines = [
     '# Shane Chang (张帅)',
     '',
@@ -21,7 +17,13 @@ export const GET: APIRoute = async () => {
     `- X: https://x.com/shanezchang`,
     `- LinkedIn: https://www.linkedin.com/in/shanezchang/`,
     `- Email: ${SITE_EMAIL}`,
-    `- RSS: ${SITE_ORIGIN}/rss.xml`,
+    '',
+    '## Experience',
+    '',
+    ...enOnePage.experience.map(
+      (job) => `- **${job.company}** — ${job.role} (${job.date}): ${job.scope ?? ''}`,
+    ),
+    `- **${enOnePage.education.school}** — ${enOnePage.education.detail} (${enOnePage.education.date})`,
     '',
     '## Research',
     '',
@@ -31,14 +33,6 @@ export const GET: APIRoute = async () => {
     '## Projects',
     '',
     ...projects.map((p) => `- [${p.name.en}](${SITE_ORIGIN}/projects/${p.slug}/): ${p.tagline.en} (${p.status.en})`),
-    '',
-    '## Writing (English)',
-    '',
-    ...enPosts.map((p) => `- [${p.data.title}](${SITE_ORIGIN}/writing/${p.data.slug}/) (${p.data.date}): ${p.data.summary}`),
-    '',
-    '## Writing (Chinese)',
-    '',
-    ...zhPosts.map((p) => `- [${p.data.title}](${SITE_ORIGIN}/cn/writing/${p.data.slug}/) (${p.data.date}): ${p.data.summary}`),
     '',
   ];
 

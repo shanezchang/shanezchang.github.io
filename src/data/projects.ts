@@ -241,7 +241,6 @@ export const projects: Project[] = [
     links: [
       { label: { en: 'Website', zh: '官网' }, shortLabel: { en: 'Website', zh: '官网' }, href: 'https://osko-mac.vercel.app/', kind: 'web', external: true },
       { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/shanezchang/osko', kind: 'github', external: true },
-      { label: { en: 'Read the write-up', zh: '阅读文章' }, href: '/writing/building-osko-flight-recorder-in-rust/', kind: 'essay' },
     ],
   },
   {
@@ -549,7 +548,6 @@ export const projects: Project[] = [
       { label: { en: 'ACL Anthology', zh: 'ACL Anthology' }, shortLabel: { en: 'ACL', zh: 'ACL' }, href: 'https://aclanthology.org/2026.emnlp-industry.66/', kind: 'acl', external: true },
       { label: { en: 'arXiv', zh: 'arXiv' }, shortLabel: { en: 'arXiv', zh: 'arXiv' }, href: 'https://arxiv.org/abs/2603.27476', kind: 'arxiv', external: true },
       { label: { en: 'GitHub repository', zh: 'GitHub 仓库' }, shortLabel: { en: 'GitHub', zh: 'GitHub' }, href: 'https://github.com/LessieAI/people-search-bench', kind: 'github', external: true },
-      { label: { en: 'Read the write-up', zh: '阅读文章' }, href: '/writing/why-we-stopped-holistic-llm-judge/', kind: 'essay' },
     ],
   },
   {
@@ -829,7 +827,7 @@ export const projects: Project[] = [
 └── _system/             # index.md · log.md · lint-wiki.ps1 · weekly-lint.py`,
     },
     links: [
-      { label: { en: 'Read the write-up', zh: '阅读实战文章' }, shortLabel: { en: 'Essay', zh: '文章' }, href: '/writing/compiled-llm-wiki-instead-of-rag/', kind: 'essay' },
+      { label: { en: 'About my setup', zh: '查看个人简介' }, shortLabel: { en: 'About', zh: '关于' }, href: '/about/', kind: 'essay' },
     ],
   },
 ];
