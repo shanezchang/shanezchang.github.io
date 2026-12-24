@@ -335,18 +335,6 @@ export const en: ResumeData = {
       ],
     },
     {
-      title: 'Unshill — defending search-augmented LLMs against link-less astroturfing',
-      venue: 'Solo Preprint v5.7 (2026) · MIT & Remote MCP',
-      authorship: 'Sole author',
-      summary:
-        'Exposes URL-filter backfire on link-less wild Hacker News threads (46.9% → 57.3% shill rate, p = 0.0114) and ships a zero-LLM cross-thread provenance gate cutting wild hijacking 82.2% (86.7% clean Top-1) at 0.95 ms / $0 API across 3,504 RAG trials & 146k items.',
-      links: [
-        { label: 'Preprint v5.7 PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
-        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
-        { label: 'Live Demo', url: 'https://unshill-web.pages.dev' },
-      ],
-    },
-    {
       title: 'lessie-skill — people search & enrichment skill for Claude Code / Codex',
       venue: 'Open source',
       summary:
@@ -656,18 +644,6 @@ export const zh: ResumeData = {
       ],
     },
     {
-      title: 'Unshill —— 面向无外链 RAG 软广劫持的零 LLM 上游跨帖溯源防线',
-      venue: '独立预印本 v5.7（2026）· MIT 开源与远程 MCP',
-      authorship: '独立作者',
-      summary:
-        '在 3,504 次四家族 RAG 实测与 146k Hacker News 数据上揭示常规过滤反噬效应（46.9% → 57.3%，p = 0.0114），以 0.95 ms / $0 API 零 LLM 跨帖溯源削减野生劫持 82.2% 并保持 86.7% 纯净 Top-1 共识（3 人盲审校准 κ = 0.875）。',
-      links: [
-        { label: '预印本 v5.7 PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
-        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
-        { label: '在线演示', url: 'https://unshill-web.pages.dev' },
-      ],
-    },
-    {
       title: 'lessie-skill —— 面向 Claude Code / Codex 的找人与信息增强 Skill',
       venue: '开源项目',
       summary:
@@ -848,16 +824,6 @@ export const zhOnePage: OnePageResume = {
       ],
     },
     {
-      title: 'Unshill',
-      inline: '零 LLM 无外链 RAG 反水军溯源引擎（0.95 ms，野生劫持 −82.2%）',
-      meta: '预印本 v5.7 · 独立作者',
-      links: [
-        { label: 'PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
-        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
-        { label: 'Demo', url: 'https://unshill-web.pages.dev' },
-      ],
-    },
-    {
       title: 'lessie-skill',
       inline: 'Claude Code / Codex 的找人与信息增强 Skill',
       links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
@@ -973,16 +939,6 @@ export const enOnePage: OnePageResume = {
       links: [
         { label: 'arXiv', url: 'https://arxiv.org/abs/2603.27476' },
         { label: 'GitHub', url: 'https://github.com/LessieAI/people-search-bench' },
-      ],
-    },
-    {
-      title: 'Unshill',
-      inline: 'zero-LLM RAG provenance gate (−82.2% wild hijacking, 0.95 ms)',
-      meta: 'Preprint v5.7 · Sole author',
-      links: [
-        { label: 'PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
-        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
-        { label: 'Demo', url: 'https://unshill-web.pages.dev' },
       ],
     },
     {
