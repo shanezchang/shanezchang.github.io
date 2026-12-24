@@ -335,21 +335,27 @@ export const en: ResumeData = {
       ],
     },
     {
-      title: 'lessie-skill — people search & enrichment skill for Claude Code / Codex',
-      venue: 'Open source',
+      title: 'Unshill — zero-LLM provenance defense against link-less RAG astroturfing',
+      venue: 'Preprint v5.7 (2026) · MIT & Remote MCP',
+      authorship: 'Sole author',
       summary:
-        'Packages people and company discovery, qualification and enrichment as a skill coding agents can invoke directly.',
-      links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
+        'Exposes URL-filter backfire on link-less wild Hacker News threads (46.9% → 57.3% shill rate, p = 0.0114) and ships a deterministic cross-thread provenance gate cutting wild hijacking 82.2% (86.7% clean Top-1) at 0.95 ms / $0 API across 3,504 RAG trials & 146k items.',
+      links: [
+        { label: 'PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
+        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
+        { label: 'Live Demo', url: 'https://unshill-web.pages.dev' },
+      ],
     },
     {
-      title: 'hiCreator & Lessie CLI / MCP — shipped developer surfaces',
-      venue: 'npm · hicreator-agent v0.7.0, @lessie/cli v0.11.0, @lessie/mcp-server',
+      title: 'hiCreator & Lessie CLI / MCP / Skill — shipped developer surfaces',
+      venue: 'npm & GitHub · hicreator-agent, @lessie/cli, @lessie/mcp-server, lessie-skill',
       summary:
-        'Zero-dependency hicreator-agent CLI/Skill for hiCreator remote OAuth 2.1 MCP across Codex, Claude Code and Cursor, alongside @lessie/cli (14 releases, cross-platform binaries) and @lessie/mcp-server.',
+        'Zero-dependency hicreator-agent CLI/Skill for hiCreator OAuth 2.1 remote MCP alongside @lessie/cli (14 releases, cross-platform binaries), @lessie/mcp-server, and lessie-skill for Codex, Claude Code and Cursor.',
       links: [
         { label: 'hicreator-agent', url: 'https://www.npmjs.com/package/hicreator-agent' },
         { label: '@lessie/cli', url: 'https://www.npmjs.com/package/@lessie/cli' },
         { label: '@lessie/mcp-server', url: 'https://www.npmjs.com/package/@lessie/mcp-server' },
+        { label: 'lessie-skill', url: 'https://github.com/LessieAI/lessie-skill' },
       ],
     },
   ],
@@ -644,21 +650,27 @@ export const zh: ResumeData = {
       ],
     },
     {
-      title: 'lessie-skill —— 面向 Claude Code / Codex 的找人与信息增强 Skill',
-      venue: '开源项目',
+      title: 'Unshill —— 面向无外链 RAG 软广劫持的零 LLM 跨帖溯源防线',
+      venue: '独立预印本 v5.7（2026）· MIT 与远程 MCP',
+      authorship: '独立作者',
       summary:
-        '把人物与公司的发现、资质判断与信息增强封装成编程智能体可直接调用的 Skill。',
-      links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
+        '在 3,504 次四家族 RAG 实测与 146k Hacker News 数据上揭示常规过滤反噬效应（46.9% → 57.3%，p = 0.0114），以 0.95 ms / $0 API 零 LLM 跨帖溯源削减野生劫持 82.2% 并守住 86.7% 纯净 Top-1 共识（3 人盲审校准 κ = 0.875）。',
+      links: [
+        { label: 'PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
+        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
+        { label: '在线演示', url: 'https://unshill-web.pages.dev' },
+      ],
     },
     {
-      title: 'hiCreator 与 Lessie CLI / MCP —— 已发布的开发者入口',
-      venue: 'npm · hicreator-agent v0.7.0、@lessie/cli v0.11.0、@lessie/mcp-server',
+      title: 'hiCreator 与 Lessie CLI / MCP / Skill —— 已发布开发者入口',
+      venue: 'npm & GitHub · hicreator-agent、@lessie/cli、@lessie/mcp-server、lessie-skill',
       summary:
-        '零依赖 hicreator-agent CLI/Skill 将 hiCreator 统一 OAuth 2.1 MCP 接入 Codex、Claude Code 与 Cursor；@lessie/cli（14 个版本、三端预编译二进制）与 @lessie/mcp-server 将找人能力接入命令行与 Claude Desktop。',
+        '零依赖 hicreator-agent 接入 hiCreator OAuth 2.1 远端 MCP，配合 @lessie/cli（14 个版本、三端预编译二进制）、@lessie/mcp-server 与 lessie-skill，覆盖 Codex、Claude Code 与 Cursor。',
       links: [
         { label: 'hicreator-agent', url: 'https://www.npmjs.com/package/hicreator-agent' },
         { label: '@lessie/cli', url: 'https://www.npmjs.com/package/@lessie/cli' },
         { label: '@lessie/mcp-server', url: 'https://www.npmjs.com/package/@lessie/mcp-server' },
+        { label: 'lessie-skill', url: 'https://github.com/LessieAI/lessie-skill' },
       ],
     },
   ],
@@ -824,15 +836,22 @@ export const zhOnePage: OnePageResume = {
       ],
     },
     {
-      title: 'lessie-skill',
-      inline: 'Claude Code / Codex 的找人与信息增强 Skill',
-      links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
+      title: 'Unshill',
+      inline: '零 LLM 反水军溯源防线（0.95 ms，劫持 −82.2%）',
+      meta: '预印本 v5.7 · 独立作者',
+      links: [
+        { label: 'PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
+        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
+      ],
     },
     {
-      title: 'hicreator-agent · @lessie/cli · @lessie/mcp-server',
-      inline: 'MCP、CLI 与 Skill 入口',
+      title: 'hicreator-agent · @lessie/cli · lessie-skill',
+      inline: 'MCP / CLI / Skill 入口',
       meta: 'npm',
-      links: [{ label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' }],
+      links: [
+        { label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' },
+        { label: 'Skill', url: 'https://github.com/LessieAI/lessie-skill' },
+      ],
     },
   ],
   experience: [
@@ -942,15 +961,22 @@ export const enOnePage: OnePageResume = {
       ],
     },
     {
-      title: 'lessie-skill',
-      inline: 'people search & enrichment skill for Claude Code / Codex',
-      links: [{ label: 'GitHub', url: 'https://github.com/LessieAI/lessie-skill' }],
+      title: 'Unshill',
+      inline: 'zero-LLM RAG provenance gate (−82.2%, 0.95 ms)',
+      meta: 'Preprint v5.7 · Sole author',
+      links: [
+        { label: 'PDF', url: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf' },
+        { label: 'GitHub', url: 'https://github.com/shanezchang/unshill' },
+      ],
     },
     {
-      title: 'hicreator-agent · @lessie/cli · @lessie/mcp-server',
+      title: 'hicreator-agent · @lessie/cli · lessie-skill',
       inline: 'MCP, CLI & Skill surfaces',
       meta: 'npm',
-      links: [{ label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' }],
+      links: [
+        { label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' },
+        { label: 'Skill', url: 'https://github.com/LessieAI/lessie-skill' },
+      ],
     },
   ],
   experience: [
