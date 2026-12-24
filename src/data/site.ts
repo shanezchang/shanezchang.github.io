@@ -115,14 +115,14 @@ export const copy = {
         tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         title: 'Unshill',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        badge: 'v4.2 · Live Demo',
-        teaser: 'Zero-LLM cross-community provenance defense against link-less astroturfing on Reddit and Hacker News.',
+        badge: 'v5.7 · Live Demo',
+        teaser: 'Zero-LLM upstream provenance defense against link-less RAG astroturfing (−82.2% wild hijacking, 0.95 ms).',
         image: {
           light: '/assets/work/unshill-dashboard.png',
           dark: '/assets/work/unshill-dashboard-dark.png',
-          width: 1320,
+          width: 1264,
           height: 715,
-          alt: 'Unshill Cloud v0.4 interactive provenance sieve and live auditing workbench',
+          alt: 'Unshill v5.7 interactive provenance sieve and live auditing workbench',
         },
         detailLabel: 'Details',
         detailHref: '/projects/unshill/',
@@ -229,17 +229,17 @@ export const copy = {
       {
         id: 'unshill',
         title: 'Unshill',
-        fullTitle: 'Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Community Provenance',
-        venue: 'Preprint v4.2 · 2026',
+        fullTitle: 'Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Thread Behavioral Provenance',
+        venue: 'Preprint v5.7 · 2026',
         role: 'Sole Author',
         summary:
-          'Audits Reddit and Hacker News (1,272 live frontier-LLM RAG trials), showing link-less astroturfing makes naive URL filters backfire while zero-LLM cross-community provenance cuts hijacking by 56–91%.',
+          'Audits Reddit and Hacker News (3,504 primary RAG trials, 146k HN items, 3-human audit κ = 0.875), showing naive URL filters backfire on link-less pitches (+10.4 pts, p = 0.0114) while zero-LLM provenance cuts wild hijacking 82.2% (86.7% clean Top-1) at 0.95 ms.',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         detailHref: '/projects/unshill/',
         detailLabel: 'Case study',
         links: [
           { kind: 'web', label: 'Live demo', href: 'https://unshill-web.pages.dev', external: true },
-          { kind: 'paper', label: 'Preprint v4.2 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.2.pdf', external: true },
+          { kind: 'paper', label: 'Preprint v5.7 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf', external: true },
           { kind: 'github', label: 'GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
         ],
       },
@@ -308,7 +308,7 @@ export const copy = {
       {
         heading: 'Research & tools',
         items: [
-          'Finished Unshill v4.2 preprint (leak-free zero-LLM Hacker News benchmark, 100%-hydrated end-to-end Ask HN defense, nested CV, and 1,272 live RAG trials) and launched Unshill Cloud on Cloudflare (unshill-web.pages.dev) with live Reddit URL auditing and MCP 2025-03-26.',
+          'Finalized Unshill v5.7 preprint (3,504 primary live RAG trials across four LLM families, 146k public Hacker News items, 3-human blinded audit κ = 0.875, 0.95 ms streaming hot KV gate cutting wild hijacking 82.2% with 86.7% clean Top-1) and updated the live Cloudflare workbench & Remote MCP (unshill-web.pages.dev).',
           'Shipped Duologue v1.2.0 for macOS and Windows with dual fast/precision pipelines and pure-text subtitle mode.',
           'Maintaining Osko (v1.8.1) and smaller tools.',
         ],
@@ -324,7 +324,7 @@ export const copy = {
     aboutBio: [
       'I am Shane Chang (Zhang Shuai), a 25-year-old software engineer in Shenzhen. I graduated from Shenzhen University in Mathematics and Applied Mathematics in 2022.',
       'Over the past four years I have shipped production systems in Python, Java, Go, and Rust: internet-scale ad-compliance pipelines at Tencent (CSIG), an in-house warehouse management system at Yangteng that replaced Odoo and passed a Deloitte IPO audit, and now AI agent systems, MCP tooling, and open benchmarks for Lessie AI and hiCreator at Superlinear.',
-      'Outside work I build local tools for things that annoy me — a Rust flight recorder for desktop stutters (Osko), a bot-free bilingual meeting interpreter (Duologue), and a Reddit astroturfing provenance defense (Unshill).',
+      'Outside work I build local tools for things that annoy me — a Rust flight recorder for desktop stutters (Osko), a bot-free bilingual meeting interpreter (Duologue), and a zero-LLM RAG provenance defense against link-less astroturfing (Unshill).',
     ],
     timeline: [
       {
@@ -417,14 +417,14 @@ export const copy = {
         tabLogo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         title: 'Unshill',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
-        badge: 'v4.2 · 在线演示',
-        teaser: '用跨社区账号行为图谱识别 Reddit 与 Hacker News 无链软广，配套在线交互筛查台。',
+        badge: 'v5.7 · 在线演示',
+        teaser: '零 LLM 跨帖溯源防线，0.95 ms 逆转无外链 RAG 过滤反噬（野生劫持 −82.2%，纯净 Top-1 86.7%）。',
         image: {
           light: '/assets/work/unshill-dashboard.png',
           dark: '/assets/work/unshill-dashboard-dark.png',
-          width: 1320,
+          width: 1264,
           height: 715,
-          alt: 'Unshill Cloud v0.4 交互式溯源筛查台截图（随明暗主题切换）',
+          alt: 'Unshill v5.7 交互式溯源工作台截图（随明暗主题切换）',
         },
         detailLabel: '详情',
         detailHref: '/cn/projects/unshill/',
@@ -531,17 +531,17 @@ export const copy = {
       {
         id: 'unshill',
         title: 'Unshill',
-        fullTitle: 'Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Community Provenance',
-        venue: '预印本 v4.2 · 2026',
+        fullTitle: 'Defending Search-Augmented LLMs Against Link-less Astroturfing via Cross-Thread Behavioral Provenance',
+        venue: '预印本 v5.7 · 2026',
         role: '独立作者',
         summary:
-          '横跨 Reddit 与 Hacker News（1,272 次真实大模型 RAG 实测），揭示无外链软广引发的过滤反噬效应，并提出零 LLM 跨社区溯源防线。',
+          '横跨 Reddit 与 Hacker News（3,504 次主 RAG 实测、146k HN 数据、3 人盲审 κ = 0.875），揭示无外链软广导致常规过滤反噬（+10.4 pts，p = 0.0114），零 LLM 跨帖溯源在 0.95 ms 下削减野生劫持 82.2% 并守住 86.7% 纯净 Top-1。',
         logo: { src: '/assets/brands/unshill.svg', mode: 'bleed' },
         detailHref: '/cn/projects/unshill/',
         detailLabel: '详情',
         links: [
           { kind: 'web', label: '在线演示', href: 'https://unshill-web.pages.dev', external: true },
-          { kind: 'paper', label: '预印本 v4.2 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v4.2.pdf', external: true },
+          { kind: 'paper', label: '预印本 v5.7 PDF', href: 'https://github.com/shanezchang/unshill/blob/main/paper/Unshill_Preprint_v5.7.pdf', external: true },
           { kind: 'github', label: 'GitHub', href: 'https://github.com/shanezchang/unshill', external: true },
         ],
       },
@@ -610,7 +610,7 @@ export const copy = {
       {
         heading: '研究与工具',
         items: [
-          '完成 Unshill v4.2 零泄漏跨平台预印本（零泄漏 Hacker News 基准、全水合端到端 Ask HN 防护、嵌套交叉验证与 1,272 次真实大模型 RAG 实测），并上线 Unshill Cloud 在线溯源筛查台（unshill-web.pages.dev），支持实时 Reddit URL 体检与 MCP 2025-03-26。',
+          '封板发布 Unshill v5.7 预印本（四家族 3,504 次主 RAG 实测、146k 公开 Hacker News 数据、3 人盲审校准 κ = 0.875、0.95 ms 流式热 KV 门控将野生劫持压低 82.2% 且守住 86.7% 纯净 Top-1），同步更新 Cloudflare 在线工作台与远程 MCP（unshill-web.pages.dev）。',
           '发布 Duologue（译声）v1.2.0 双端正式版，拆出极速/高精双引擎与纯文本字幕模式。',
           '继续维护 Osko（v1.8.1）及日常用到的轻量小工具。',
         ],
@@ -626,7 +626,7 @@ export const copy = {
     aboutBio: [
       '我是张帅（Shane Chang），25 岁，在深圳工作。2022 年毕业于深圳大学数学与应用数学专业。',
       '工作四年，在生产环境里写过 Python、Java、Go 和 Rust：在腾讯 CSIG 做过亿级广告合规采集与风控，在扬腾三人小队三个月自建 WMS 替换 Odoo 并通过德勤 IPO 审计，现在在超线性科技参与 Lessie AI 与 hiCreator 的多 Agent 系统、MCP 工具链和开源评测基准研发。',
-      '业余习惯顺手为自己遇到的小麻烦造工具——排查电脑卡顿与功耗写了 Osko，不想拉机器人进双语会议写了译声，研究 Reddit 隐蔽软广写了 Unshill。',
+      '业余习惯顺手为自己遇到的小麻烦造工具——排查电脑卡顿与功耗写了 Osko，不想拉机器人进双语会议写了译声，研究无外链 RAG 软广劫持写了 Unshill。',
     ],
     timeline: [
       {
