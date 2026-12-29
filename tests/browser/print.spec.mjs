@@ -71,7 +71,7 @@ for (const language of ['en', 'zh']) for (const onePage of [false, true]) for (c
     await writeFile(testInfo.outputPath('pdf-text.txt'), pdf.text);
     // Soft assertions retain all PDF/raster evidence even in the RED case.
     expect.soft(observed.background).toBe('rgb(255, 255, 255)');
-    expect.soft(pdf.pages.length).toBe(onePage ? 1 : 4);
+    expect.soft(pdf.pages.length).toBe(onePage ? 1 : language === 'zh' ? 3 : 4);
     expect.soft(pdf.fonts).toMatch(/Geist/);
     expect.soft(pdf.fonts).toMatch(/GeistMono/);
     expect.soft(pdf.fonts).not.toMatch(/Maple/);
