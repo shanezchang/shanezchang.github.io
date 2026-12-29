@@ -127,7 +127,7 @@ export const en: ResumeData = {
   name: 'Shane Chang',
   meta: ['4 Years Experience'],
   summary:
-    'AI Agent engineer with end-to-end depth across backend, big data and agents — from architecture, tool and context engineering and evaluation to production reliability. At Superlinear I build core agent systems and MCP tooling for Lessie AI and hiCreator, and co-authored PeopleSearchBench, accepted to EMNLP 2026 (Industry Track). Previously: WMS backend at Yangteng; data collection and risk analytics at Tencent.',
+    'AI Agent engineer with end-to-end depth across backend, data systems, and production agents. At Superlinear I lead hiCreator\'s platform-wide MCP transformation, post-contract payout workflows, and internal eval platform (Hi Agent Lab), alongside Lessie AI\'s multi-agent core. Co-author of PeopleSearchBench (EMNLP 2026) and solo author of Unshill. Previously: WMS at Yangteng; data & risk at Tencent.',
   contacts: [
     { type: 'email', value: 'shane.z.chang@gmail.com' },
     { type: 'phone', value: '185-5557-3888' },
@@ -158,51 +158,50 @@ export const en: ResumeData = {
       date: 'May 2025 - Present',
       department: 'R&D Team',
       overview:
-        'Singapore-headquartered global AI Agent startup building Lessie AI (people search) and hiCreator (creator marketing) for international markets, backed by early-stage VCs including Alpha Startups with EMNLP 2026 Industry Track published research. As a core R&D engineer, I drive multi-agent architecture, tool-calling optimization, evaluation from zero, public CLI / MCP / Skill developer surfaces across both products, and internal R&D productivity agents.',
-      tags: ['LangChain', 'LangGraph', 'ReAct', 'Multi-Agent', 'Context Engineering', 'Tool Calling', 'MCP', 'Agent Evaluation', 'Multica'],
+        'Singapore-headquartered AI Agent startup behind hiCreator (creator marketing) and Lessie AI (people search), backed by VCs including Alpha Startups with EMNLP 2026 Industry Track research. As a core R&D engineer, I lead hiCreator\'s platform MCP rollout, post-contract fulfillment & payouts, internal eval/observability (Hi Agent Lab), and Lessie AI\'s multi-agent architecture.',
+      tags: ['LangGraph', 'LangChain', 'Multi-Agent', 'MCP', 'OAuth 2.1', 'Payment Workflows', 'Agent Evaluation', 'Context Engineering', 'Multica'],
       projects: [
         {
-          name: 'Lessie AI — Core People-Search Agent System',
-          links: [{ label: 'lessie.ai', url: 'https://lessie.ai/' }],
-          details: [
-            'Led tool-calling optimization for the agent: restructured how tools are organized, applied progressive disclosure to skill knowledge, and injected runtime context through middleware — lifting tool-call pass rate from 26% to 63% on the KOL people-search evaluation',
-            'Lead architecture evolution of the flagship product from procedural workflow orchestration to multi-agent collaboration on LangChain and LangGraph, with continuous context-engineering work',
-            'Own the search agent\'s tool integration and lifecycle — heterogeneous data sources, search APIs and enrichment tools that compose the agent\'s capability surface for people discovery',
-            'Ship three vertical end-to-end search flows — KOL outreach, tech-industry B2B prospecting and academic discovery — each with bespoke retrieval and ranking strategies',
-          ],
-        },
-        {
-          name: 'Agent Evaluation & Evidence-Driven Iteration',
-          details: [
-            'Led People Search Bench end-to-end: designed the cross-platform evaluation dimensions and introduced Criteria-Grounded Verification — decompose a query into independently checkable criteria and verify each externally, reaching Cohen\'s \u03ba = 0.84 against human annotators',
-            'Wired evaluation into day-to-day iteration so agent quality became a regressable, comparable metric rather than a matter of opinion — the tool-calling gain above was measured on exactly this harness',
-          ],
-        },
-        {
-          name: 'Agent Reliability & Model Layer',
-          details: [
-            'Drive model evaluation and selection across Claude, Gemini, the GPT family and Chinese frontier models (MiniMax, Kimi, DeepSeek, Qwen) on cost / latency / quality, and own vendor routing across OpenRouter, AWS Bedrock and GCP Vertex AI, rebalancing as price-performance shifts',
-            'Built a model-level fallback layer on LangChain ReAct agents — when a model times out or errors, a backup agent takes over the in-flight task, materially lifting production reliability',
-            'Apply AI Native methods so the agent auto-detects and remediates production issues, errors and bugs; contribute to data governance and cost reporting',
-          ],
-        },
-        {
-          name: 'hiCreator & Lessie — Developer Surfaces',
+          name: 'hiCreator — Platform MCP Transformation & Fulfillment Workflows',
           links: [
             { label: 'hicreator.ai', url: 'https://hicreator.ai/' },
             { label: 'hicreator-agent', url: 'https://github.com/Archivev/hicreator-agent' },
           ],
           details: [
-            'Built the unified remote Streamable HTTP MCP server and Agent Skill for hiCreator (global creator marketing across Instagram, TikTok, YouTube and X) with OAuth 2.1 multi-workspace auth and API-key support, shipped via the zero-dependency hicreator-agent CLI for Codex, Claude Code and Cursor',
-            'Packaged Lessie AI people search and enrichment into @lessie/cli (14 releases, prebuilt macOS / Linux / Windows binaries), @lessie/mcp-server for Claude Desktop, and lessie-skill for Claude Code / Codex',
+            'Led the company-wide MCP rollout (288 live tools, OAuth 2.1 multi-workspace auth, read-only financial guardrails), turning full web workflows into agent-ready capabilities via the zero-dependency hicreator-agent CLI for Codex, Claude Code, and Cursor',
+            'Owned post-contract state machines from deliverable review and sample shipping to multi-currency Airwallex / PayPal payouts, unifying cross-repo currency precision and backing changes with a local payment test sandbox',
+            'Built bidirectional CRM sync and operational guardrails across contract fulfillment so finance and ops teams track payout status without manual reconciliation',
+          ],
+        },
+        {
+          name: 'Hi Agent Lab & PeopleSearchBench — Evaluation & Observability',
+          details: [
+            'Built Hi Agent Lab, the internal experimentation and monitoring platform with 11 live dashboards (payout health, MCP latency), a 29-tool read-only diagnostic MCP for agent self-triage, and automated 5-scenario LLM-judge evaluation',
+            'Co-built PeopleSearchBench from zero: designed Criteria-Grounded Verification — decomposing open-world queries into independently verifiable criteria against external web sources, reaching Cohen\'s \u03ba = 0.84 against human annotators',
+            'Wired evaluation into daily regression checks so agent quality became a repeatable metric rather than ad-hoc review — directly validating the tool-calling gains below',
+          ],
+        },
+        {
+          name: 'Lessie AI — Core People-Search Multi-Agent System',
+          links: [{ label: 'lessie.ai', url: 'https://lessie.ai/' }],
+          details: [
+            'Led tool-calling optimization — restructuring tool organization, applying progressive disclosure to skill knowledge, and injecting runtime context via middleware — lifting KOL search tool-calling pass rate from 26% to 63%',
+            'Architected the migration from procedural workflows to LangChain / LangGraph multi-agent collaboration across KOL outreach, B2B prospecting, and academic discovery, plus @lessie/cli, @lessie/mcp-server, and lessie-skill',
+            'Shipped end-to-end B2B acquisition workflows across 50+ clients, connecting prospecting with multi-channel outreach and iterating on live customer feedback',
+          ],
+        },
+        {
+          name: 'Model Reliability & Multi-Cloud Routing',
+          details: [
+            'Own model evaluation and vendor failover routing across Claude, Gemini, GPT, and Chinese frontier models over GCP Vertex AI, AWS Bedrock, and OpenRouter, continuously rebalancing cost, latency, and quality',
+            'Built model-level fallback on LangChain ReAct agents so a backup agent takes over in-flight tasks on timeout or API error, materially improving production stability',
           ],
         },
         {
           name: 'Internal R&D Productivity & Knowledge Agents',
           details: [
-            'Built the team\'s internal agent system on Multica (open-source, self-hostable), wiring in Codex, Claude Code and Hermes as execution agents to connect code management, service deployment, log analysis and case follow-up into one flow',
-            'Built and maintain an internal knowledge harness — a continuously curated knowledge base and Skill layer that turns context scattered across individuals into capabilities an agent can call directly, dissolving knowledge silos',
-            'Materially shortened new-hire landing time: newcomers query and dispatch work through the agents instead of chasing a different person at every step',
+            'Built the team\'s internal agent platform on Multica (wiring Codex, Claude Code, and Hermes) to connect code management, deployment, log triage, and issue follow-up into one workflow',
+            'Maintained an internal knowledge harness and Skill layer so engineers and new hires query and dispatch routine ops directly through agents instead of hunting across silos',
           ],
         },
       ],
@@ -350,7 +349,7 @@ export const en: ResumeData = {
       title: 'hiCreator & Lessie CLI / MCP / Skill — shipped developer surfaces',
       venue: 'npm & GitHub · hicreator-agent, @lessie/cli, @lessie/mcp-server, lessie-skill',
       summary:
-        'Zero-dependency hicreator-agent CLI/Skill for hiCreator OAuth 2.1 remote MCP alongside @lessie/cli (14 releases, cross-platform binaries), @lessie/mcp-server, and lessie-skill for Codex, Claude Code and Cursor.',
+        'Zero-dependency hicreator-agent CLI/Skill exposing hiCreator\'s 288-tool OAuth 2.1 remote MCP, alongside @lessie/cli (14 releases, cross-platform binaries), @lessie/mcp-server, and lessie-skill for Codex, Claude Code, and Cursor.',
       links: [
         { label: 'hicreator-agent', url: 'https://www.npmjs.com/package/hicreator-agent' },
         { label: '@lessie/cli', url: 'https://www.npmjs.com/package/@lessie/cli' },
@@ -442,7 +441,7 @@ export const zh: ResumeData = {
   name: '张帅',
   meta: ['男 / 25岁', '4年工作经验'],
   summary:
-    'AI Agent 研发工程师，具备后端、大数据与智能体全链路工程能力，能独立推进 Agent 架构、工具与上下文工程、效果评测到线上稳定性的完整落地。现于超线性科技负责 Lessie AI 与 hiCreator 核心智能体及对外 MCP 体系，主导多 Agent 架构、工具调用优化与评测建设，开源评测基准 PeopleSearchBench 被 EMNLP 2026 Industry Track 录用（合著者）。此前深耕后端与大数据，先后在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
+    'AI Agent 研发工程师，具备后端、数据系统与生产级智能体全链路能力。现于超线性科技主导 hiCreator 全局 MCP 化转型、交付物审核与多币种支付履约、以及内部评测观测平台（Hi Agent Lab），同时负责 Lessie AI 多 Agent 核心架构。EMNLP 2026 论文 PeopleSearchBench 合著者、Unshill 独立作者；此前在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
   contacts: [
     { type: 'email', value: 'shane.z.chang@gmail.com' },
     { type: 'phone', value: '185-5557-3888' },
@@ -473,51 +472,50 @@ export const zh: ResumeData = {
       date: '2025.05 - 至今',
       department: '研发组',
       overview:
-        '总部位于新加坡的全球化 AI Agent 初创公司，面向海外市场打造 AI 找人引擎 Lessie AI 与达人营销平台 hiCreator，获阿尔法公社等早期机构投资，开源评测基准入选 EMNLP 2026 Industry Track。作为研发组核心成员，主导多 Agent 架构演进、工具调用优化与评测体系从 0 到 1 建设，并负责两款产品的对外 CLI / MCP / Skill 开发者入口与内部研发效能 Agent 落地。',
-      tags: ['LangChain', 'LangGraph', 'ReAct', '多 Agent', '上下文工程', '工具调用', 'MCP', 'Agent 评测', 'Multica'],
+        '总部位于新加坡的全球化 AI Agent 初创公司，打造达人营销平台 hiCreator 与 AI 找人引擎 Lessie AI（获阿尔法公社等机构投资，开源基准入选 EMNLP 2026 Industry Track）。作为核心研发，主导 hiCreator 全局 MCP 化、交付履约与放款链路、内部评测观测平台（Hi Agent Lab）及 Lessie AI 多 Agent 架构。',
+      tags: ['LangGraph', 'LangChain', '多 Agent', 'MCP', 'OAuth 2.1', '支付履约', 'Agent 评测', '上下文工程', 'Multica'],
       projects: [
         {
-          name: 'Lessie AI —— 找人 Agent 核心系统',
-          links: [{ label: 'lessie.ai', url: 'https://lessie.ai/' }],
-          details: [
-            '主导 Agent 工具调用（tool calling）效果优化：重构工具的组织方式、对 Skill 知识做渐进式披露、通过 middleware 注入运行时上下文——在 KOL 找人场景的评测中，工具调用通过率从 26% 提升至 63%',
-            '主导核心产品的架构演进：从早期流程编排升级为基于 LangChain 与 LangGraph 的多 Agent 协作架构，并持续做上下文工程优化',
-            '负责搜索 Agent 的工具对接与生命周期管理——打通异构数据源、搜索 API 与各类 enrichment 工具，构成 Agent 在找人场景下的能力底座',
-            '落地三条端到端垂直搜索场景——KOL 达人营销、科技圈 B 端客户搜索、学术圈专业搜索，每条都有针对性的召回与排序策略',
-          ],
-        },
-        {
-          name: 'Agent 评测体系与效果驱动迭代',
-          details: [
-            '主导 People Search Bench 开源评测基准从 0 到 1：设计跨平台评测维度，提出 Criteria-Grounded Verification——把查询拆成可独立核查的判据逐条外部验证，与人工标注一致性达 Cohen\'s \u03ba = 0.84',
-            '把评测接入日常迭代，让"Agent 效果"成为可回归、可对比的指标，而不是靠主观感受判断——上述工具调用优化正是在这套评测下量化出来的',
-          ],
-        },
-        {
-          name: 'Agent 可靠性与模型层',
-          details: [
-            '主导模型评测与选型，覆盖 Claude、Gemini、GPT 全系列与 MiniMax、Kimi、DeepSeek、通义千问等国产模型，从成本、速度、效果三维度为不同业务场景选型；并负责 OpenRouter、AWS Bedrock、GCP Vertex AI 的供应商路由策略，随性价比变化持续调整',
-            '基于 LangChain ReAct Agent 设计模型兜底机制——模型超时或报错时由备用 Agent 自动接替失败任务，显著提升线上可用性',
-            '以 AI Native 方式实现线上效果问题、系统错误与 Bug 的自动识别与修复，参与数据治理与项目成本上报',
-          ],
-        },
-        {
-          name: 'hiCreator 与 Lessie —— 开发者入口',
+          name: 'hiCreator —— 全局 MCP 化转型与支付履约链路',
           links: [
             { label: 'hicreator.ai', url: 'https://hicreator.ai/' },
             { label: 'hicreator-agent', url: 'https://github.com/Archivev/hicreator-agent' },
           ],
           details: [
-            '建设 hiCreator（海外达人营销平台）对外统一 Streamable HTTP MCP 与 Agent Skill，支持 OAuth 2.1 多 Workspace 鉴权与 API Key，通过零依赖 hicreator-agent CLI 接入 Codex、Claude Code 与 Cursor',
-            '将 Lessie AI 找人与信息增强能力沉淀为 @lessie/cli（14 个版本，含 macOS / Linux / Windows 预编译二进制）、@lessie/mcp-server（Claude Desktop）与 lessie-skill（Claude Code / Codex）',
+            '主导公司级 MCP 化转型：将核心业务能力抽象为 288 个生产级工具（OAuth 2.1 多 Workspace 鉴权与财务只读安全边界），通过零依赖 hicreator-agent 接入 Codex、Claude Code 与 Cursor',
+            '负责合同后交付物审核、样品物流与 Airwallex / PayPal 多币种放款全状态机，统一跨仓币种精度并搭建本地支付测试沙箱保障资金链路稳定',
+            '打通履约状态与 CRM 双向同步及异常护栏，帮助运营与财务实时追踪放款进度、减少人工对账',
+          ],
+        },
+        {
+          name: 'Hi Agent Lab 与 PeopleSearchBench —— 评测与观测体系',
+          details: [
+            '自建内部实验观测平台 Hi Agent Lab：上线 11 张实时监控看板（放款健康度、MCP 延迟）、29 个只读诊断 MCP 工具供 Agent 自查，以及 5 场景自动化 LLM 评测流水线',
+            '从 0 参与构建开源评测基准 PeopleSearchBench，提出判据拆分外部验证法（Criteria-Grounded Verification），在 119 条多语言查询上与人工标注一致性达 Cohen\'s \u03ba = 0.84',
+            '将评测接入日常回归，让 Agent 效果成为可量化、可复现的工程指标，直接支撑下述工具调用优化',
+          ],
+        },
+        {
+          name: 'Lessie AI —— 找人多 Agent 核心系统',
+          links: [{ label: 'lessie.ai', url: 'https://lessie.ai/' }],
+          details: [
+            '主导工具调用效果优化：重构工具组织、渐进式披露 Skill 知识并通过 middleware 注入运行时上下文，将 KOL 找人评测通过率从 26% 提升至 63%',
+            '主导架构从流程编排演进至 LangChain / LangGraph 多 Agent 协作，覆盖 KOL 达人、科技 B 端与学术三条垂直搜索，并交付 @lessie/cli、@lessie/mcp-server 与 lessie-skill',
+            '落地 B 端客户 AI 获客工作流，服务 50+ 家客户，打通寻源到多渠道触达并随一线反馈持续迭代',
+          ],
+        },
+        {
+          name: '模型可靠性与多云路由',
+          details: [
+            '负责 Claude、Gemini、GPT 与国产前沿模型的成本/延迟/效果评测，统筹 GCP Vertex AI、AWS Bedrock 与 OpenRouter 多云路由并随性价比动态调整',
+            '基于 LangChain ReAct Agent 设计模型级兜底机制，模型超时或报错时由备用 Agent 自动接管任务，提升线上稳定性',
           ],
         },
         {
           name: '内部研发效能与知识 Agent 体系',
           details: [
-            '基于开源自托管框架 Multica 自建团队内部 agent 体系，接入 Codex、Claude Code、Hermes 等多种编码与执行 agent，打通代码管理、服务部署、日志分析、case 跟进的全流程',
-            '建设内部知识 harness agent：持续维护内部知识库与 Skill 体系，把散落在各人手里的上下文沉淀为 agent 可直接调用的能力，打破团队知识壁垒',
-            '显著缩短新人 landing 周期——新成员直接向 agent 提问和派活，不必在每个环节逐个找人',
+            '基于 Multica 搭建内部 Agent 平台，接入 Codex、Claude Code 与 Hermes，串联代码管理、部署、日志排查与问题跟进',
+            '持续维护内部知识库与 Skill 层，让团队成员与新人直接通过 Agent 查询与派活，缩短上手周期',
           ],
         },
       ],
@@ -665,7 +663,7 @@ export const zh: ResumeData = {
       title: 'hiCreator 与 Lessie CLI / MCP / Skill —— 已发布开发者入口',
       venue: 'npm & GitHub · hicreator-agent、@lessie/cli、@lessie/mcp-server、lessie-skill',
       summary:
-        '零依赖 hicreator-agent 接入 hiCreator OAuth 2.1 远端 MCP，配合 @lessie/cli（14 个版本、三端预编译二进制）、@lessie/mcp-server 与 lessie-skill，覆盖 Codex、Claude Code 与 Cursor。',
+        '零依赖 hicreator-agent 接入 hiCreator 288 工具 OAuth 2.1 远端 MCP，配合 @lessie/cli（14 个版本、三端预编译二进制）、@lessie/mcp-server 与 lessie-skill，覆盖 Codex、Claude Code 与 Cursor。',
       links: [
         { label: 'hicreator-agent', url: 'https://www.npmjs.com/package/hicreator-agent' },
         { label: '@lessie/cli', url: 'https://www.npmjs.com/package/@lessie/cli' },
@@ -817,7 +815,7 @@ export const zhOnePage: OnePageResume = {
     { icon: 'github', label: 'GitHub · shanezchang', href: 'https://github.com/shanezchang' },
   ],
   summary:
-    'AI Agent 研发工程师，兼具后端、大数据与智能体全链路工程能力，独立推进架构、工具与上下文工程、评测到线上稳定落地。现于超线性科技主导 Lessie AI 与 hiCreator 核心智能体及对外 MCP 体系（EMNLP 2026 合著者）；此前在扬腾自研仓储 WMS、在腾讯做亿级数据采集与风控。',
+    'AI Agent 研发工程师，具备后端、数据系统与生产智能体全链路能力。现于超线性科技主导 hiCreator 全局 MCP、支付履约与内部评测平台，及 Lessie AI 多 Agent 核心（EMNLP 2026 合著者）；此前在扬腾自研 WMS、在腾讯做亿级采集与风控。',
   sectionTitles: { summary: '个人简介', education: '教育经历', openSource: '开源与论文', experience: '工作经历' },
   education: {
     school: '深圳大学',
@@ -846,7 +844,7 @@ export const zhOnePage: OnePageResume = {
     },
     {
       title: 'hicreator-agent · @lessie/cli · lessie-skill',
-      inline: 'MCP / CLI / Skill 入口',
+      inline: '288 工具 MCP / CLI / Skill 入口',
       meta: 'npm',
       links: [
         { label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' },
@@ -862,36 +860,36 @@ export const zhOnePage: OnePageResume = {
       role: 'AI Agent 研发工程师 · 研发组',
       date: '2025.05 – 至今',
       scope:
-        '新加坡全球化 AI Agent 初创公司（Lessie AI / hiCreator，获阿尔法公社等投资，EMNLP 2026 录用）。核心研发：主导多 Agent 架构、工具调用与评测体系，及两产品对外 CLI / MCP / Skill 与内部效能 Agent。',
+        '新加坡全球化 AI Agent 初创公司（hiCreator / Lessie AI，获阿尔法公社等投资，EMNLP 2026 录用）。核心研发：主导 hiCreator 全局 MCP 化、交付放款与内部评测平台，及 Lessie AI 多 Agent 架构。',
       projects: [
         {
-          name: 'Lessie AI — 找人 Agent 核心系统',
-          stack: 'Python、LangChain、LangGraph、ReAct、Tool Calling、上下文工程、Middleware',
+          name: 'hiCreator — 全局 MCP 化与支付履约',
+          stack: 'Streamable HTTP MCP、OAuth 2.1、支付状态机、Airwallex / PayPal、PostgreSQL',
           bullets: [
-            '主导工具调用优化：重构工具组织、渐进披露 Skill 知识、middleware 注入运行时上下文，KOL 找人通过率 **26% → 63%**',
-            '主导架构从流程编排演进至 LangChain / LangGraph 多 Agent 协作，落地 KOL 营销、科技 B 端、学术搜索三条垂直场景',
+            '主导全局 MCP 化转型，上线 **288 个生产工具**（OAuth 2.1 与财务只读边界），经 [hiCreator](https://hicreator.ai/) MCP 接入主流 AI 客户端',
+            '负责交付物审核、样品物流与 **Airwallex / PayPal** 多币种放款全链路，配本地支付沙箱保障资金稳定',
           ],
         },
         {
-          name: 'PeopleSearchBench — Agent 评测体系',
-          stack: 'Python、评测基准设计、Criteria-Grounded Verification、外部检索验证',
+          name: 'Hi Agent Lab & PeopleSearchBench — 评测与观测',
+          stack: 'PostgreSQL、实时看板、诊断 MCP、Criteria-Grounded Verification',
           bullets: [
-            '从 0 主导开源评测基准，提出判据拆分外部验证法（人工一致性 **κ = 0.84**），接入日常回归量化上述调用优化收益',
+            '自建内部实验平台 Hi Agent Lab：**11 张实时看板**（放款/MCP 延迟）、**29 工具**只读诊断 MCP 及 5 场景自动评测',
+            '共建开源评测基准 PeopleSearchBench，以判据拆分外部验证法达成 **κ = 0.84**，接入日常回归量化效果',
           ],
         },
         {
-          name: 'hiCreator & AI SDR — 达人营销 MCP 与外贸获客',
-          stack: 'Streamable HTTP MCP、OAuth 2.1、Agent 编排、Tool Calling、多渠道触达',
+          name: 'Lessie AI — 多 Agent 核心与 B 端交付',
+          stack: 'Python、LangGraph、Tool Calling、上下文工程、GCP Vertex AI / Bedrock / OpenRouter',
           bullets: [
-            '建设 [hiCreator](https://hicreator.ai/) 对外 Streamable HTTP MCP 与 Skill（OAuth 2.1 多 Workspace / API Key），经 hicreator-agent 接入 Codex / Claude Code / Cursor',
-            '主导 AI 获客落地国内 B 端外贸，触达 **50+** 家客户，打通探矿到邮箱 / LinkedIn / WhatsApp 触达并随反馈持续调优策略',
+            '主导 LangGraph 多 Agent 架构与工具调用优化（通过率 **26% → 63%**），统筹多云路由兜底并交付 **50+** B 端客户工作流',
           ],
         },
         {
-          name: '内部研发效能与知识 Agent 体系',
+          name: '内部研发效能 Agent',
           stack: 'Multica、Codex、Claude Code、Hermes、Skill、知识库',
           bullets: [
-            '基于 Multica 自建内部 agent 体系接入 Codex / Claude Code / Hermes 打通代码部署日志，配合知识 harness 缩短新人上手周期',
+            '基于 Multica 接入 Codex / Claude Code / Hermes 串联代码、部署与日志排查，配合知识库缩短新人上手周期',
           ],
         },
       ],
@@ -937,7 +935,7 @@ export const enOnePage: OnePageResume = {
     { icon: 'github', label: 'shanezchang', href: 'https://github.com/shanezchang' },
   ],
   summary:
-    'AI Agent engineer with full-stack backend, big data and agent depth — architecture, tool & context engineering, evaluation and production reliability. At Superlinear I build Lessie AI and hiCreator agent & MCP systems (EMNLP 2026 co-author); previously WMS backend at Yangteng and data/risk at Tencent.',
+    'AI Agent engineer across backend, data systems, and production agents. At Superlinear I lead hiCreator\'s MCP platform, payout workflows & Hi Agent Lab, plus Lessie AI\'s multi-agent core (EMNLP 2026 co-author); previously WMS at Yangteng and data/risk at Tencent.',
   sectionTitles: {
     summary: 'Summary',
     education: 'Education',
@@ -971,7 +969,7 @@ export const enOnePage: OnePageResume = {
     },
     {
       title: 'hicreator-agent · @lessie/cli · lessie-skill',
-      inline: 'MCP, CLI & Skill surfaces',
+      inline: '288-tool MCP, CLI & Skill surfaces',
       meta: 'npm',
       links: [
         { label: 'npm', url: 'https://www.npmjs.com/package/hicreator-agent' },
@@ -987,33 +985,33 @@ export const enOnePage: OnePageResume = {
       role: 'AI Agent Engineer · R&D',
       date: 'May 2025 – Present',
       scope:
-        'Singapore-HQ global AI Agent startup (Lessie AI & hiCreator; VC-backed incl. Alpha Startups, EMNLP 2026 published). Core R&D: own multi-agent architecture, tool-calling & evals, public CLI / MCP / Skill surfaces, and internal R&D agents.',
+        'Singapore-HQ AI Agent startup (hiCreator & Lessie AI; VC-backed incl. Alpha Startups, EMNLP 2026 published). Core R&D: lead hiCreator MCP rollout, payout workflows & Hi Agent Lab, plus Lessie AI\'s multi-agent core.',
       projects: [
         {
-          name: 'Lessie AI — Core People-Search Agent System',
-          stack: 'Python, LangChain, LangGraph, ReAct, Tool Calling, Context Engineering, Middleware',
+          name: 'hiCreator — Platform MCP & Payment Fulfillment',
+          stack: 'Streamable HTTP MCP, OAuth 2.1, Payment State Machines, Airwallex / PayPal, PostgreSQL',
           bullets: [
-            'Led tool-calling optimization (restructured tools, progressive skill disclosure, middleware context), lifting KOL eval pass rate **26% → 63%**',
-            'Evolved workflows to LangChain / LangGraph multi-agent collaboration across KOL, B2B prospecting and academic search verticals',
+            'Led company-wide MCP rollout (**288 live tools**, OAuth 2.1 multi-workspace auth, read-only financial guardrails) via [hiCreator](https://hicreator.ai/) MCP & CLI',
+            'Owned post-contract workflows from deliverable review and shipping to multi-currency **Airwallex / PayPal** payouts with a local payment sandbox',
           ],
         },
         {
-          name: 'PeopleSearchBench — Agent Evaluation',
-          stack: 'Python, benchmark design, Criteria-Grounded Verification, external retrieval verification',
+          name: 'Hi Agent Lab & PeopleSearchBench — Eval & Observability',
+          stack: 'PostgreSQL, Live Dashboards, Diagnostic MCP, Criteria-Grounded Verification',
           bullets: [
-            'Built benchmark from zero with external per-criterion verification (**κ = 0.84** vs. humans), wired into daily regression gating',
+            'Built Hi Agent Lab: **11 live dashboards** (payout health, MCP latency), a **29-tool** read-only diagnostic MCP, and 5-scenario LLM-judge evals',
+            'Co-built PeopleSearchBench with external per-criterion verification (**κ = 0.84** vs. humans), wired into daily regression gating',
           ],
         },
         {
-          name: 'hiCreator & AI SDR — Creator Marketing MCP & B2B Outreach',
-          stack: 'Streamable HTTP MCP, OAuth 2.1, Agent orchestration, Tool Calling, email / LinkedIn / WhatsApp',
+          name: 'Lessie AI — Multi-Agent Core & B2B Delivery',
+          stack: 'Python, LangGraph, Tool Calling, Context Engineering, GCP Vertex AI / Bedrock / OpenRouter',
           bullets: [
-            'Built [hiCreator](https://hicreator.ai/)\'s remote Streamable HTTP MCP & Skill (OAuth 2.1 multi-workspace + API key) via hicreator-agent for Codex / Claude Code / Cursor',
-            'Ported AI acquisition to China B2B export (**50+** clients): prospecting through email / LinkedIn / WhatsApp outreach, iterated on live client feedback',
+            'Architected LangGraph multi-agent core & tool-calling optimization (**26% → 63%** pass rate), multi-cloud failover, and workflows for **50+** B2B clients',
           ],
         },
         {
-          name: 'Internal R&D Productivity & Knowledge Agents',
+          name: 'Internal R&D Productivity Agents',
           stack: 'Multica, Codex, Claude Code, Hermes, Skills, knowledge base',
           bullets: [
             'Built Multica internal agent system (Codex / Claude Code / Hermes for code, deploys, logs) + knowledge harness shortening ramp-up',
